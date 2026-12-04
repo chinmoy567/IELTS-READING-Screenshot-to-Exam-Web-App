@@ -13,3 +13,6 @@ The exam time is the number of minutes the USER gives (never guess it; ask if mi
 
 ## MANDATORY: VS Code theme
 The exam website must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text). Never change it. Full rules: `system/ai/exam-time-rules.md`.
+
+## MANDATORY: archive finished tests
+When a test is finished (taken and scored, or the user says done), `git mv` its `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push. Never delete. Full rules: `system/ai/archive-rules.md`.
