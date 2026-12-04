@@ -1,70 +1,96 @@
-# PRD: IELTS Screenshot-to-Exam Web App
+# PRD: IELTS Screenshot-to-Exam (Computer-Based Reading)
 
-Status: Draft v1 | Date: 2026-12-04
+Status: v2 | Date: 2026-12-04
 
 ## 1. Goal
-Turn IELTS practice screenshots into a private, exam-style test page where the user can sit the test and get instant, easy-to-read results.
+The user sends screenshots of IELTS Reading material. Any AI coding tool (Claude Code now; GitHub Copilot or Antigravity after the Claude subscription ends) turns them into a test file. The user opens it in a browser and takes it exactly like the computer-delivered IELTS Reading test, then sees results.
 
 ## 2. User
-A solo IELTS candidate (the owner). One user, no accounts.
+A solo IELTS candidate. One user, no accounts.
 
-## 3. Workflow
-1. The user sends screenshots (passage + questions) and asks for a test.
-2. Claude extracts the passage, questions, options and answers.
-3. Claude builds one self-contained web page and gives a link or file.
-4. The user takes the test, submits, and sees results.
+## 3. Architecture (important)
+Two parts, kept separate so that any AI tool can do the work:
 
-## 4. Scope (Version 1)
-- **Reading only.** Listening, Writing and Speaking are later versions.
-- One page per set of screenshots.
+| Part | File | Who changes it |
+|---|---|---|
+| **Exam player** (fixed) | `player.html` | Only when a feature is added. Never per test. |
+| **Test data** (one per test) | `tests/<name>.json` | The AI writes it from the screenshots. |
 
-## 5. Screen layout (modelled on the OneIELTS computer-delivered test)
-- Header: test name, countdown timer, Notepad, Fullscreen, Menu, Submit.
-- Part banner (for example "Part 3: Read the text and answer questions 27-40").
-- Split screen: passage on the left, questions on the right, draggable divider.
-- Bottom bar: question navigator (answered questions marked), previous/next arrows.
-- Select text to get **Note** and **Highlight** popup.
-- Notepad side panel listing all notes, with search.
-- Menu: Contrast, Text size, Test instructions, Save & Exit.
-- Submit asks for confirmation and warns about unanswered questions.
+The AI only writes JSON. That is small, easy to validate, and works in any tool, free or paid.
 
-## 6. Question types
-- Multiple choice (single answer, A-D)
-- Multiple choice (choose TWO or more)
-- True / False / Not Given
-- Yes / No / Not Given
-- Matching headings / information (drag and drop or dropdown)
-- Summary completion from a word list (letters A-J)
-- Gap fill / sentence completion / short answer (typed, with word limit)
-- Table / diagram label completion
+## 4. Workflow
+1. User attaches the screenshots in the AI tool and says "make a reading test".
+2. The AI follows the skill (`.claude/skills/ielts-reading-exam/SKILL.md`), writes `tests/<name>.json`, validates it with `node tools/validate-test.js`.
+3. User double-clicks `player.html`, chooses the JSON file (or drags it in), and sits the test.
+4. Optional: the AI embeds the JSON into a copy of `player.html` (`index.html`) so the test opens directly and can be published.
 
-## 7. Results screen
-- Raw score out of total (for example 31/40) and approximate Reading band.
-- Per-question review: user answer, correct answer, right or wrong.
-- Option to retake the test or review the passage with highlights.
+## 5. Instruction files for AI tools
+| Tool | File it reads |
+|---|---|
+| Claude Code | `.claude/skills/ielts-reading-exam/`, `.claude/agents/ielts-exam-builder.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` → `AGENTS.md` |
+| Antigravity | `.agent/workflows/build-ielts-test.md` and `AGENTS.md` |
+| Any other tool | `AGENTS.md` |
 
-## 8. Answer key rules
-- Use the official key if the user supplies one.
-- Otherwise Claude derives answers from the passage and labels the key **unofficial**.
-- The user can send corrections and the key is updated.
+All of them point to the same two documents: the skill (steps and rules) and `test-schema.md` (exact JSON format).
 
-## 9. Data and privacy
-- Private link or local file only. No public sharing, because source material is copyrighted book content.
-- Answers and timer state kept in the browser (local storage) so a refresh does not lose progress.
-- Score history: **open decision** (see section 12). Default for v1: stored locally in the browser.
+## 6. Exam player requirements (match the real computer-delivered IELTS Reading)
+- **Header:** test title, countdown timer, Review (flag) button, Notepad, Fullscreen, Options, Submit.
+- **Part banner** with the printed instruction for the part.
+- **Split screen:** passage left, questions right, draggable divider.
+- **Footer navigator:** every part is shown. The current part lists its question numbers; other parts show "x of y answered". Answered questions are marked, flagged questions show ⚑. Previous/next arrows move question to question and across parts.
+- **Highlight and Note:** select passage text; popup offers Highlight or Note. Click a highlight to remove it. Notepad panel lists notes with search. Highlights persist when switching parts.
+- **Options:** Contrast (black on white, white on black, black on yellow), text size, help text.
+- **Timer:** 60 minutes for a full test, 20 for a single passage. Auto-submits at zero. No extra time to transfer answers.
+- **Submit:** confirmation that lists unanswered questions.
+- **Refresh safety:** answers, flags and remaining time are kept in the browser until Submit.
 
-## 10. Out of scope (for now)
-Accounts, public test library, teacher marking, Writing/Speaking scoring, automatic OCR upload by the user (Claude reads the screenshots).
+## 7. Question types
+| Type | How the candidate answers |
+|---|---|
+| `mc` | One letter (radio buttons) |
+| `mc-multi` | Choose TWO or more letters (checkboxes, limited to the allowed number) |
+| `tfng`, `ynng` | TRUE/FALSE/NOT GIVEN or YES/NO/NOT GIVEN buttons |
+| `dnd` | Drag a phrase, heading or letter into a gap (click-to-place also works). Summary, matching headings, sentence endings |
+| `select` | Dropdown letter. Matching information to paragraphs |
+| `gap` | Type words. Sentence, note, table, flow-chart completion and short answer; accepts alternatives, ignores case |
 
-## 11. Success checks
-- Every question in the screenshots appears, in order, with the correct input type.
-- Every answer type can be entered and changed before Submit.
-- Scoring matches the answer key.
-- Timer, highlight, notes and navigator all work.
-- Usable on desktop and tablet; phone is best effort.
+## 8. Results
+- Score out of total, percentage, and per-part score.
+- Approximate band (Academic or General Training scale) **only** for a full 40-question test.
+- Table of every question: your answer, correct answer, ✓/✗. The test page also marks right and wrong answers inline.
+- **Retake** and **Review test** buttons.
 
-## 12. Open questions
-1. Saved score history across tests, or one-time results only? (Default: local, in browser.)
-2. Desktop only, or phone too? (Default: desktop and tablet.)
-3. Should the test timer match the real exam (20 min per passage, 60 min full test) or be adjustable?
-4. First build: Passage 3 "The persistence and peril of misinformation", Q27-40, from the 5 screenshots already shared.
+## 9. Answer key rules
+- Official key supplied by the user → used, `answerKey: "official"`.
+- Otherwise the AI derives the answers from the passage, `answerKey: "unofficial"`, and the results screen says so.
+
+## 10. Privacy
+- Everything runs locally in the browser. Nothing is uploaded. Keep test files private: they contain copyrighted book content.
+
+## 11. Out of scope
+Listening, Writing, Speaking; accounts; score history across tests; teacher marking; automatic reading of images inside the browser (the AI tool reads the images).
+
+## 12. Success checks
+- Every question in the screenshots appears with the right input type and correct number.
+- `node tools/validate-test.js` passes before the user is told the test is ready.
+- All player features in section 6 work; scoring matches the key.
+- A different AI tool can produce a working test by following only `AGENTS.md` and the skill files.
+
+## 13. Folder map
+```
+player.html                      exam player (fixed)
+index.html                       player with Passage 3 embedded (publishable copy)
+tests/                           test data files (JSON)
+tools/validate-test.js           checks a test file
+AGENTS.md                        short instructions for any AI tool
+.claude/skills/ielts-reading-exam/   SKILL.md + test-schema.md
+.claude/agents/ielts-exam-builder.md
+.github/copilot-instructions.md  GitHub Copilot
+.agent/workflows/build-ielts-test.md   Antigravity
+PRD.md
+```
+
+## 14. Open items
+- Matching-headings list with Roman numerals and audio-less layouts: supported by `dnd`; confirm with a real example when one appears.
+- Phone use: layout stacks vertically; drag-and-drop on touch is click-to-place only.

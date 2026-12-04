@@ -1,0 +1,82 @@
+# Test JSON schema (player.html)
+
+```json
+{
+  "title": "Reading Passage 3 – The persistence and peril of misinformation",
+  "module": "academic",            // "academic" | "general"
+  "durationMinutes": 20,           // 60 for a full test
+  "answerKey": "unofficial",       // "official" | "unofficial"
+  "parts": [ Part, ... ]
+}
+```
+
+## Part
+```json
+{
+  "label": "Part 3",
+  "banner": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+  "passage": {
+    "heading": "Title",
+    "byline": "optional italic subtitle",
+    "paragraphs": ["plain paragraph", { "label": "A", "text": "paragraph with a printed letter" }]
+  },
+  "groups": [ Group, ... ]
+}
+```
+
+Every group has `type`, `from`, `to` (first and last question number) and `instructions` (copied from the book, `<b>` allowed).
+
+## Group types
+
+### `mc` – choose one letter
+```json
+{ "type":"mc","from":27,"to":30,"instructions":"Choose the correct letter, <b>A, B, C</b> or <b>D</b>.",
+  "questions":[ {"n":27,"text":"Question?","options":{"A":"…","B":"…","C":"…","D":"…"},"answer":"D"} ] }
+```
+
+### `mc-multi` – choose TWO (or more) letters; one group covers several numbers
+```json
+{ "type":"mc-multi","from":11,"to":12,"instructions":"Choose <b>TWO</b> letters, <b>A–E</b>.",
+  "text":"Which TWO of these are mentioned?","options":{"A":"…","B":"…","C":"…","D":"…","E":"…"},"answers":["B","D"] }
+```
+Each correct letter chosen scores 1 mark (order does not matter).
+
+### `tfng` / `ynng` – True/False/Not Given or Yes/No/Not Given
+```json
+{ "type":"ynng","from":37,"to":40,"instructions":"…",
+  "questions":[ {"n":37,"text":"Statement.","answer":"YES"} ] }
+```
+Answers: `TRUE|FALSE|NOT GIVEN` for `tfng`; `YES|NO|NOT GIVEN` for `ynng`.
+
+### `dnd` – drag a phrase/heading/letter into a gap (summary, matching headings, sentence endings)
+```json
+{ "type":"dnd","from":31,"to":36,"instructions":"Complete the summary using the list below.",
+  "title":"Optional box title",
+  "list":{"A":"constant conflict","B":"additional evidence"},
+  "text":"Although people have {31} to X, … is in {36} in the brain.",
+  "answers":{"31":"G","32":"J","33":"H","34":"B","35":"E","36":"C"} }
+```
+- Use `text` for a paragraph with `{n}` gaps, **or** `items` for rows: `"items":[{"n":1,"label":"Paragraph B"}, …]` with the same `answers` map.
+- Matching headings: list keys can be `"i","ii","iii"…` and `"showKeys": true` (default). Set `"showKeys": false` if the list has no letters.
+
+### `select` – choose a letter from a dropdown (matching information to paragraphs)
+```json
+{ "type":"select","from":14,"to":18,"instructions":"Which paragraph contains the following information? Write the correct letter, <b>A–F</b>.",
+  "options":{"A":"","B":"","C":"","D":"","E":"","F":""},
+  "items":[ {"n":14,"label":"a reference to …","answer":"C"} ] }
+```
+Optional `"list"` object shows a reference list above the items (for example names A–D).
+
+### `gap` – type words (sentence/note/table/flow-chart/short-answer completion)
+```json
+{ "type":"gap","from":1,"to":3,"instructions":"Write <b>NO MORE THAN TWO WORDS</b> from the text.",
+  "title":"Optional box title",
+  "text":"The island was named after {1}. It is known for its {2}.",
+  "answers":{"1":"a sailor","2":"coral reefs|coral reef"} }
+```
+Separate accepted alternatives with `|`. Matching ignores case, extra spaces and a trailing full stop.
+
+## Numbering rules
+- Use the numbers printed in the book.
+- Every number in `from..to` must have exactly one answer.
+- No two groups may share a number.
