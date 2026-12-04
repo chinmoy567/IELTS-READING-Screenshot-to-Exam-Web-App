@@ -6,20 +6,4 @@ description: Build a computer-based IELTS Reading test from attached screenshots
 2. Follow the steps in `system/ai/instructions.md`: write `tests/<name>.json`, validate it, build `exams/<name>.html`.
 3. Tell the user what was found, any unofficial answers, anything unclear, and to double-click `exams/<name>.html`.
 
-## MANDATORY: commit and push after every change
-After EVERY change, however small, you MUST `git add` the changed files, `git commit` with a clear message, and `git push`, before you do anything else or end your reply. Never force-push, never commit secrets, never leave work uncommitted. Full rules: `system/ai/git-rules.md`.
-
-## MANDATORY: exam time and timer
-The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key; if the user sends no answers, work out the right answers from the passage yourself (mark the key unofficial), then take the test and report the score. Full rules: `system/ai/exam-time-rules.md`.
-
-## MANDATORY: VS Code theme
-The exam website must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text). Never change it. Full rules: `system/ai/exam-time-rules.md`.
-
-## MANDATORY: archive finished tests
-When a test is finished (taken and scored, or the user says done), `git mv` its `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push. Also, before building a NEW test, move every older test and exam in `tests/` and `exams/` into `archive/` so only the newest stays. Never delete. Full rules: `system/ai/archive-rules.md`.
-
-## MANDATORY: images folder
-Read the user's screenshots (passage, questions, answers) from the `images/` folder. They are private and git-ignored: never commit or push them. Full rules: `system/ai/instructions.md`.
-
-## MANDATORY: no mistakes
-The user must never see a mistake. Be exact, never guess or invent, re-check everything (transcription, answers, files you edited, build, timer, theme, push) before reporting, and report honestly. Full rules: `system/ai/quality-rules.md`.
+Follow every `## MANDATORY` section in `AGENTS.md` (single source of truth: commit and push after every change, exam time and timer, VS Code theme, archive finished tests, images folder, take the test locally, no mistakes). Details are in `system/ai/*.md`.

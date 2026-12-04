@@ -30,7 +30,7 @@ The user sends images of an IELTS Reading passage and its questions. You produce
 - Keep the user's material private. Do not upload it or share it publicly.
 - If images are blurry or a question is cut off, ask for a better image instead of guessing.
 - Do not invent questions, options or paragraphs that are not in the images.
-- Allowed HTML inside text fields: `<i>`, `<b>` only.
+- Allowed HTML inside text fields: `<i>`, `<b>`, and `<br>` (line breaks in notes boxes and multi-line instructions) only.
 - Band score appears only for a full 40-question test; do not add one for a single passage.
 
 ## Where the images are

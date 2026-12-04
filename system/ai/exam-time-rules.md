@@ -11,3 +11,4 @@ Usually it is Part 3. Sometimes Part 2 only, Part 1 only, or all 3 parts.
 6. **Everything must look and behave like the real computer-delivered IELTS Reading test.**
 7. After building, tell the user the time that was set, and check that it matches what they asked for.
 8. **Theme:** the exam page must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text, `#252526` panels). Never change this default; the player already does it.
+9. **Taking the test locally:** the browser tool cannot open `file://` URLs. Run `python -m http.server <port>` inside `exams/` in the background, open `http://localhost:<port>/<name>.html`, answer, submit, then stop that server by its own process ID. Never run a broad kill such as `taskkill /IM python.exe`.

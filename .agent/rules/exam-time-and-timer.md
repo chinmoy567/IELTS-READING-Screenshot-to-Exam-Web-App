@@ -16,3 +16,6 @@ Read the user's screenshots (passage, questions, answers) from the `images/` fol
 
 ## MANDATORY: no mistakes
 The user must never see a mistake. Be exact, never guess or invent, re-check everything (transcription, answers, files you edited, build, timer, theme, push) before reporting, and report honestly. Full rules: `system/ai/quality-rules.md`.
+
+## MANDATORY: take the test locally
+The browser tool cannot open `file://` URLs. Serve `exams/` with `python -m http.server <port>` (background), take the test at `http://localhost:<port>/<name>.html`, then stop that server by its own process ID only. Never kill all python processes. Full rules: `system/ai/exam-time-rules.md`.

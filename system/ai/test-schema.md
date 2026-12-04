@@ -80,3 +80,6 @@ Separate accepted alternatives with `|`. Matching ignores case, extra spaces and
 - Use the numbers printed in the book.
 - Every number in `from..to` must have exactly one answer.
 - No two groups may share a number.
+
+## Allowed HTML
+In any text field: `<i>`, `<b>` and `<br>` (line break, for notes boxes and multi-line instructions). Nothing else.
