@@ -37,3 +37,5 @@ The user sends images of an IELTS Reading passage and its questions. You produce
 - **Read the images from the `images/` folder** (every image file in it). Do not ask the user to paste them again. If the folder has no images, ask the user to put them there.
 - The images are private and git-ignored: never commit, push or upload them.
 - When the test is archived (see `system/ai/archive-rules.md`), move the images to `archive/images/<name>/` so `images/` is empty for the next test.
+
+- **No mistakes.** Follow `system/ai/quality-rules.md`: check everything before you report.

@@ -13,3 +13,6 @@ When a test is finished (taken and scored, or the user says done), `git mv` its 
 
 ## MANDATORY: images folder
 Read the user's screenshots (passage, questions, answers) from the `images/` folder. They are private and git-ignored: never commit or push them. Full rules: `system/ai/instructions.md`.
+
+## MANDATORY: no mistakes
+The user must never see a mistake. Be exact, never guess or invent, re-check everything (transcription, answers, files you edited, build, timer, theme, push) before reporting, and report honestly. Full rules: `system/ai/quality-rules.md`.
