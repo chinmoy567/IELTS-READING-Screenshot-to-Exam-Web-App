@@ -1,15 +1,12 @@
 # Project instructions (any AI tool)
 
-This project turns screenshots of IELTS Reading material into a computer-based IELTS Reading exam. See `README.md` for the folder map.
+## MANDATORY: commit and push after every change
+After EVERY change, however small, you MUST `git add` the changed files, `git commit` with a clear message, and `git push`, before you do anything else or end your reply. Never force-push, never commit secrets, never leave work uncommitted. Full rules: `system/ai/git-rules.md`.
 
-**When the user sends IELTS images or asks for a reading test:** follow `.claude/skills/ielts-reading-exam/SKILL.md`.
-JSON format: `.claude/skills/ielts-reading-exam/test-schema.md`. Requirements: `docs/PRD.md`.
+This project turns screenshots of IELTS Reading material into a computer-based IELTS Reading exam.
 
-Short version:
-1. Transcribe the images exactly into `tests/<name>.json`. Never edit `player/player.html` for one test.
-2. Use the official answer key if given; otherwise derive it and set `"answerKey": "unofficial"`.
-3. Run `node tools/validate-test.js tests/<name>.json` and fix every problem.
-4. Run `node tools/build-exam.js tests/<name>.json`, which creates `exams/<name>.html`.
-5. Tell the user: double-click `exams/<name>.html`.
+**When the user sends IELTS images or asks for a reading test:** read and follow `system/ai/instructions.md`.
+JSON format: `system/ai/test-schema.md`. Folder map: `README.md`.
 
-Never invent text. Ask for a clearer image if anything is unreadable. Keep the material private.
+Short version: transcribe the images exactly into `tests/<name>.json` (never edit the player), validate with `node system/tools/validate-test.js tests/<name>.json`, build with `node system/tools/build-exam.js tests/<name>.json`, then tell the user to double-click `exams/<name>.html`.
+Never invent text. Ask for a clearer image if anything is unreadable.

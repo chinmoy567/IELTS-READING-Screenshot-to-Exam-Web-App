@@ -13,26 +13,28 @@ Two parts, kept separate so that any AI tool can do the work:
 
 | Part | File | Who changes it |
 |---|---|---|
-| **Exam player** (fixed) | `player/player.html` | Only when a feature is added. Never per test. |
+| **Exam player** (fixed) | `system/player/player.html` | Only when a feature is added. Never per test. |
 | **Test data** (one per test) | `tests/<name>.json` | The AI writes it from the screenshots. |
 
 The AI only writes JSON. That is small, easy to validate, and works in any tool, free or paid.
 
 ## 4. Workflow
 1. User attaches the screenshots in the AI tool and says "make a reading test".
-2. The AI follows the skill (`.claude/skills/ielts-reading-exam/SKILL.md`), writes `tests/<name>.json`, validates it with `node tools/validate-test.js`.
-3. The AI runs `node tools/build-exam.js tests/<name>.json`, which creates `exams/<name>.html` (player + test in one file).
-4. User double-clicks `exams/<name>.html` and sits the test. Without Node, the user opens `player/player.html` and chooses the JSON file instead.
+2. The AI follows the skill (`system/ai/instructions.md`), writes `tests/<name>.json`, validates it with `node system/tools/validate-test.js`.
+3. The AI runs `node system/tools/build-exam.js tests/<name>.json`, which creates `exams/<name>.html` (player + test in one file).
+4. User double-clicks `exams/<name>.html` and sits the test. Without Node, the user opens `system/player/player.html` and chooses the JSON file instead.
 
 ## 5. Instruction files for AI tools
-| Tool | File it reads |
+The full instructions live in one place: `system/ai/instructions.md` (steps and rules) and `system/ai/test-schema.md` (exact JSON format). Each tool reads its own small signpost file, which points there:
+
+| Tool | Signpost it reads |
 |---|---|
-| Claude Code | `.claude/skills/ielts-reading-exam/`, `.claude/agents/ielts-exam-builder.md` |
-| GitHub Copilot | `.github/copilot-instructions.md` → `AGENTS.md` |
-| Antigravity | `.agent/workflows/build-ielts-test.md` and `AGENTS.md` |
+| Claude Code | `.claude/skills/ielts-reading-exam/SKILL.md`, `.claude/agents/ielts-exam-builder.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Antigravity | `.agent/workflows/build-ielts-test.md` |
 | Any other tool | `AGENTS.md` |
 
-All of them point to the same two documents: the skill (steps and rules) and `test-schema.md` (exact JSON format).
+The signposts must stay at the top level of the project because the tools only look there.
 
 ## 6. Exam player requirements (match the real computer-delivered IELTS Reading)
 - **Header:** test title, countdown timer, Review (flag) button, Notepad, Fullscreen, Options, Submit.
@@ -73,24 +75,24 @@ Listening, Writing, Speaking; accounts; score history across tests; teacher mark
 
 ## 12. Success checks
 - Every question in the screenshots appears with the right input type and correct number.
-- `node tools/validate-test.js` passes before the user is told the test is ready.
+- `node system/tools/validate-test.js` passes before the user is told the test is ready.
 - All player features in section 6 work; scoring matches the key.
 - A different AI tool can produce a working test by following only `AGENTS.md` and the skill files.
 
 ## 13. Folder map
 ```
 README.md                        how to use + folder map
-AGENTS.md                        short instructions for any AI tool
-docs/PRD.md                      this document
-player/player.html               exam player (fixed)
-tests/                           test data files (JSON), written by the AI
+AGENTS.md                        signpost for any AI tool
 exams/                           generated exams, double-click to start
-tools/validate-test.js           checks a test file
-tools/build-exam.js              builds exams/<name>.html from a test file
-.claude/skills/ielts-reading-exam/   SKILL.md + test-schema.md
-.claude/agents/ielts-exam-builder.md
-.github/copilot-instructions.md  GitHub Copilot
-.agent/workflows/build-ielts-test.md   Antigravity
+tests/                           test data files (JSON), written by the AI
+system/
+  ai/instructions.md             master instructions for every AI tool
+  ai/test-schema.md              exact JSON format
+  player/player.html             exam player (fixed)
+  tools/validate-test.js         checks a test file
+  tools/build-exam.js            builds exams/<name>.html from a test file
+  docs/PRD.md                    this document
+.claude/  .github/  .agent/      signposts for Claude Code, Copilot, Antigravity
 ```
 
 ## 14. Open items

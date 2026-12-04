@@ -2,9 +2,9 @@
 description: Build a computer-based IELTS Reading test from attached screenshots
 ---
 
-1. Read `AGENTS.md` and `.claude/skills/ielts-reading-exam/SKILL.md`, then `.claude/skills/ielts-reading-exam/test-schema.md`.
-2. Look at every attached image. Summarise in 2–3 lines: passage title, question groups, numbers, types.
-3. Write `tests/<short-name>.json` with exact transcription. Use the official key if given, else derive it and mark it unofficial.
-4. Run `node tools/validate-test.js tests/<short-name>.json` and fix every problem it reports.
-5. Run `node tools/build-exam.js tests/<short-name>.json` to create `exams/<short-name>.html`.
-6. Tell the user: question count, unofficial answers, anything unclear; then "double-click `exams/<short-name>.html`".
+1. Read `system/ai/instructions.md` and `system/ai/test-schema.md`.
+2. Follow the steps in `system/ai/instructions.md`: write `tests/<name>.json`, validate it, build `exams/<name>.html`.
+3. Tell the user what was found, any unofficial answers, anything unclear, and to double-click `exams/<name>.html`.
+
+## MANDATORY: commit and push after every change
+After EVERY change, however small, you MUST `git add` the changed files, `git commit` with a clear message, and `git push`, before you do anything else or end your reply. Never force-push, never commit secrets, never leave work uncommitted. Full rules: `system/ai/git-rules.md`.

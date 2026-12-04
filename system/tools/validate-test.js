@@ -1,8 +1,8 @@
-// Usage: node tools/validate-test.js tests/<name>.json
+// Usage: node system/tools/validate-test.js tests/<name>.json
 // Checks that the test file parses and every question number has exactly one answer.
 const fs = require("fs");
 const file = process.argv[2];
-if (!file) { console.error("Usage: node tools/validate-test.js <test.json>"); process.exit(2); }
+if (!file) { console.error("Usage: node system/tools/validate-test.js <test.json>"); process.exit(2); }
 let t;
 try { t = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { console.error("INVALID JSON:", e.message); process.exit(1); }
 

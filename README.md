@@ -1,29 +1,32 @@
 # IELTS Reading Exam Maker
 
-Turn screenshots of IELTS Reading material into a computer-based IELTS Reading test you can take in your browser.
+Turn screenshots of IELTS Reading material into a computer-based IELTS Reading test you take in your browser.
 
 ## Use it
 1. Open this folder in your AI tool (Claude Code, GitHub Copilot, Antigravity).
 2. Attach the screenshots and say: **"make me a reading test"**.
-3. The AI creates `tests/<name>.json` and builds `exams/<name>.html`.
-4. **Double-click `exams/<name>.html`** and take the exam. Results appear when you press Submit.
+3. The AI creates the test and builds the exam.
+4. **Double-click the new file in `exams/`** and take the test. Results appear when you press Submit.
 
-## Folders
-| Folder / file | What it is |
-|---|---|
-| `exams/` | Ready-to-open exams. Double-click one. (Generated; safe to delete and rebuild.) |
-| `tests/` | The test data, one `.json` per test. This is what the AI writes. |
-| `player/player.html` | The exam page itself. Fixed; the AI should not edit it per test. |
-| `tools/` | `validate-test.js` checks a test file. `build-exam.js` makes the exam page. |
-| `docs/PRD.md` | Product requirements. |
-| `AGENTS.md` | Short instructions for any AI tool. |
-| `.claude/`, `.github/`, `.agent/` | Instruction files for Claude Code, GitHub Copilot and Antigravity. They must stay at the top level. |
+## What you see
+```
+exams/        your ready exams: double-click one              ← you use this
+tests/        the test data, one file per test                ← the AI writes this
+system/       everything that makes it work                   ← you can ignore it
+  ai/           the instructions the AI follows (one master copy)
+  player/       the exam screen
+  tools/        checks a test, builds an exam
+  docs/         the plan (PRD)
+README.md, AGENTS.md
+.claude/ .github/ .agent/   tiny signposts for Claude Code, Copilot, Antigravity
+                            (the tools need these at the top level; they point to system/ai)
+```
 
 ## Commands (needs Node.js)
 ```
-node tools/validate-test.js tests/<name>.json
-node tools/build-exam.js    tests/<name>.json
+node system/tools/validate-test.js tests/<name>.json
+node system/tools/build-exam.js    tests/<name>.json
 ```
-No Node? Open `player/player.html` and choose the `.json` file instead.
+No Node? Open `system/player/player.html` and choose the `.json` file instead.
 
 Everything runs in your browser. Nothing is uploaded. Keep the test files private: they contain book content.
