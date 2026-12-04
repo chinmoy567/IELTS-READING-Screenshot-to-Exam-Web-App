@@ -16,7 +16,7 @@ The exam time is the number of minutes the USER gives (never guess it; ask if mi
 The exam website must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text). Never change it. Full rules: `system/ai/exam-time-rules.md`.
 
 ## MANDATORY: archive finished tests
-When a test is finished (taken and scored, or the user says done), `git mv` its `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push. Never delete. Full rules: `system/ai/archive-rules.md`.
+When a test is finished (taken and scored, or the user says done), `git mv` its `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push. Also, before building a NEW test, move every older test and exam in `tests/` and `exams/` into `archive/` so only the newest stays. Never delete. Full rules: `system/ai/archive-rules.md`.
 
 ## MANDATORY: images folder
 Read the user's screenshots (passage, questions, answers) from the `images/` folder. They are private and git-ignored: never commit or push them. Full rules: `system/ai/instructions.md`.
