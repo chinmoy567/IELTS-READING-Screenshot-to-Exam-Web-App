@@ -11,7 +11,8 @@ Follow `.claude/skills/ielts-reading-exam/SKILL.md` exactly, and use `.claude/sk
 Work order:
 1. Read all images. List what you found (passage title, question groups, numbers, types) in two or three lines.
 2. Write `tests/<short-name>.json`. Transcribe text exactly. Derive the answer key only if none was given, and label it unofficial.
-3. Validate (`node tools/validate-test.js tests/<name>.json`).
-4. Report: question count, unofficial answers, anything unclear, and "open `player.html`, choose the file".
+3. Validate: `node tools/validate-test.js tests/<name>.json`. Fix every problem.
+4. Build: `node tools/build-exam.js tests/<name>.json` creates `exams/<name>.html`.
+5. Report: question count, unofficial answers, anything unclear, and "double-click `exams/<name>.html`".
 
 If any image is unreadable or cut off, stop and ask for a clearer one. Never invent text.

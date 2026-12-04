@@ -13,7 +13,7 @@ Two parts, kept separate so that any AI tool can do the work:
 
 | Part | File | Who changes it |
 |---|---|---|
-| **Exam player** (fixed) | `player.html` | Only when a feature is added. Never per test. |
+| **Exam player** (fixed) | `player/player.html` | Only when a feature is added. Never per test. |
 | **Test data** (one per test) | `tests/<name>.json` | The AI writes it from the screenshots. |
 
 The AI only writes JSON. That is small, easy to validate, and works in any tool, free or paid.
@@ -21,8 +21,8 @@ The AI only writes JSON. That is small, easy to validate, and works in any tool,
 ## 4. Workflow
 1. User attaches the screenshots in the AI tool and says "make a reading test".
 2. The AI follows the skill (`.claude/skills/ielts-reading-exam/SKILL.md`), writes `tests/<name>.json`, validates it with `node tools/validate-test.js`.
-3. User double-clicks `player.html`, chooses the JSON file (or drags it in), and sits the test.
-4. Optional: the AI embeds the JSON into a copy of `player.html` (`index.html`) so the test opens directly and can be published.
+3. The AI runs `node tools/build-exam.js tests/<name>.json`, which creates `exams/<name>.html` (player + test in one file).
+4. User double-clicks `exams/<name>.html` and sits the test. Without Node, the user opens `player/player.html` and chooses the JSON file instead.
 
 ## 5. Instruction files for AI tools
 | Tool | File it reads |
@@ -79,16 +79,18 @@ Listening, Writing, Speaking; accounts; score history across tests; teacher mark
 
 ## 13. Folder map
 ```
-player.html                      exam player (fixed)
-index.html                       player with Passage 3 embedded (publishable copy)
-tests/                           test data files (JSON)
-tools/validate-test.js           checks a test file
+README.md                        how to use + folder map
 AGENTS.md                        short instructions for any AI tool
+docs/PRD.md                      this document
+player/player.html               exam player (fixed)
+tests/                           test data files (JSON), written by the AI
+exams/                           generated exams, double-click to start
+tools/validate-test.js           checks a test file
+tools/build-exam.js              builds exams/<name>.html from a test file
 .claude/skills/ielts-reading-exam/   SKILL.md + test-schema.md
 .claude/agents/ielts-exam-builder.md
 .github/copilot-instructions.md  GitHub Copilot
 .agent/workflows/build-ielts-test.md   Antigravity
-PRD.md
 ```
 
 ## 14. Open items

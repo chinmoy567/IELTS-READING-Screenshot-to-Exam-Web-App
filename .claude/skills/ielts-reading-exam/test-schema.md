@@ -1,4 +1,4 @@
-# Test JSON schema (player.html)
+# Test JSON schema (player/player.html)
 
 ```json
 {
