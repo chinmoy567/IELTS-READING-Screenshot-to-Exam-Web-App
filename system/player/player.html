@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELTS Computer-Based Reading Test</title>
 <style>
-:root{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--fs:16px;--bar:#fff;--flag:#e8174f}
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
 body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
 body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
 *{box-sizing:border-box}
@@ -83,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-item
 .nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
 .nbtn.cur{outline:2px solid var(--accent)}
 .nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
-.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#111;color:#fff;font-size:1.3rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
 body.dark .arrow{background:#fff;color:#000}
 .count{color:var(--muted);font-size:.85rem;white-space:nowrap}
 #pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
@@ -159,7 +160,7 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
 <div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
 
 <div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
-  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
   <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
   <div class="setrow"><b>Help</b></div>
   <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>

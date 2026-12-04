@@ -11,3 +11,6 @@ After EVERY change, however small, you MUST `git add` the changed files, `git co
 
 ## MANDATORY: exam time and timer
 The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key; if the user sends no answers, work out the right answers from the passage yourself (mark the key unofficial), then take the test and report the score. Full rules: `system/ai/exam-time-rules.md`.
+
+## MANDATORY: VS Code theme
+The exam website must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text). Never change it. Full rules: `system/ai/exam-time-rules.md`.
