@@ -17,6 +17,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 .brand b{display:block;font-size:1rem}
 .brand span{font-size:.82rem;color:var(--muted)}
 .brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
 .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
 .ibtn:hover{background:var(--panel)}
@@ -122,8 +127,10 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
 </div></div>
 
 <header>
-  <div class="brand"><b id="tTitle">Reading Test</b><span id="timer"></span></div>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
   <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
     <button class="ibtn" id="btnFlag">⚑ Review</button>
     <button class="ibtn" id="btnNotes">Notepad</button>
     <button class="ibtn" id="btnFull">Fullscreen</button>
@@ -167,7 +174,7 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
 
 /* ---------- loading ---------- */
 function boot(){
@@ -213,7 +220,7 @@ function control(g,n){
 function start(test){
   T=test;Q=[];
   STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
-  secs=Math.round((T.durationMinutes||60)*60);
+  total=Math.round((T.durationMinutes||60)*60);secs=total;
   $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
   var left="",right="";
   T.parts.forEach(function(p,pi){
@@ -396,13 +403,20 @@ $("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[cu
 
 /* ---------- timer ---------- */
 function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
-function tick(){
-  $("#timer").textContent=(secs>=60?Math.ceil(secs/60)+" minutes":fmt(secs))+" remaining";
-  $("#timer").className=secs<=300?"low":"";
-  if(secs<=0){clearInterval(timerId);doSubmit();return}
-  secs--;if(secs%5===0)save();
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
 }
-function tickStart(){clearInterval(timerId);tick();timerId=setInterval(tick,1000)}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
 
 /* ---------- divider ---------- */
 (function(){
@@ -496,6 +510,7 @@ $("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
 $("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
 function doSubmit(){
   if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
   try{localStorage.removeItem(STORE)}catch(e){}
   document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
   Q.forEach(function(q){
