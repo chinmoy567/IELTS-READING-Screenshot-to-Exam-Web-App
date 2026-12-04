@@ -4,7 +4,7 @@ Turn screenshots of IELTS Reading material into a computer-based IELTS Reading t
 
 ## Use it
 1. Open this folder in your AI tool (Claude Code, GitHub Copilot, Antigravity).
-2. Attach the passage, question and **answer** screenshots, and tell it **how many minutes** you want. Say: **"make me a reading test"**.
+2. Attach the passage, question and **answer** screenshots (optional: with none, the AI works out the answers and takes the test itself), and tell it **how many minutes** you want. Say: **"make me a reading test"**.
    (Full 3 parts with no time given = 60 minutes. For a single part, the AI will ask if you forget the time.)
 3. The AI creates the test and builds the exam.
 4. **Double-click the new file in `exams/`** and take the test. A countdown clock runs at the top. Results appear when you press Submit.

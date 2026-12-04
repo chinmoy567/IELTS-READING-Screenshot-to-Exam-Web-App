@@ -6,4 +6,4 @@ Read `AGENTS.md` and follow it.
 After EVERY change, however small, you MUST `git add` the changed files, `git commit` with a clear message, and `git push`, before you do anything else or end your reply. Never force-push, never commit secrets, never leave work uncommitted. Full rules: `system/ai/git-rules.md`.
 
 ## MANDATORY: exam time and timer
-The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key. Full rules: `system/ai/exam-time-rules.md`.
+The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key; if the user sends no answers, work out the right answers from the passage yourself (mark the key unofficial), then take the test and report the score. Full rules: `system/ai/exam-time-rules.md`.
