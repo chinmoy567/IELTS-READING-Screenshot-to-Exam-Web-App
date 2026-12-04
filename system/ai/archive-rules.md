@@ -1,0 +1,9 @@
+# ARCHIVE RULES (mandatory, every AI tool)
+
+When a test is finished, move it out of the way into `archive/`.
+
+1. **A test is finished** when the exam has been taken and scored (by the user, or by the AI when there was no answer key), or the user says they are done with it.
+2. **Archive it automatically.** Without asking, `git mv` both `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push (see `system/ai/git-rules.md`).
+3. **Never delete** a test. Archive only. Never touch `system/`.
+4. **Retake:** if the user asks to retake an archived test, `git mv` both files back to `tests/` and `exams/`, or rebuild the HTML from the JSON with `system/tools/build-exam.js`.
+5. **Tell the user** what was archived, in one line.
