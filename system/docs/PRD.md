@@ -18,6 +18,18 @@ Two parts, kept separate so that any AI tool can do the work:
 
 The AI only writes JSON. That is small, easy to validate, and works in any tool, free or paid.
 
+## 3a. What the user sends each time
+1. Passage screenshots. 2. Question screenshots. 3. **Answer** screenshots (the official key). 4. **The time** for this exam.
+Usually Part 3; sometimes Part 2 only, Part 1 only, or all 3 parts.
+
+### Time rules
+- The exam time is exactly what the user says. The AI never chooses it.
+- All 3 parts with no time given: **60 minutes** (the real IELTS Reading time). One total time.
+- A single part with no time given: the AI asks.
+- `durationMinutes` is required in every test file and the validator rejects a file without it.
+- Answers come from the user's answer screenshots (`answerKey: official`). Unofficial keys only if the user sent none.
+- Everything must look and behave like the real computer-delivered IELTS Reading test.
+
 ## 4. Workflow
 1. User attaches the screenshots in the AI tool and says "make a reading test".
 2. The AI follows the skill (`system/ai/instructions.md`), writes `tests/<name>.json`, validates it with `node system/tools/validate-test.js`.
@@ -43,7 +55,7 @@ The signposts must stay at the top level of the project because the tools only l
 - **Footer navigator:** every part is shown. The current part lists its question numbers; other parts show "x of y answered". Answered questions are marked, flagged questions show ⚑. Previous/next arrows move question to question and across parts.
 - **Highlight and Note:** select passage text; popup offers Highlight or Note. Click a highlight to remove it. Notepad panel lists notes with search. Highlights persist when switching parts.
 - **Options:** Contrast (black on white, white on black, black on yellow), text size, help text.
-- **Timer:** 60 minutes for a full test, 20 for a single passage. Auto-submits at zero. No extra time to transfer answers.
+- **Timer (mandatory):** a large countdown clock at the top (mm:ss, for example 19:58) that ticks every second, shows time used so far, turns red in the last 5 minutes, can be hidden/shown (as in the real test), and submits the exam automatically at 00:00. It is clock-based, so it stays correct if the tab is in the background. No extra time to transfer answers.
 - **Submit:** confirmation that lists unanswered questions.
 - **Refresh safety:** answers, flags and remaining time are kept in the browser until Submit.
 
@@ -87,6 +99,8 @@ exams/                           generated exams, double-click to start
 tests/                           test data files (JSON), written by the AI
 system/
   ai/instructions.md             master instructions for every AI tool
+  ai/exam-time-rules.md          mandatory time, answer-key and timer rules
+  ai/git-rules.md                mandatory commit-and-push rules
   ai/test-schema.md              exact JSON format
   player/player.html             exam player (fixed)
   tools/validate-test.js         checks a test file

@@ -10,3 +10,6 @@ JSON format: `system/ai/test-schema.md`. Folder map: `README.md`.
 
 Short version: transcribe the images exactly into `tests/<name>.json` (never edit the player), validate with `node system/tools/validate-test.js tests/<name>.json`, build with `node system/tools/build-exam.js tests/<name>.json`, then tell the user to double-click `exams/<name>.html`.
 Never invent text. Ask for a clearer image if anything is unreadable.
+
+## MANDATORY: exam time and timer
+The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key. Full rules: `system/ai/exam-time-rules.md`.
