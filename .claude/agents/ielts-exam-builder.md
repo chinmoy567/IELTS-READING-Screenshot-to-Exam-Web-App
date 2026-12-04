@@ -19,3 +19,4 @@ The exam website must look like the default VS Code dark theme (gray `#1e1e1e` b
 
 ## MANDATORY: archive finished tests
 When a test is finished (taken and scored, or the user says done), `git mv` its `tests/<name>.json` and `exams/<name>.html` into `archive/`, then commit and push. Never delete. Full rules: `system/ai/archive-rules.md`.
+\n## MANDATORY: images folder\nRead the user's screenshots (passage, questions, answers) from the `images/` folder. They are private and git-ignored: never commit or push them. Full rules: `system/ai/instructions.md`.\n

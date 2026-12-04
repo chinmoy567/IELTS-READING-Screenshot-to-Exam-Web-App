@@ -7,3 +7,4 @@ When a test is finished, move it out of the way into `archive/`.
 3. **Never delete** a test. Archive only. Never touch `system/`.
 4. **Retake:** if the user asks to retake an archived test, `git mv` both files back to `tests/` and `exams/`, or rebuild the HTML from the JSON with `system/tools/build-exam.js`.
 5. **Tell the user** what was archived, in one line.
+6. **Images too:** also move the test's screenshots from `images/` into `archive/images/<name>/` (plain `mv`, they are git-ignored). Leave `images/README.md` in place.
