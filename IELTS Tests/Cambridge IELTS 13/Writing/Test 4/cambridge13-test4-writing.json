@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 13 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The plans below show the layout of a university’s sports centre now, and how it will look after redevelopment.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Plans showing the present layout and future redevelopment of a university sports centre."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>In spite of the advances made in agriculture, many people around the world still go hungry.<br><br>Why is this the case?<br><br>What can be done about this problem?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
