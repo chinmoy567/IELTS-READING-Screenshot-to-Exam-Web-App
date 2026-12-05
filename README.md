@@ -13,7 +13,7 @@ Turn screenshots of IELTS Reading material into a computer-based IELTS Reading t
 ```
 exams/        your ready exams: double-click one              ← you use this
 tests/        the test data, one file per test                ← the AI writes this
-books/        source book PDFs (git-ignored, never committed)
+books/        source book PDFs (committed to GitHub)
 IELTS Tests/  every Cambridge book's reading tests, one folder per book
 archive/      finished tests (single tests you are done with)
 system/       everything that makes it work                   ← you can ignore it
