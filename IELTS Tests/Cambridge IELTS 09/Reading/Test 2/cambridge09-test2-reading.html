@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS 9 Academic – Test 2 – Reading","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.","passage":{"heading":"","paragraphs":[{"label":"A","text":"Hearing impairment or other auditory function deficit in young children can have a major impact on their development of speech and communication, resulting in a detrimental effect on their ability to learn at school. This is likely to have major consequences for the individual and the population as a whole. The New Zealand Ministry of Health has found from research carried out over two decades that 6–10% of children in that country are affected by hearing loss."},{"label":"B","text":"A preliminary study in New Zealand has shown that classroom noise presents a major concern for teachers and pupils. Modern teaching practices, the organisation of desks in the classroom, poor classroom acoustics, and mechanical means of ventilation such as air-conditioning units all contribute to the number of children unable to comprehend the teacher’s voice. Education researchers Nelson and Soli have also suggested that recent trends in learning often involve collaborative interaction of multiple minds and tools as much as individual possession of information. This all amounts to heightened activity and noise levels, which have the potential to be particularly serious for children experiencing auditory function deficit. Noise in classrooms can only exacerbate their difficulty in comprehending and processing verbal communication with other children and instructions from the teacher."},{"label":"C","text":"Children with auditory function deficit are potentially failing to learn to their maximum potential because of noise levels generated in classrooms. The effects of noise on the ability of children to learn effectively in typical classroom environments are now the subject of increasing concern. The International Institute of Noise Control Engineering (I–INCE), on the advice of the World Health Organization, has established an international working party, which includes New Zealand, to evaluate noise and reverberation control for school rooms."},{"label":"D","text":"While the detrimental effects of noise in classroom situations are not limited to children experiencing disability, those with a disability that affects their processing of speech and verbal communication could be extremely vulnerable. The auditory function deficits in question include hearing impairment, autistic spectrum disorders (ASD) and attention deficit disorders (ADD/ADHD)."},{"label":"E","text":"Autism is considered a neurological and genetic life-long disorder that causes discrepancies in the way information is processed. This disorder is characterised by interlinking problems with social imagination, social communication and social interaction. According to Janzen, this affects the ability to understand and relate in typical ways to people, understand events and objects in the environment, and understand or respond to sensory stimuli. Autism does not allow learning or thinking in the same ways as in children who are developing normally."},"Autistic spectrum disorders often result in major difficulties in comprehending verbal information and speech processing. Those experiencing these disorders often find sounds such as crowd noise and the noise generated by machinery painful and distressing. This is difficult to scientifically quantify as such extra-sensory stimuli vary greatly from one autistic individual to another. But a child who finds any type of noise in their classroom or learning space intrusive is likely to be adversely affected in their ability to process information.",{"label":"F","text":"The attention deficit disorders are indicative of neurological and genetic disorders and are characterised by difficulties with sustaining attention, effort and persistence, organisation skills and disinhibition. Children experiencing these disorders find it difficult to screen out unimportant information, and focus on everything in the environment rather than attending to a single activity. Background noise in the classroom becomes a major distraction, which can affect their ability to concentrate."},{"label":"G","text":"Children experiencing an auditory function deficit can often find speech and communication very difficult to isolate and process when set against high levels of background noise. These levels come from outside activities that penetrate the classroom structure, from teaching activities, and other noise generated inside, which can be exacerbated by room reverberation. Strategies are needed to obtain the optimum classroom construction and perhaps a change in classroom culture and methods of teaching. In particular, the effects of noisy classrooms and activities on those experiencing disabilities in the form of auditory function deficit need thorough investigation. It is probable that many undiagnosed children exist in the education system with ‘invisible’ disabilities. Their needs are less likely to be met than those of children with known disabilities."},{"label":"H","text":"The New Zealand Government has developed a New Zealand Disability Strategy and has embarked on a wide-ranging consultation process. The strategy recognises that people experiencing disability face significant barriers in achieving a full quality of life in areas such as attitude, education, employment and access to services. Objective 3 of the New Zealand Disability Strategy is to ‘Provide the Best Education for Disabled People’ by improving education so that all children, youth learners and adult learners will have equal opportunities to learn and develop within their already existing local school. For a successful education, the learning environment is vitally significant, so any effort to improve this is likely to be of great benefit to all children, but especially to those with auditory function disabilities."},{"label":"I","text":"A number of countries are already in the process of formulating their own standards for the control and reduction of classroom noise. New Zealand will probably follow their example. The literature to date on noise in school rooms appears to focus on the effects on schoolchildren in general, their teachers and the hearing impaired. Only limited attention appears to have been given to those students experiencing the other disabilities involving auditory function deficit. It is imperative that the needs of these children are taken into account in the setting of appropriate international standards to be promulgated in future."}]},"groups":[{"type":"select","from":1,"to":6,"instructions":"Reading Passage 1 has nine sections, \u003cb>A–I\u003c/b>.\u003cbr>Which section contains the following information?\u003cbr>Write the correct letter, \u003cb>A–I\u003c/b>, in boxes 1–6 on your answer sheet.","options":{"A":"","B":"","C":"","D":"","E":"","F":"","G":"","H":"","I":""},"items":[{"n":1,"label":"an account of a national policy initiative","answer":"H"},{"n":2,"label":"a description of a global team effort","answer":"C"},{"n":3,"label":"a hypothesis as to one reason behind the growth in classroom noise","answer":"B"},{"n":4,"label":"a demand for suitable worldwide regulations","answer":"I"},{"n":5,"label":"a list of medical conditions which place some children more at risk from noise than others","answer":"D"},{"n":6,"label":"the estimated proportion of children in New Zealand with auditory problems","answer":"A"}]},{"type":"gap","from":7,"to":10,"instructions":"Answer the questions below.\u003cbr>Choose \u003cb>NO MORE THAN TWO WORDS AND/OR A NUMBER\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 7–10 on your answer sheet.","text":"\u003cb>7\u003c/b> For what period of time has hearing loss in schoolchildren been studied in New Zealand? {7}\u003cbr>\u003cb>8\u003c/b> In addition to machinery noise, what other type of noise can upset children with autism? {8}\u003cbr>\u003cb>9\u003c/b> What term is used to describe the hearing problems of schoolchildren which have not been diagnosed? {9}\u003cbr>\u003cb>10\u003c/b> What part of the New Zealand Disability Strategy aims to give schoolchildren equal opportunity? {10}","answers":{"7":"two decades","8":"crowd noise|crowd","9":"invisible disabilities|invisible disability|invisible","10":"Objective 3"}},{"type":"mc-multi","from":11,"to":12,"instructions":"Choose \u003cb>TWO\u003c/b> letters, \u003cb>A–F\u003c/b>.\u003cbr>Write the correct letters in boxes 11 and 12 on your answer sheet.","text":"The list below includes factors contributing to classroom noise.\u003cbr>Which \u003cb>TWO\u003c/b> are mentioned by the writer of the passage?","options":{"A":"current teaching methods","B":"echoing corridors","C":"cooling systems","D":"large class sizes","E":"loud-voiced teachers","F":"playground games"},"answers":["A","C"]},{"type":"mc","from":13,"to":13,"instructions":"Choose the correct letter, \u003cb>A, B, C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in box 13 on your answer sheet.","questions":[{"n":13,"text":"What is the writer’s overall purpose in writing this article?","options":{"A":"to compare different methods of dealing with auditory problems","B":"to provide solutions for overly noisy learning environments","C":"to increase awareness of the situation of children with auditory problems","D":"to promote New Zealand as a model for other countries to follow"},"answer":"C"}]}]},{"label":"Part 2","banner":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.","passage":{"heading":"Venus in transit","byline":"June 2004 saw the first passage, known as a ‘transit’, of the planet Venus across the face of the Sun in 122 years. Transits have helped shape our view of the whole Universe, as Heather Cooper and Nigel Henbest explain","paragraphs":[{"label":"A","text":"On 8 June 2004, more than half the population of the world were treated to a rare astronomical event. For over six hours, the planet Venus steadily inched its way over the surface of the Sun. This ‘transit’ of Venus was the first since 6 December 1882. On that occasion, the American astronomer Professor Simon Newcomb led a party to South Africa to observe the event. They were based at a girls’ school, where – it is alleged – the combined forces of three schoolmistresses outperformed the professionals with the accuracy of their observations."},{"label":"B","text":"For centuries, transits of Venus have drawn explorers and astronomers alike to the four corners of the globe. And you can put it all down to the extraordinary polymath Edmond Halley. In November 1677, Halley observed a transit of the innermost planet, Mercury, from the desolate island of St Helena in the South Pacific. He realised that, from different latitudes, the passage of the planet across the Sun’s disc would appear to differ. By timing the transit from two widely-separated locations, teams of astronomers could calculate the parallax angle – the apparent difference in position of an astronomical body due to a difference in the observer’s position. Calculating this angle would allow astronomers to measure what was then the ultimate goal: the distance of the Earth from the Sun. This distance is known as the ‘astronomical unit’ or AU."},{"label":"C","text":"Halley was aware that the AU was one of the most fundamental of all astronomical measurements. Johannes Kepler, in the early 17th century, had shown that the distances of the planets from the Sun governed their orbital speeds, which were easily measurable. But no-one had found a way to calculate accurate distances to the planets from the Earth. The goal was to measure the AU; then, knowing the orbital speeds of all the other planets round the Sun, the scale of the Solar System would fall into place. However, Halley realised that Mercury was so far away that its parallax angle would be very difficult to determine. As Venus was closer to the Earth, its parallax angle would be larger, and Halley worked out that by using Venus it would be possible to measure the Sun’s distance to 1 part in 500. But there was a problem: transits of Venus, unlike those of Mercury, are rare, occurring in pairs roughly eight years apart every hundred or so years. Nevertheless, he accurately predicted that Venus would cross the face of the Sun in both 1761 and 1769 – though he didn’t survive to see either."},{"label":"D","text":"Inspired by Halley’s suggestion of a way to pin down the scale of the Solar System, teams of British and French astronomers set out on expeditions to places as diverse as India and Siberia. But things weren’t helped by Britain and France being at war. The person who deserves most sympathy is the French astronomer Guillaume Le Gentil. He was thwarted by the fact that the British were besieging his observation site at Pondicherry in India. Fleeing on a French warship crossing the Indian Ocean, Le Gentil saw a wonderful transit – but the ship’s pitching and rolling ruled out any attempt at making accurate observations. Undaunted, he remained south of the equator, keeping himself busy by studying the islands of Mauritius and Madagascar before setting off to observe the next transit in the Philippines. Ironically after travelling nearly 50,000 kilometres, his view was clouded out at the last moment, a very dispiriting experience."},{"label":"E","text":"While the early transit timings were as precise as instruments would allow, the measurements were dogged by the ‘black drop’ effect. When Venus begins to cross the Sun’s disc, it looks smeared not circular – which makes it difficult to establish timings. This is due to diffraction of light. The second problem is that Venus exhibits a halo of light when it is seen just outside the Sun’s disc. While this showed astronomers that Venus was surrounded by a thick layer of gases refracting sunlight around it, both effects made it impossible to obtain accurate timings."},{"label":"F","text":"But astronomers laboured hard to analyse the results of these expeditions to observe Venus transits. Johann Franz Encke, Director of the Berlin Observatory, finally determined a value for the AU based on all these parallax measurements: 153,340,000 km. Reasonably accurate for the time, that is quite close to today’s value of 149,597,870 km, determined by radar, which has now superseded transits and all other methods in accuracy. The AU is a cosmic measuring rod, and the basis of how we scale the Universe today. The parallax principle can be extended to measure the distances to the stars. If we look at a star in January – when Earth is at one point in its orbit – it will seem to be in a different position from where it appears six months later. Knowing the width of Earth’s orbit, the parallax shift lets astronomers calculate the distance."},{"label":"G","text":"June 2004’s transit of Venus was thus more of an astronomical spectacle than a scientifically important event. But such transits have paved the way for what might prove to be one of the most vital breakthroughs in the cosmos – detecting Earth-sized planets orbiting other stars."}]},"groups":[{"type":"select","from":14,"to":17,"instructions":"Reading Passage 2 has seven paragraphs, \u003cb>A–G\u003c/b>.\u003cbr>Which paragraph contains the following information?\u003cbr>Write the correct letter, \u003cb>A–G\u003c/b>, in boxes 14–17 on your answer sheet.","options":{"A":"","B":"","C":"","D":"","E":"","F":"","G":""},"items":[{"n":14,"label":"examples of different ways in which the parallax principle has been applied","answer":"F"},{"n":15,"label":"a description of an event which prevented a transit observation","answer":"D"},{"n":16,"label":"a statement about potential future discoveries leading on from transit observations","answer":"G"},{"n":17,"label":"a description of physical states connected with Venus which early astronomical instruments failed to overcome","answer":"E"}]},{"type":"select","from":18,"to":21,"instructions":"Look at the following statements (Questions 18–21) and the list of people below.\u003cbr>Match each statement with the correct person, \u003cb>A, B, C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter, \u003cb>A, B, C\u003c/b> or \u003cb>D\u003c/b>, in boxes 18–21 on your answer sheet.","list":{"A":"Edmond Halley","B":"Johannes Kepler","C":"Guillaume Le Gentil","D":"Johann Franz Encke"},"options":{"A":"","B":"","C":"","D":""},"items":[{"n":18,"label":"He calculated the distance of the Sun from the Earth based on observations of Venus with a fair degree of accuracy.","answer":"D"},{"n":19,"label":"He understood that the distance of the Sun from the Earth could be worked out by comparing observations of a transit.","answer":"A"},{"n":20,"label":"He realised that the time taken by a planet to go round the Sun depends on its distance from the Sun.","answer":"B"},{"n":21,"label":"He witnessed a Venus transit but was unable to make any calculations.","answer":"C"}]},{"type":"tfng","from":22,"to":26,"instructions":"Do the following statements agree with the information given in Reading Passage 2?\u003cbr>In boxes 22–26 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information on this","questions":[{"n":22,"text":"Halley observed one transit of the planet Venus.","answer":"FALSE"},{"n":23,"text":"Le Gentil managed to observe a second Venus transit.","answer":"FALSE"},{"n":24,"text":"The shape of Venus appears distorted when it starts to pass in front of the Sun.","answer":"TRUE"},{"n":25,"text":"Early astronomers suspected that the atmosphere on Venus was toxic.","answer":"NOT GIVEN"},{"n":26,"text":"The parallax principle allows astronomers to work out how far away distant stars are from the Earth.","answer":"TRUE"}]}]},{"label":"Part 3","banner":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.","passage":{"heading":"A neuroscientist reveals how to think differently","paragraphs":["In the last decade a revolution has occurred in the way that scientists think about the brain. We now know that the decisions humans make can be traced to the firing patterns of neurons in specific parts of the brain. These discoveries have led to the field known as neuroeconomics, which studies the brain’s secrets to success in an economic environment that demands innovation and being able to do things differently from competitors. A brain that can do this is an iconoclastic one. Briefly, an iconoclast is a person who does something that others say can’t be done.","This definition implies that iconoclasts are different from other people, but more precisely, it is their brains that are different in three distinct ways: perception, fear response, and social intelligence. Each of these three functions utilizes a different circuit in the brain. Naysayers might suggest that the brain is irrelevant, that thinking in an original, even revolutionary, way is more a matter of personality than brain function. But the field of neuroeconomics was born out of the realization that the physical workings of the brain place limitations on the way we make decisions. By understanding these constraints, we begin to understand why some people march to a different drumbeat.","The first thing to realize is that the brain suffers from limited resources. It has a fixed energy budget, about the same as a 40 watt light bulb, so it has evolved to work as efficiently as possible. This is where most people are impeded from being an iconoclast. For example, when confronted with information streaming from the eyes, the brain will interpret this information in the quickest way possible. Thus it will draw on both past experience and any other source of information, such as what other people say, to make sense of what it is seeing. This happens all the time. The brain takes shortcuts that work so well we are hardly ever aware of them. We think our perceptions of the world are real, but they are only biological and electrical rumblings. Perception is not simply a product of what your eyes or ears transmit to your brain. More than the physical reality of photons or sound waves, perception is a product of the brain.","Perception is central to iconoclasm. Iconoclasts see things differently to other people. Their brains do not fall into efficiency pitfalls as much as the average person’s brain. Iconoclasts, either because they were born that way or through learning, have found ways to work around the perceptual shortcuts that plague most people. Perception is not something that is hardwired into the brain. It is a learned process, which is both a curse and an opportunity for change. The brain faces the fundamental problem of interpreting physical stimuli from the senses. Everything the brain sees, hears, or touches has multiple interpretations. The one that is ultimately chosen is simply the brain’s best theory. In technical terms, these conjectures have their basis in the statistical likelihood of one interpretation over another and are heavily influenced by past experience and, importantly for potential iconoclasts, what other people say.","The best way to see things differently to other people is to bombard the brain with things it has never encountered before. Novelty releases the perceptual process from the chains of past experience and forces the brain to make new judgments. Successful iconoclasts have an extraordinary willingness to be exposed to what is fresh and different. Observation of iconoclasts shows that they embrace novelty while most people avoid things that are different.","The problem with novelty, however, is that it tends to trigger the brain’s fear system. Fear is a major impediment to thinking like an iconoclast and stops the average person in his tracks. There are many types of fear, but the two that inhibit iconoclastic thinking and people generally find difficult to deal with are fear of uncertainty and fear of public ridicule. These may seem like trivial phobias. But fear of public speaking, which everyone must do from time to time, afflicts one-third of the population. This makes it too common to be considered a mental disorder. It is simply a common variant of human nature, one which iconoclasts do not let inhibit their reactions.","Finally, to be successful iconoclasts, individuals must sell their ideas to other people. This is where social intelligence comes in. Social intelligence is the ability to understand and manage people in a business setting. In the last decade there has been an explosion of knowledge about the social brain and how the brain works when groups coordinate decision making. Neuroscience has revealed which brain circuits are responsible for functions like understanding what other people think, empathy, fairness, and social identity. These brain regions play key roles in whether people convince others of their ideas. Perception is important in social cognition too. The perception of someone’s enthusiasm, or reputation, can make or break a deal. Understanding how perception becomes intertwined with social decision making shows why successful iconoclasts are so rare.","Iconoclasts create new opportunities in every area from artistic expression to technology to business. They supply creativity and innovation not easily accomplished by committees. Rules aren’t important to them. Iconoclasts face alienation and failure, but can also be a major asset to any organization. It is crucial for success in any field to understand how the iconoclastic mind works."]},"groups":[{"type":"mc","from":27,"to":31,"instructions":"Choose the correct letter, \u003cb>A, B, C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in boxes 27–31 on your answer sheet.","questions":[{"n":27,"text":"Neuroeconomics is a field of study which seeks to","options":{"A":"cause a change in how scientists understand brain chemistry.","B":"understand how good decisions are made in the brain.","C":"understand how the brain is linked to achievement in competitive fields.","D":"trace the specific firing patterns of neurons in different areas of the brain."},"answer":"C"},{"n":28,"text":"According to the writer, iconoclasts are distinctive because","options":{"A":"they create unusual brain circuits.","B":"their brains function differently.","C":"their personalities are distinctive.","D":"they make decisions easily."},"answer":"B"},{"n":29,"text":"According to the writer, the brain works efficiently because","options":{"A":"it uses the eyes quickly.","B":"it interprets data logically.","C":"it generates its own energy.","D":"it relies on previous events."},"answer":"D"},{"n":30,"text":"The writer says that perception is","options":{"A":"a combination of photons and sound waves.","B":"a reliable product of what your senses transmit.","C":"a result of brain processes.","D":"a process we are usually conscious of."},"answer":"C"},{"n":31,"text":"According to the writer, an iconoclastic thinker","options":{"A":"centralises perceptual thinking in one part of the brain.","B":"avoids cognitive traps.","C":"has a brain that is hardwired for learning.","D":"has more opportunities than the average person."},"answer":"B"}]},{"type":"ynng","from":32,"to":37,"instructions":"Do the following statements agree with the claims of the writer in Reading Passage 3?\u003cbr>In boxes 32–37 on your answer sheet, write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the claims of the writer\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the claims of the writer\u003cbr>\u003cb>NOT GIVEN\u003c/b> if it is impossible to say what the writer thinks about this","questions":[{"n":32,"text":"Exposure to different events forces the brain to think differently.","answer":"YES"},{"n":33,"text":"Iconoclasts are unusually receptive to new experiences.","answer":"YES"},{"n":34,"text":"Most people are too shy to try different things.","answer":"NOT GIVEN"},{"n":35,"text":"If you think in an iconoclastic way, you can easily overcome fear.","answer":"NO"},{"n":36,"text":"When concern about embarrassment matters less, other fears become irrelevant.","answer":"NOT GIVEN"},{"n":37,"text":"Fear of public speaking is a psychological illness.","answer":"NO"}]},{"type":"dnd","from":38,"to":40,"instructions":"Complete each sentence with the correct ending, \u003cb>A–E\u003c/b>, below.\u003cbr>Write the correct letter, \u003cb>A–E\u003c/b>, in boxes 38–40 on your answer sheet.","list":{"A":"requires both perceptual and social intelligence skills.","B":"focuses on how groups decide on an action.","C":"works in many fields, both artistic and scientific.","D":"leaves one open to criticism and rejection.","E":"involves understanding how organisations manage people."},"items":[{"n":38,"label":"Thinking like a successful iconoclast is demanding because it"},{"n":39,"label":"The concept of the social brain is useful to iconoclasts because it"},{"n":40,"label":"Iconoclasts are generally an asset because their way of thinking"}],"answers":{"38":"A","39":"B","40":"C"}}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>
