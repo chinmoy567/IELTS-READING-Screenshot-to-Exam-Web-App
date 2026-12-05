@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 17 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The maps below show an industrial area in the town of Norbiton, and planned future development of the site.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two maps of the Norbiton industrial area: now (factories around a roundabout, river and farmland to the north, town to the west) and the planned future development (housing, shops, medical centre, playground, school, new road across the river)"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>It is important for people to take risks, both in their professional lives and their personal lives.</i><br><br><i>Do you think the advantages of taking risks outweigh the disadvantages?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
