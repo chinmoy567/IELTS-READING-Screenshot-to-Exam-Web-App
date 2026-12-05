@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 10 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The charts below show what UK graduate and postgraduate students who did not go into full-time work did after leaving college in 2008.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two bar charts of the destinations of UK graduates and postgraduates who did not go into full-time work in 2008: part-time work, voluntary work, further study and unemployment."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>Countries are becoming more and more similar because people are able to buy the same products anywhere in the world.<br><br>Do you think this is a positive or negative development?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
