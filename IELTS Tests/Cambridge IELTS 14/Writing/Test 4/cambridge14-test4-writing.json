@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 14 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The plans below show a public park when it first opened in 1920 and the same park today.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two plans of Grange Park between Arnold Avenue and Eldon Street. In 1920: three rose gardens, a stage for musicians, a fountain, a pond for water plants, a glasshouse, seats around the edges and two entrances. Today: one rose garden in the corner and one in the centre surrounded by seats, an amphitheatre for concerts, a cafe, a children’s play area, a water feature, two entrances and an entrance to an underground car park."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Nowadays many people choose to be self-employed, rather than to work for a company or organisation.</i><br><br><i>Why might this be the case?</i><br><br><i>What could be the disadvantages of being self-employed?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
