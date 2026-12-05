@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 14 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The diagram below shows how electricity is generated in a hydroelectric power station.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Process diagram of a hydroelectric power station: a river feeds a high-level reservoir behind a dam; by day the intake is open and water flows down to reversible turbines that operate the generator, with power lines to the national grid, and then into the low-level reservoir; by night the intake is closed and the turbines pump water back up into the high-level reservoir."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Some people say that music is a good way of bringing people of different cultures and ages together.</i><br><br><i>To what extent do you agree or disagree with this opinion?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
