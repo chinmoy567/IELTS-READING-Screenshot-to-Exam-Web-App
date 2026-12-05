@@ -2,7 +2,8 @@
 // Renders every page and OCRs it with Windows OCR (free, local). Output: <outDir>/p-NNN.png + p-NNN.txt.
 // Then writes <outDir>/index.json: where each test's Reading passages, questions and answer key are.
 const fs=require("fs"),path=require("path"),cp=require("child_process");
-const [pdf,out,dpi="170"]=process.argv.slice(2);
+const WR=process.argv.includes("--writing");
+const [pdf,out,dpi="170"]=process.argv.slice(2).filter(a=>a!=="--writing");
 if(!pdf||!out){console.error("Usage: node system/tools/book-ocr.js <book.pdf> <outDir> [dpi]");process.exit(2);}
 fs.mkdirSync(out,{recursive:true});
 if(!fs.readdirSync(out).some(f=>f.endsWith(".png"))){
@@ -32,3 +33,5 @@ for(const k of nums){const t=idx.tests[k];if(!t.readingStart)continue;
   t.readingEnd=end;}
 fs.writeFileSync(path.join(out,"index.json"),JSON.stringify(idx,null,2));
 console.log(JSON.stringify(idx,null,2));
+// Optional: node book-ocr.js <pdf> <outDir> [dpi] --writing  also records writingStart/writingEnd per test in index.json (book-writing-pages.js). Without the flag nothing changes.
+if(WR)cp.spawnSync("node",[path.join(__dirname,"book-writing-pages.js"),out,"--write"],{stdio:"inherit"});
