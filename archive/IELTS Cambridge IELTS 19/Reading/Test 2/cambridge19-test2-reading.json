@@ -34,9 +34,9 @@
             "1": "piston",
             "2": "coal",
             "3": "workshops",
-            "4": "labour",
+            "4": "labour|labor",
             "5": "quality",
-            "6": "railways",
+            "6": "railway|railways",
             "7": "sanitation"
           }
         },
