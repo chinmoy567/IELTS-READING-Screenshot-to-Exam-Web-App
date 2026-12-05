@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 14 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The charts below show the average percentages in typical meals of three types of nutrients, all of which may be unhealthy if eaten too much.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Three pie charts of the average percentages of sodium, saturated fat and added sugar in typical meals consumed in the USA, split into breakfast, lunch, dinner and snacks. Sodium: breakfast 14%, lunch 29%, dinner 43%, snacks 14%. Saturated fat: breakfast 16%, lunch 26%, dinner 37%, snacks 21%. Added sugar: breakfast 16%, lunch 19%, dinner 23%, snacks 42%."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Some people believe that it is best to accept a bad situation, such as an unsatisfactory job or shortage of money. Others argue that it is better to try and improve such situations.</i><br><br><i>Discuss both these views and give your own opinion.</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
