@@ -3,5 +3,3 @@ images/*
 !images/README.md
 archive/images/
 
-# Source book PDFs (copyrighted, large): never commit
-*.pdf
