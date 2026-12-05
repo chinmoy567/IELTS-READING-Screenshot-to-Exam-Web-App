@@ -9,7 +9,7 @@ Follow `AGENTS.md` (all MANDATORY sections) and `system/ai/instructions.md` + `s
 **Never read the whole PDF as images.** Use the local OCR tools; look at an image only where listed below.
 
 ## Output layout
-`archive/<Book name>/Reading/Test N/<book>-testN-reading.json` + `.html` (one folder per test). Keep the PDF out of git (`*.pdf` is git-ignored).
+`IELTS Tests/<Book name>/Reading/Test N/<book>-testN-reading.json` + `.html` (one folder per test). Keep the PDF out of git (`*.pdf` is git-ignored).
 Before building, move any older test in `tests/` and `exams/` into `archive/` (archive rule).
 
 ## Steps

@@ -14,6 +14,8 @@ Turn screenshots of IELTS Reading material into a computer-based IELTS Reading t
 exams/        your ready exams: double-click one              ← you use this
 tests/        the test data, one file per test                ← the AI writes this
 books/        source book PDFs (git-ignored, never committed)
+IELTS Tests/  every Cambridge book's reading tests, one folder per book
+archive/      finished tests (single tests you are done with)
 system/       everything that makes it work                   ← you can ignore it
   ai/           the instructions the AI follows (one master copy)
   player/       the exam screen
@@ -25,7 +27,7 @@ README.md, AGENTS.md
 ```
 
 ## Whole Cambridge book (PDF)
-Give the AI the PDF and say "make the reading tests from this book". It OCRs the book locally (free), builds one exam per test into `archive/<Book>/Reading/Test N/`, and checks every test against the book with `system/tools/verify-test.js` and the `ielts-book-verifier` agent. See `.claude/skills/cambridge-book-reading/SKILL.md`.
+Give the AI the PDF and say "make the reading tests from this book". It OCRs the book locally (free), builds one exam per test into `IELTS Tests/<Book>/Reading/Test N/`, and checks every test against the book with `system/tools/verify-test.js` and the `ielts-book-verifier` agent. See `.claude/skills/cambridge-book-reading/SKILL.md`.
 
 ## Commands (needs Node.js)
 ```
