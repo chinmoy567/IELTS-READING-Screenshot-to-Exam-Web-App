@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 21 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The chart and table below show the results of a survey of library users at a university.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Pie chart of categories of library users (full-time undergraduate 44%, full-time postgraduate 25%, part-time postgraduate 16%, distance learning 8%, academic staff 7%) and a table of library user satisfaction percentages for five services"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Some people argue that primary schools focus too much on formal learning.</i><br><br><i>To what extent do you agree with this opinion?</i><br><br><i>How important do you think it is for children to play as well as learn in the primary school classroom?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
