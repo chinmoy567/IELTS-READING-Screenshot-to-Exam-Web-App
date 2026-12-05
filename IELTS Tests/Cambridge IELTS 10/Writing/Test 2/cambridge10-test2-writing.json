@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 10 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The tables below give information about sales of Fairtrade*-labelled coffee and bananas in 1999 and 2004 in five European countries.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two tables of Fairtrade-labelled coffee and banana sales in millions of euros in 1999 and 2004 for five European countries, with a footnote defining Fairtrade."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>Some people think that all university students should study whatever they like. Others believe that they should only be allowed to study subjects that will be useful in the future, such as those related to science and technology.<br><br>Discuss both these views and give your own opinion.</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
