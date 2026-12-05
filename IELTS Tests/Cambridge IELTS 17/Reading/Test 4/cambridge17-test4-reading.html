@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS 17 Academic – Test 4 – Reading","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.","passage":{"heading":"Bats to the rescue","byline":"How Madagascar’s bats are helping to save the rainforest","paragraphs":["There are few places in the world where relations between agriculture and conservation are more strained. Madagascar’s forests are being converted to agricultural land at a rate of one percent every year. Much of this destruction is fuelled by the cultivation of the country’s main staple crop: rice. And a key reason for this destruction is that insect pests are destroying vast quantities of what is grown by local subsistence farmers, leading them to clear forest to create new paddy fields. The result is devastating habitat and biodiversity loss on the island, but not all species are suffering. In fact, some of the island’s insectivorous bats are currently thriving and this has important implications for farmers and conservationists alike.","Enter University of Cambridge zoologist Ricardo Rocha. He’s passionate about conservation, and bats. More specifically, he’s interested in how bats are responding to human activity and deforestation in particular. Rocha’s new study shows that several species of bats are giving Madagascar’s rice farmers a vital pest control service by feasting on plagues of insects. And this, he believes, can ease the financial pressure on farmers to turn forest into fields.","Bats comprise roughly one-fifth of all mammal species in Madagascar and thirty-six recorded bat species are native to the island, making it one of the most important regions for conservation of this animal group anywhere in the world.","Co-leading an international team of scientists, Rocha found that several species of indigenous bats are taking advantage of habitat modification to hunt insects swarming above the country’s rice fields. They include the Malagasy mouse-eared bat, Major’s long-fingered bat, the Malagasy white-bellied free-tailed bat and Peters’ wrinkle-lipped bat.","‘These winner species are providing a valuable free service to Madagascar as biological pest suppressors,’ says Rocha. ‘We found that six species of bat are preying on rice pests, including the paddy swarming caterpillar and grass webworm. The damage which these insects cause puts the island’s farmers under huge financial pressure and that encourages deforestation.’","The study, now published in the journal \u003ci>Agriculture, Ecosystems and Environment,\u003c/i> set out to investigate the feeding activity of insectivorous bats in the farmland bordering the Ranomafana National Park in the southeast of the country.","Rocha and his team used state-of-the-art ultrasonic recorders to record over a thousand bat ‘feeding buzzes’ (echolocation sequences used by bats to target their prey) at 54 sites, in order to identify the favourite feeding spots of the bats. They next used DNA barcoding techniques to analyse droppings collected from bats at the different sites.","The recordings revealed that bat activity over rice fields was much higher than it was in continuous forest – seven times higher over rice fields which were on flat ground, and sixteen times higher over fields on the sides of hills – leaving no doubt that the animals are preferentially foraging in these man-made ecosystems. The researchers suggest that the bats favour these fields because lack of water and nutrient run-off make these crops more susceptible to insect pest infestations. DNA analysis showed that all six species of bat had fed on economically important insect pests. While the findings indicated that rice farming benefits most from the bats, the scientists also found indications that the bats were consuming pests of other crops, including the black twig borer (which infests coffee plants), the sugarcane cicada, the macadamia nut-borer, and the sober tabby (a pest of citrus fruits).","‘The effectiveness of bats as pest controllers has already been proven in the USA and Catalonia,’ said co-author James Kemp, from the University of Lisbon. ‘But our study is the first to show this happening in Madagascar, where the stakes for both farmers and conservationists are so high.’","Local people may have a further reason to be grateful to their bats. While the animal is often associated with spreading disease, Rocha and his team found evidence that Malagasy bats feed not just on crop pests but also on mosquitoes – carriers of malaria, Rift Valley fever virus and elephantiasis – as well as blackflies, which spread river blindness.","Rocha points out that the relationship is complicated. When food is scarce, bats become a crucial source of protein for local people. Even the children will hunt them. And as well as roosting in trees, the bats sometimes roost in buildings, but are not welcomed there because they make them unclean. At the same time, however, they are associated with sacred caves and the ancestors, so they can be viewed as beings between worlds, which makes them very significant in the culture of the people. And one potential problem is that while these bats are benefiting from farming, at the same time deforestation is reducing the places where they can roost, which could have long-term effects on their numbers. Rocha says, ‘With the right help, we hope that farmers can promote this mutually beneficial relationship by installing bat houses.’","Rocha and his colleagues believe that maximising bat populations can help to boost crop yields and promote sustainable livelihoods. The team is now calling for further research to quantify this contribution. ‘I’m very optimistic,’ says Rocha. ‘If we give nature a hand, we can speed up the process of regeneration.’"]},"groups":[{"type":"tfng","from":1,"to":6,"instructions":"Do the following statements agree with the information given in Reading Passage 1?\u003cbr>In boxes 1–6 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information on this","questions":[{"n":1,"text":"Many Madagascan forests are being destroyed by attacks from insects.","answer":"FALSE"},{"n":2,"text":"Loss of habitat has badly affected insectivorous bats in Madagascar.","answer":"FALSE"},{"n":3,"text":"Ricardo Rocha has carried out studies of bats in different parts of the world.","answer":"NOT GIVEN"},{"n":4,"text":"Habitat modification has resulted in indigenous bats in Madagascar becoming useful to farmers.","answer":"TRUE"},{"n":5,"text":"The Malagasy mouse-eared bat is more common than other indigenous bat species in Madagascar.","answer":"NOT GIVEN"},{"n":6,"text":"Bats may feed on paddy swarming caterpillars and grass webworms.","answer":"TRUE"}]},{"type":"gap","from":7,"to":13,"instructions":"Complete the table below.\u003cbr>Choose \u003cb>ONE WORD ONLY\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 7–13 on your answer sheet.","title":"The study carried out by Rocha’s team","text":"\u003cb>Aim\u003c/b>\u003cbr>• to investigate the feeding habits of bats in farmland near the Ranomafana National Park\u003cbr>\u003cbr>\u003cb>Method\u003c/b>\u003cbr>• ultrasonic recording to identify favourite feeding spots\u003cbr>• DNA analysis of bat {7}\u003cbr>\u003cbr>\u003cb>Findings\u003c/b>\u003cbr>• the bats\u003cbr>– were most active in rice fields located on hills\u003cbr>– ate pests of rice, {8}, sugarcane, nuts and fruit\u003cbr>– prevent the spread of disease by eating {9} and blackflies\u003cbr>• local attitudes to bats are mixed:\u003cbr>– they provide food rich in {10}\u003cbr>– the buildings where they roost become {11}\u003cbr>– they play an important role in local {12}\u003cbr>\u003cbr>\u003cb>Recommendation\u003c/b>\u003cbr>• farmers should provide special {13} to support the bat population","answers":{"7":"droppings","8":"coffee","9":"mosquitoes","10":"protein","11":"unclean","12":"culture","13":"houses"}}]},{"label":"Part 2","banner":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.","passage":{"heading":"Does education fuel economic growth?","paragraphs":[{"label":"A","text":"Over the last decade, a huge database about the lives of southwest German villagers between 1600 and 1900 has been compiled by a team led by Professor Sheilagh Ogilvie at Cambridge University’s Faculty of Economics. It includes court records, guild ledgers, parish registers, village censuses, tax lists and – the most recent addition – 9,000 handwritten inventories listing over a million personal possessions belonging to ordinary women and men across three centuries. Ogilvie, who discovered the inventories in the archives of two German communities 30 years ago, believes they may hold the answer to a conundrum that has long puzzled economists: the lack of evidence for a causal link between education and a country’s economic growth."},{"label":"B","text":"As Ogilvie explains, ‘Education helps us to work more productively, invent better technology, and earn more … surely it must be critical for economic growth? But, if you look back through history, there’s no evidence that having a high literacy rate made a country industrialise earlier.’ Between 1600 and 1900, England had only mediocre literacy rates by European standards, yet its economy grew fast and it was the first country to industrialise. During this period, Germany and Scandinavia had excellent literacy rates, but their economies grew slowly and they industrialised late. ‘Modern cross-country analyses have also struggled to find evidence that education causes economic growth, even though there is plenty of evidence that growth increases education,’ she adds."},{"label":"C","text":"In the handwritten inventories that Ogilvie is analysing are the belongings of women and men at marriage, remarriage and death. From badger skins to Bibles, sewing machines to scarlet bodices – the villagers’ entire worldly goods are included. Inventories of agricultural equipment and craft tools reveal economic activities; ownership of books and education-related objects like pens and slates suggests how people learned. In addition, the tax lists included in the database record the value of farms, workshops, assets and debts; signatures and people’s estimates of their age indicate literacy and numeracy levels; and court records reveal obstacles (such as the activities of the guilds*) that stifled industry."},"Previous studies usually had just one way of linking education with economic growth – the presence of schools and printing presses, perhaps, or school enrolment, or the ability to sign names. According to Ogilvie, the database provides multiple indicators for the same individuals, making it possible to analyse links between literacy, numeracy, wealth, and industriousness, for individual women and men over the long term.",{"label":"D","text":"Ogilvie and her team have been building the vast database of material possessions on top of their full demographic reconstruction of the people who lived in these two German communities. ‘We can follow the same people – and their descendants – across 300 years of educational and economic change,’ she says. Individual lives have unfolded before their eyes. Stories like that of the 24-year-olds Ana Regina and Magdalena Riethmüllerin, who were chastised in 1707 for reading books in church instead of listening to the sermon. ‘This tells us they were continuing to develop their reading skills at least a decade after leaving school,’ explains Ogilvie. The database also reveals the case of Juliana Schweickherdt, a 50-year-old spinster living in the small Black Forest community of Wildberg, who was reprimanded in 1752 by the local weavers’ guild for ‘weaving cloth and combing wool, counter to the guild ordinance’. When Juliana continued taking jobs reserved for male guild members, she was summoned before the guild court and told to pay a fine equivalent to one third of a servant’s annual wage. It was a small act of defiance by today’s standards, but it reflects a time when laws in Germany and elsewhere regulated people’s access to labour markets. The dominance of guilds not only prevented people from using their skills, but also held back even the simplest industrial innovation."},{"label":"E","text":"The data-gathering phase of the project has been completed and now, according to Ogilvie, it is time ‘to ask the big questions’. One way to look at whether education causes economic growth is to ‘hold wealth constant’. This involves following the lives of different people with the same level of wealth over a period of time. If wealth is constant, it is possible to discover whether education was, for example, linked to the cultivation of new crops, or to the adoption of industrial innovations like sewing machines. The team will also ask what aspect of education helped people engage more with productive and innovative activities. Was it, for instance, literacy, numeracy, book ownership, years of schooling? Was there a threshold level – a tipping point – that needed to be reached to affect economic performance?"},{"label":"F","text":"Ogilvie hopes to start finding answers to these questions over the next few years. One thing is already clear, she says: the relationship between education and economic growth is far from straightforward. ‘German-speaking central Europe is an excellent laboratory for testing theories of economic growth,’ she explains. Between 1600 and 1900, literacy rates and book ownership were high and yet the region remained poor. It was also the case that local guilds and merchant associations were extremely powerful and legislated against anything that undermined their monopolies. In villages throughout the region, guilds blocked labour migration and resisted changes that might reduce their influence."},"‘Early findings suggest that the potential benefits of education for the economy can be held back by other barriers, and this has implications for today,’ says Ogilvie. ‘Huge amounts are spent improving education in developing countries, but this spending can fail to deliver economic growth if restrictions block people – especially women and the poor – from using their education in economically productive ways. If economic institutions are poorly set up, for instance, education can’t lead to growth.’","\u003ci>* guild: an association of artisans or merchants which oversees the practice of their craft or trade in a particular area\u003c/i>"]},"groups":[{"type":"select","from":14,"to":18,"instructions":"Reading Passage 2 has six sections, \u003cb>A–F\u003c/b>.\u003cbr>Which section contains the following information?\u003cbr>Write the correct letter, \u003cb>A–F\u003c/b>, in boxes 14–18 on your answer sheet.","options":{"A":"","B":"","C":"","D":"","E":"","F":""},"items":[{"n":14,"label":"an explanation of the need for research to focus on individuals with a fairly consistent income","answer":"E"},{"n":15,"label":"examples of the sources the database has been compiled from","answer":"A"},{"n":16,"label":"an account of one individual’s refusal to obey an order","answer":"D"},{"n":17,"label":"a reference to a region being particularly suited to research into the link between education and economic growth","answer":"F"},{"n":18,"label":"examples of the items included in a list of personal possessions","answer":"C"}]},{"type":"gap","from":19,"to":22,"instructions":"Complete the summary below.\u003cbr>Choose \u003cb>ONE WORD\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 19–22 on your answer sheet.","title":"Demographic reconstruction of two German communities","text":"The database that Ogilvie and her team has compiled sheds light on the lives of a range of individuals, as well as those of their {19}, over a 300-year period. For example, Ana Regina and Magdalena Riethmüllerin were reprimanded for reading while they should have been paying attention to a {20}. There was also Juliana Schweickherdt, who came to the notice of the weavers’ guild in the year 1752 for breaking guild rules. As a punishment, she was later given a {21}. Cases like this illustrate how the guilds could prevent {22} and stop skilled people from working.","answers":{"19":"descendants","20":"sermon","21":"fine","22":"innovation"}},{"type":"mc-multi","from":23,"to":24,"instructions":"Choose \u003cb>TWO\u003c/b> letters, \u003cb>A–E\u003c/b>.\u003cbr>Write the correct letters in boxes 23 and 24 on your answer sheet.","text":"Which \u003cb>TWO\u003c/b> of the following statements does the writer make about literacy rates in Section B?","options":{"A":"Very little research has been done into the link between high literacy rates and improved earnings.","B":"Literacy rates in Germany between 1600 and 1900 were very good.","C":"There is strong evidence that high literacy rates in the modern world result in economic growth.","D":"England is a good example of how high literacy rates helped a country industrialise.","E":"Economic growth can help to improve literacy rates."},"answers":["B","E"]},{"type":"mc-multi","from":25,"to":26,"instructions":"Choose \u003cb>TWO\u003c/b> letters, \u003cb>A–E\u003c/b>.\u003cbr>Write the correct letters in boxes 25 and 26 on your answer sheet.","text":"Which \u003cb>TWO\u003c/b> of the following statements does the writer make in Section F about guilds in German-speaking Central Europe between 1600 and 1900?","options":{"A":"They helped young people to learn a skill.","B":"They were opposed to people moving to an area for work.","C":"They kept better records than guilds in other parts of the world.","D":"They opposed practices that threatened their control over a trade.","E":"They predominantly consisted of wealthy merchants."},"answers":["B","D"]}]},{"label":"Part 3","banner":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.","passage":{"heading":"Timur Gareyev – blindfold chess champion","paragraphs":[{"label":"A","text":"Next month, a chess player named Timur Gareyev will take on nearly 50 opponents at once. But that is not the hard part. While his challengers will play the games as normal, Gareyev himself will be blindfolded. Even by world record standards, it sets a high bar for human performance. The 28-year-old already stands out in the rarefied world of blindfold chess. He has a fondness for bright clothes and unusual hairstyles, and he gets his kicks from the adventure sport of BASE jumping. He has already proved himself a strong chess player, too. In a 10-hour chess marathon in 2013, Gareyev played 33 games in his head simultaneously. He won 29 and lost none. The skill has become his brand: he calls himself the Blindfold King."},{"label":"B","text":"But Gareyev’s prowess has drawn interest from beyond the chess-playing community. In the hope of understanding how he and others like him can perform such mental feats, researchers at the University of California in Los Angeles (UCLA) called him in for tests. They now have their first results. ‘The ability to play a game of chess with your eyes closed is not a far reach for most accomplished players,’ said Jesse Rissman, who runs a memory lab at UCLA. ‘But the thing that’s so remarkable about Timur and a few other individuals is the number of games they can keep active at once. To me it is simply astonishing.’"},{"label":"C","text":"Gareyev learned to play chess in his native Uzbekistan when he was six years old. Tutored by his grandfather, he entered his first tournament aged eight and soon became obsessed with competitions. At 16, he was crowned Asia’s youngest ever chess grandmaster. He moved to the US soon after, and as a student helped his university win its first national chess championship. In 2013, Gareyev was ranked the third best chess player in the US."},{"label":"D","text":"To the uninitiated, blindfold chess seems to call for superhuman skill. But displays of the feat go back centuries. The first recorded game in Europe was played in 13th-century Florence. In 1947, the Argentinian grandmaster Miguel Najdorf played 45 simultaneous games in his mind, winning 39 in the 24-hour session."},{"label":"E","text":"Accomplished players can develop the skill of playing blind even without realising it. The nature of the game is to run through possible moves in the mind to see how they play out. From this, regular players develop a memory for the patterns the pieces make, the defences and attacks. ‘You recreate it in your mind,’ said Gareyev. ‘A lot of players are capable of doing what I’m doing.’ The real mental challenge comes from playing multiple games at once in the head. Not only must the positions of each piece on every board be memorised, they must be recalled faithfully when needed, updated with each player’s moves, and then reliably stored again, so the brain can move on to the next board. First moves can be tough to remember because they are fairly uninteresting. But the ends of games are taxing too, as exhaustion sets in. When Gareyev is tired, his recall can get patchy. He sometimes makes moves based on only a fragmented memory of the pieces’ positions."},{"label":"F","text":"The scientists first had Gareyev perform some standard memory tests. These assessed his ability to hold numbers, pictures and words in mind. One classic test measures how many numbers a person can repeat, both forwards and backwards, soon after hearing them. Most people manage about seven. ‘He was not exceptional on any of these standard tests,’ said Rissman. ‘We didn’t find anything other than playing chess that he seems to be supremely gifted at.’ But next came the brain scans. With Gareyev lying down in the machine, Rissman looked at how well connected the various regions of the chess player’s brain were. Though the results are tentative and as yet unpublished, the scans found much greater than average communication between parts of Gareyev’s brain that make up what is called the frontoparietal control network. Of 63 people scanned alongside the chess player, only one or two scored more highly on the measure. ‘You use this network in almost any complex task. It helps you to allocate attention, keep rules in mind, and work out whether you should be responding or not,’ said Rissman."},{"label":"G","text":"It was not the only hint of something special in Gareyev’s brain. The scans also suggest that Gareyev’s visual network is more highly connected to other brain parts than usual. Initial results suggest that the areas of his brain that process visual images – such as chess boards – may have stronger links to other brain regions, and so be more powerful than normal. While the analyses are not finalised yet, they may hold the first clues to Gareyev’s extraordinary ability."},{"label":"H","text":"For the world record attempt, Gareyev hopes to play 47 blindfold games at once in about 16 hours. He will need to win 80% to claim the title. ‘I don’t worry too much about the winning percentage, that’s never been an issue for me,’ he said. ‘The most important part of blindfold chess for me is that I have found the one thing that I can fully dedicate myself to. I miss having an obsession.’"}]},"groups":[{"type":"select","from":27,"to":32,"instructions":"Reading Passage 3 has eight paragraphs, \u003cb>A–H\u003c/b>.\u003cbr>Which paragraph contains the following information?\u003cbr>Write the correct letter, \u003cb>A–H\u003c/b>, in boxes 27–32 on your answer sheet.\u003cbr>\u003cb>NB\u003c/b> You may use any letter more than once.","options":{"A":"","B":"","C":"","D":"","E":"","F":"","G":"","H":""},"items":[{"n":27,"label":"a reference to earlier examples of blindfold chess","answer":"D"},{"n":28,"label":"an outline of what blindfold chess involves","answer":"E"},{"n":29,"label":"a claim that Gareyev’s skill is limited to chess","answer":"F"},{"n":30,"label":"why Gareyev’s skill is of interest to scientists","answer":"B"},{"n":31,"label":"an outline of Gareyev’s priorities","answer":"H"},{"n":32,"label":"a reason why the last part of a game may be difficult","answer":"E"}]},{"type":"tfng","from":33,"to":36,"instructions":"Do the following statements agree with the information given in Reading Passage 3?\u003cbr>In boxes 33–36 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information about this","questions":[{"n":33,"text":"In the forthcoming games, all the participants will be blindfolded.","answer":"FALSE"},{"n":34,"text":"Gareyev has won competitions in BASE jumping.","answer":"NOT GIVEN"},{"n":35,"text":"UCLA is the first university to carry out research into blindfold chess players.","answer":"NOT GIVEN"},{"n":36,"text":"Good chess players are likely to be able to play blindfold chess.","answer":"TRUE"}]},{"type":"gap","from":37,"to":40,"instructions":"Complete the summary below.\u003cbr>Choose \u003cb>ONE WORD ONLY\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 37–40 on your answer sheet.","title":"How the research was carried out","text":"The researchers started by testing Gareyev’s {37}; for example, he was required to recall a string of {38} in order and also in reverse order. Although his performance was normal, scans showed an unusual amount of {39} within the areas of Gareyev’s brain that are concerned with directing attention. In addition, the scans raised the possibility of unusual strength in the parts of his brain that deal with {40} input.","answers":{"37":"memory","38":"numbers","39":"communication","40":"visual"}}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>
