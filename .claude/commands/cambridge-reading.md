@@ -5,7 +5,7 @@ argument-hint: <book number, e.g. 18>
 
 Build the READING tests only for Cambridge IELTS book $ARGUMENTS
 (PDF: `books/Cambridge IELTS $ARGUMENTS Academic.pdf`; below, NN = $ARGUMENTS).
-Do not build listening or writing. Do not touch other books, existing files in
+Do not build listening or writing (for Reading + Writing together use `/cambridge-ielts NN`). Do not touch other books, existing files in
 `IELTS Tests/` or `archive/`, or `system/player/player.html`. Never commit anything
 under `images/`. Do not rewrite git history or rename/move/delete the PDFs.
 Work on this one book only.
@@ -62,7 +62,7 @@ without the verifier report.
 
 ## Book-specific notes
 - Book 21: finished and pushed (4 tests). Do not redo it.
-- Book 19: already built in `IELTS Tests/IELTS Cambridge IELTS 19/`. Do not overwrite.
+- Book 19: already built in `IELTS Tests/Cambridge IELTS 19/`. Do not overwrite.
 - Book 20: the PDF is a re-typed, re-flowed copy, not the printed book (130 pages,
   listening/reading/writing/speaking mixed, book-ocr finds no tests). The user decided to
   build it anyway. Reading pages by OCR file number: Test 1 = 6-22 (key on 21-22),
