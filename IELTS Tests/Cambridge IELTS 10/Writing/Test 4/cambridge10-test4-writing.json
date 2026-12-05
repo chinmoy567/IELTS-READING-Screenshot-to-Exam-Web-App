@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 10 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The diagrams below show the life cycle of a species of large fish called the salmon.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Life cycle diagram of the salmon: eggs in the upper river (slow moving, about 5-6 months), fry in the lower river (fast flowing, about 4 years), smolt, open sea (about 5 years), and adult salmon returning upriver, with fish sizes in a key."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>Many museums charge for admission while others are free.<br><br>Do you think the advantages of charging people for admission to museums outweigh the disadvantages?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
