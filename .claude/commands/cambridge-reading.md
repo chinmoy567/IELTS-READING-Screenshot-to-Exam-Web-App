@@ -8,7 +8,18 @@ Build the READING tests only for Cambridge IELTS book $ARGUMENTS
 Do not build listening or writing. Do not touch other books, existing files in
 `IELTS Tests/` or `archive/`, or `system/player/player.html`. Never commit anything
 under `images/`. Do not rewrite git history or rename/move/delete the PDFs.
-Work on this one book only, then stop and report.
+Work on this one book only.
+
+## MANDATORY: finish the WHOLE book, never stop early
+One command = EVERY Reading test in the book (normally 4), each fully built, verified
+and pushed. Do not stop after one test, do not ask "shall I continue?", do not hand back
+a partial result. Keep going test by test (Test 1, 2, 3, 4 ...) until all of them have
+passed every step below: JSON + HTML built, validate/build/verify-test clean, the
+`ielts-book-verifier` agent verdict PASS (re-run it after every fix until it is PASS, and
+make it finish all its checks), local run scores 40/40 with a working timer, committed and
+pushed. Only a real blocker (for example an unreadable page you cannot resolve, or a
+missing PDF) may pause the work: then say exactly what is blocked and why. Report only
+after the last test is done, listing every test.
 
 Read first and follow exactly: `AGENTS.md` (all MANDATORY sections),
 `system/ai/instructions.md`, `system/ai/test-schema.md`, `system/ai/quality-rules.md`, and
@@ -60,9 +71,8 @@ without the verifier report.
   copy every answer (Y = YES, N = NO). The "You should spend about 20 minutes" lines are
   missing: use the standard banner and say so. Some passage titles are cut off (Test 1
   Part 2 shows only "to Britain"): keep what is printed and list it as doubtful. State in
-  the report that layout and key are not from the printed book. An unverified Test 1 JSON
-  may exist, untracked, in `IELTS Tests/Cambridge IELTS 20/Reading/Test 1/`: re-check it
-  against the images rather than trusting it.
+  the report that layout and key are not from the printed book. DONE: all 4 tests built,
+  verified and pushed. Do not redo it.
 - Book 15: the PDF has about 294 pages and may include extra material. Confirm the Reading
   pages in the OCR output before extracting.
 
