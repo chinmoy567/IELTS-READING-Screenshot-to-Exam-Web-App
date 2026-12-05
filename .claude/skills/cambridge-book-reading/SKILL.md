@@ -1,6 +1,6 @@
 ---
 name: cambridge-book-reading
-description: Turn a whole Cambridge IELTS book PDF (scanned or text) into computer-based Reading exams, one per test, cheaply (local OCR, not page images) and verified against the book. Use when the user gives an IELTS/Cambridge book PDF and asks for its reading tests.
+description: Reading only (Writing: cambridge-book-writing). Turn a whole Cambridge IELTS book PDF (scanned or text) into computer-based Reading exams, one per test, cheaply (local OCR, not page images) and verified against the book. Use when the user gives an IELTS/Cambridge book PDF and asks for its reading tests.
 ---
 
 # Cambridge book PDF -> Reading exams (low-token pipeline)

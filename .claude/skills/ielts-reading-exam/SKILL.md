@@ -1,6 +1,6 @@
 ---
 name: ielts-reading-exam
-description: Turn screenshots or photos of IELTS Reading passages and questions into a computer-based IELTS Reading test the user can take in a browser and get scored. Use when the user sends IELTS reading images (or says "make me a reading test") and wants an exam page.
+description: Reading only (Writing: ielts-writing-exam). Turn screenshots or photos of IELTS Reading passages and questions into a computer-based IELTS Reading test the user can take in a browser and get scored. Use when the user sends IELTS reading images (or says "make me a reading test") and wants an exam page.
 ---
 
 The full instructions are kept in one shared place for all AI tools. Read and follow `system/ai/instructions.md`, and use `system/ai/test-schema.md` as the JSON format.

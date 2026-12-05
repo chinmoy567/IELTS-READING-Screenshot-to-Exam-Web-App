@@ -31,3 +31,6 @@ The browser tool cannot open `file://` URLs. Serve `exams/` with `python -m http
 
 ## MANDATORY: Cambridge book PDFs
 When the user gives a whole IELTS/Cambridge book PDF, follow `.claude/skills/cambridge-book-reading/SKILL.md`: OCR it locally with `system/tools/book-ocr.js` (never read the whole PDF as images), build one exam per test into `IELTS Tests/<Book>/Reading/Test N/`, then verify with `system/tools/verify-test.js` and the `ielts-book-verifier` agent before reporting. The book key is the official key.
+
+## MANDATORY: IELTS Writing module
+Writing (Task 1 image + Task 2) is a sibling of Reading: follow `system/ai/writing-instructions.md`, `writing-schema.md`, `writing-quality-rules.md`. Fixed player `system/player/writing-player.html`; write only the JSON; tools `validate-writing.js`, `build-writing.js`, `verify-writing.js`. All MANDATORY rules above apply (timer typed on the start screen, VS Code dark, commit and push, archive, local test, no mistakes). Exception to the images rule: Writing Task 1 images ARE committed (the exam needs them); private screenshots in `images/` are never committed. Book tests: `IELTS Tests/<Book>/Writing/Test N/`. Never edit `player.html` or the Reading tools.

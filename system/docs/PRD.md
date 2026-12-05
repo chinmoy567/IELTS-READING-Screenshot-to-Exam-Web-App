@@ -111,3 +111,6 @@ system/
 ## 14. Open items
 - Matching-headings list with Roman numerals and audio-less layouts: supported by `dnd`; confirm with a real example when one appears.
 - Phone use: layout stacks vertically; drag-and-drop on touch is click-to-place only.
+
+## 7. Writing module (added)
+Sibling of Reading. Fixed player `system/player/writing-player.html`; one JSON per test (`system/ai/writing-schema.md`); `validate-writing.js` and `build-writing.js` (images inlined as base64, one self-contained HTML). Split pane (prompt + Task 1 image left, answer box right), Task 1/Task 2 tabs, live word count (red under the minimum), localStorage draft cleared on submit, same deadline-based timer typed on the start screen with low-time warning and auto-submit at 00:00, same themes (VS Code dark default), Download .txt and Copy essay. No scoring. Book output: `IELTS Tests/<Book>/Writing/Test N/`; Writing images are committed. Agents: `ielts-writing-builder`, `ielts-writing-verifier`; skills: `ielts-writing-exam`, `cambridge-book-writing`.

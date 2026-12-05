@@ -1,6 +1,6 @@
 ---
 name: ielts-exam-builder
-description: Builds a computer-based IELTS Reading test from screenshots of a passage and questions. Use when the user shares IELTS reading images and wants an exam they can take and get scored.
+description: Reading only (Writing: use ielts-writing-builder). Builds a computer-based IELTS Reading test from screenshots of a passage and questions. Use when the user shares IELTS reading images and wants an exam they can take and get scored.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

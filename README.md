@@ -37,3 +37,10 @@ node system/tools/build-exam.js    tests/<name>.json
 No Node? Open `system/player/player.html` and choose the `.json` file instead.
 
 Everything runs in your browser. Nothing is uploaded. Keep the test files private: they contain book content.
+
+## Writing (Task 1 + Task 2)
+Same idea for IELTS Writing: say "make me a writing test" (or give a Cambridge book PDF). Book tests go to `IELTS Tests/<Book>/Writing/Test N/` (HTML + JSON + `images/task1.png`); manual tests use `writing-tests/` and `writing-exams/`. The exam asks the minutes on its start screen, counts words live, keeps your draft, and lets you download or copy your essay (no automatic score). Rules: `system/ai/writing-instructions.md`.
+```
+node system/tools/validate-writing.js <writing.json>
+node system/tools/build-writing.js    <writing.json>
+```

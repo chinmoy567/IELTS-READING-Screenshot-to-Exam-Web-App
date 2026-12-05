@@ -1,5 +1,16 @@
 # IELTS Writing Module: Implementation Plan
 
+## Status
+- [x] 1 Docs (writing-schema, writing-instructions, writing-quality-rules)
+- [x] 2 Player (writing-player.html)
+- [x] 3 Tools (validate, build, crop, book pages, verify; book-ocr --writing)
+- [x] 4 Sample test taken locally and archived
+- [x] 5 Agents, skills, signposts, doc updates
+- [ ] 6 Books 21, 20, 19, 18
+- [ ] 7 Combined Reading + Writing command
+- [ ] 8 Final regression checks and report
+
+
 (Step 0 of execution: copy this file to the repo root as `WRITING-MODULE-PLAN.md`. Plan mode only allows writing this file, so the root copy happens first once the plan is approved.)
 
 ## Context
