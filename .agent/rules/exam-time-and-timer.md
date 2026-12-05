@@ -3,7 +3,7 @@ trigger: always_on
 ---
 
 ## MANDATORY: exam time and timer
-The exam time is the number of minutes the USER gives (never guess it; ask if missing). A full 3-part test with no time given = 60 minutes. The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key; if the user sends no answers, work out the right answers from the passage yourself (mark the key unofficial), then take the test and report the score. Full rules: `system/ai/exam-time-rules.md`.
+The exam time is typed by the USER on the exam page itself: when the HTML opens, a start screen asks "How long should the exam go on?" and the user types the minutes, then the timer starts. Never ask the user for the time in chat and never block building on it. `durationMinutes` in the test file is optional and only a suggested default shown in that box (the minutes the user gave, if they gave any; else 60 for a full 3-part test, 20 for one part). The exam must show a working countdown timer at the top. Use the user's answer screenshots as the official key; if the user sends no answers, work out the right answers from the passage yourself (mark the key unofficial), then take the test and report the score. Full rules: `system/ai/exam-time-rules.md`.
 
 ## MANDATORY: VS Code theme
 The exam website must look like the default VS Code dark theme (gray `#1e1e1e` background, `#d4d4d4` text). Never change it. Full rules: `system/ai/exam-time-rules.md`.

@@ -11,7 +11,7 @@ const add = (n, where) => { if (seen.has(n)) errors.push(`Question ${n} appears 
 const need = (c, m) => { if (!c) errors.push(m); };
 
 need(Array.isArray(t.parts) && t.parts.length, "parts[] is missing or empty");
-need(typeof t.durationMinutes === "number" && t.durationMinutes > 0, "durationMinutes is missing: it must be the minutes the user asked for (never guessed)");
+need(t.durationMinutes === undefined || (typeof t.durationMinutes === "number" && t.durationMinutes > 0), "durationMinutes is optional (only a suggested default shown on the start screen); if present it must be a positive number");
 (t.parts || []).forEach((p, pi) => {
   const pl = p.label || "Part " + (pi + 1);
   need(p.passage && Array.isArray(p.passage.paragraphs) && p.passage.paragraphs.length, `${pl}: passage.paragraphs is missing`);

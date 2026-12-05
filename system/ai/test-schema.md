@@ -4,7 +4,7 @@
 {
   "title": "Reading Passage 3 – The persistence and peril of misinformation",
   "module": "academic",            // "academic" | "general"
-  "durationMinutes": 20,           // REQUIRED: exactly the minutes the user asked for (full 3 parts with no time given = 60)
+  "durationMinutes": 20,           // OPTIONAL: suggested default in the start-screen time box (the user types the real time on the page)
   "answerKey": "official",         // "official" (from the user's answer screenshots) | "unofficial"
   "parts": [ Part, ... ]
 }

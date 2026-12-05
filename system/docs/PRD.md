@@ -19,14 +19,13 @@ Two parts, kept separate so that any AI tool can do the work:
 The AI only writes JSON. That is small, easy to validate, and works in any tool, free or paid.
 
 ## 3a. What the user sends each time
-1. Passage screenshots. 2. Question screenshots. 3. **Answer** screenshots (the official key). 4. **The time** for this exam.
+1. Passage screenshots. 2. Question screenshots. 3. **Answer** screenshots (the official key). 4. (Optional) a suggested time. The real time is typed on the exam page.
 Usually Part 3; sometimes Part 2 only, Part 1 only, or all 3 parts.
 
 ### Time rules
-- The exam time is exactly what the user says. The AI never chooses it.
-- All 3 parts with no time given: **60 minutes** (the real IELTS Reading time). One total time.
-- A single part with no time given: the AI asks.
-- `durationMinutes` is required in every test file and the validator rejects a file without it.
+- The user types the exam time (minutes) on a start screen when the exam HTML opens; the timer starts after they press Start.
+- `durationMinutes` in the test file is optional: only the suggested default in that box (60 for 3 parts, 20 for one part, or what the user said in chat).
+- The AI never asks for the time in chat.
 - Answers come from the user's answer screenshots (`answerKey: official`). Unofficial keys only if the user sent none.
 - Everything must look and behave like the real computer-delivered IELTS Reading test.
 
