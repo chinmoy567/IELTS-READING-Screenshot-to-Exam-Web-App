@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 16 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The diagram below shows the process for recycling plastic bottles.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Diagram “How plastic bottles are recycled”: 1 bottles put in a recycling bin, 2 collection by lorry, 3 recycling centre: sorting, 4 compressing into blocks, 5 crushing, then washing, 6 producing plastic pellets, 7 heating pellets to form raw material, 8 raw material, 9 producing end products"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers.</i><br><br><i>Do you think the advantages of driverless vehicles outweigh the disadvantages?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
