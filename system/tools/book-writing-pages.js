@@ -15,7 +15,7 @@ groups.forEach((g, i) => {
   const m = head.match(/\bTest\s*([1-9])\b/i);
   g.test = m ? m[1] : String(i + 1);
   console.log(`Writing section ${i + 1}: pages ${g.start}-${g.end} (test ${g.test}${m ? "" : ", guessed by order"})`);
-  if (flag === "--write") { idx.tests[g.test] = idx.tests[g.test] || {}; idx.tests[g.test].writingStart = g.start; idx.tests[g.test].writingEnd = g.end; }
+  if (flag === "--write") { idx.tests[g.test] = idx.tests[g.test] || {}; if (idx.tests[g.test].writingStart) console.log("  (kept first match; later pages are probably model answers)"); else { idx.tests[g.test].writingStart = g.start; idx.tests[g.test].writingEnd = g.end; } }
 });
 if (!groups.length) console.log('No page contains "WRITING TASK 1/2". Locate the Writing pages by hand (grep the OCR text) and patch index.json.');
 if (flag === "--write") { fs.writeFileSync(idxFile, JSON.stringify(idx, null, 2)); console.log("Updated " + idxFile); }
