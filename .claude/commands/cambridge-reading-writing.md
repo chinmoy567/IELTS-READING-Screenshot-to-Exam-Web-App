@@ -8,25 +8,8 @@ Build the READING and the WRITING tests for Cambridge IELTS book $ARGUMENTS
 Do not build listening or speaking. Do not touch other books, `archive/`,
 `system/player/player.html` or `system/player/writing-player.html`. Never commit anything
 under `images/` (private screenshots). Do not rewrite git history or rename/move/delete the PDFs.
-Work on this one book only. This command authorizes creating and completing outputs only under
-this book's `IELTS Tests/Cambridge IELTS NN/Reading/` and `Writing/` folders. The Reading-only
-command's prohibition on touching existing `IELTS Tests/` files applies to other books here;
-do not overwrite a complete test for this book.
-
-## MANDATORY: create and account for every output
-Create the JSON and HTML for every Reading and Writing test discovered in the book; do not
-stop after OCR, extraction, validation, or a partial build. Expected outputs for each test N:
-- Reading: `Reading/Test N/cambridgeNN-testN-reading.json` and
-  `Reading/Test N/cambridgeNN-testN-reading.html`.
-- Writing: `Writing/Test N/cambridgeNN-testN-writing.json` and
-  `Writing/Test N/cambridgeNN-testN-writing.html`; for Academic Task 1, also
-  `Writing/Test N/images/task1.png`. General Training letter Task 1 has no chart image.
-
-Do not treat a folder as complete merely because its JSON and HTML exist. Skip a test only when
-all applicable outputs exist and its required verification and local-run steps are documented
-as complete. Otherwise inspect the existing files, preserve correct work, and resume or repair
-the missing/incomplete steps. After each build, confirm the expected files exist; do not report
-a test as built if any required output is missing.
+Work on this one book only. Never overwrite finished work: if a test's folder already holds
+its JSON and HTML, skip that part and say so.
 
 ## MANDATORY: finish the WHOLE book, Reading first, then Writing
 One command = EVERY Reading test (normally 4) and EVERY Writing test (normally 4) of the book,
