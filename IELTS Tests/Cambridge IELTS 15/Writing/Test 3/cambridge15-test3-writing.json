@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 15 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The diagram below shows how instant noodles are manufactured.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Process diagram, Manufacturing instant noodles, eight stages: 1 storage silos (flour), 2 mixer (water and oil, rollers), 3 dough sheets, 4 dough strips, 5 noodles discs, 6 cooking (oil) and drying, 7 vegetables and spices added in cups, 8 labelling and sealing"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.</i><br><br><i>Discuss both these views and give your own opinion.</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
