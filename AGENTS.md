@@ -28,3 +28,6 @@ The user must never see a mistake. Be exact, never guess or invent, re-check eve
 
 ## MANDATORY: take the test locally
 The browser tool cannot open `file://` URLs. Serve `exams/` with `python -m http.server <port>` (run in background), take the test at `http://localhost:<port>/<name>.html`, then stop that server by its own process ID only. Never kill all python processes. Full rules: `system/ai/exam-time-rules.md`.
+
+## MANDATORY: Cambridge book PDFs
+When the user gives a whole IELTS/Cambridge book PDF, follow `.claude/skills/cambridge-book-reading/SKILL.md`: OCR it locally with `system/tools/book-ocr.js` (never read the whole PDF as images), build one exam per test into `archive/<Book>/Reading/Test N/`, then verify with `system/tools/verify-test.js` and the `ielts-book-verifier` agent before reporting. The book key is the official key. Never commit PDFs.

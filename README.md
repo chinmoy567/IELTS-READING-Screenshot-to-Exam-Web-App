@@ -23,6 +23,9 @@ README.md, AGENTS.md
                             (the tools need these at the top level; they point to system/ai)
 ```
 
+## Whole Cambridge book (PDF)
+Give the AI the PDF and say "make the reading tests from this book". It OCRs the book locally (free), builds one exam per test into `archive/<Book>/Reading/Test N/`, and checks every test against the book with `system/tools/verify-test.js` and the `ielts-book-verifier` agent. See `.claude/skills/cambridge-book-reading/SKILL.md`.
+
 ## Commands (needs Node.js)
 ```
 node system/tools/validate-test.js tests/<name>.json
