@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 20 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b>The diagram below shows how fabric is manufactured from bamboo.</b><br><br><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Process diagram: how bamboo fabric is made in nine numbered steps, from planting bamboo in spring to the finished fabric products"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b>Many aspects of the way people dress today are influenced by global fashion trends.</b><br><br><b>How has global fashion become such a strong influence on people’s lives? Do you think this is a positive or negative development?</b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
