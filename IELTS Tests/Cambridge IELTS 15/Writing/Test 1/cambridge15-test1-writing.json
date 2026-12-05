@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 15 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The chart below shows the results of a survey about people’s coffee and tea buying and drinking habits in five Australian cities.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of coffee and tea habits in Sydney, Melbourne, Brisbane, Adelaide and Hobart: percentage of city residents who bought fresh coffee, bought instant coffee, or went to a café in the last 4 weeks (all between about 35% and 64%)"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>In some countries, owning a home rather than renting one is very important for people.</i><br><br><i>Why might this be the case?</i><br><br><i>Do you think this is a positive or negative situation?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
