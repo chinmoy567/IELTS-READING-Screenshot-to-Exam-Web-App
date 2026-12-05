@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 15 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Line graph, 2010–2017, millions of visitors: total rises from 1 to 3.5 million; visitors staying on cruise ships rise from 0.25 to 2 million; visitors staying on the island rise from 0.75 to about 1.5 million"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying.</i><br><br><i>To what extent do you agree or disagree with this statement?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
