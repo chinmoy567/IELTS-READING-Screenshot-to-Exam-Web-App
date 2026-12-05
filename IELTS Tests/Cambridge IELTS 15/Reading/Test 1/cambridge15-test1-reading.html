@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS 15 Academic – Test 1 – Reading","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.","passage":{"heading":"Nutmeg – a valuable spice","paragraphs":["The nutmeg tree, \u003ci>Myristica fragrans\u003c/i>, is a large evergreen tree native to Southeast Asia. Until the late 18th century, it only grew in one place in the world: a small group of islands in the Banda Sea, part of the Moluccas – or Spice Islands – in northeastern Indonesia. The tree is thickly branched with dense foliage of tough, dark green oval leaves, and produces small, yellow, bell-shaped flowers and pale yellow pear-shaped fruits. The fruit is encased in a fleshy husk. When the fruit is ripe, this husk splits into two halves along a ridge running the length of the fruit. Inside is a purple-brown shiny seed, 2–3 cm long by about 2 cm across, surrounded by a lacy red or crimson covering called an ‘aril’. These are the sources of the two spices nutmeg and mace, the former being produced from the dried seed and the latter from the aril.","Nutmeg was a highly prized and costly ingredient in European cuisine in the Middle Ages, and was used as a flavouring, medicinal, and preservative agent. Throughout this period, the Arabs were the exclusive importers of the spice to Europe. They sold nutmeg for high prices to merchants based in Venice, but they never revealed the exact location of the source of this extremely valuable commodity. The Arab-Venetian dominance of the trade finally ended in 1512, when the Portuguese reached the Banda Islands and began exploiting its precious resources.","Always in danger of competition from neighbouring Spain, the Portuguese began subcontracting their spice distribution to Dutch traders. Profits began to flow into the Netherlands, and the Dutch commercial fleet swiftly grew into one of the largest in the world. The Dutch quietly gained control of most of the shipping and trading of spices in Northern Europe. Then, in 1580, Portugal fell under Spanish rule, and by the end of the 16th century the Dutch found themselves locked out of the market. As prices for pepper, nutmeg, and other spices soared across Europe, they decided to fight back.","In 1602, Dutch merchants founded the VOC, a trading corporation better known as the Dutch East India Company. By 1617, the VOC was the richest commercial operation in the world. The company had 50,000 employees worldwide, with a private army of 30,000 men and a fleet of 200 ships. At the same time, thousands of people across Europe were dying of the plague, a highly contagious and deadly disease. Doctors were desperate for a way to stop the spread of this disease, and they decided nutmeg held the cure. Everybody wanted nutmeg, and many were willing to spare no expense to have it. Nutmeg bought for a few pennies in Indonesia could be sold for 68,000 times its original cost on the streets of London. The only problem was the short supply. And that’s where the Dutch found their opportunity.","The Banda Islands were ruled by local sultans who insisted on maintaining a neutral trading policy towards foreign powers. This allowed them to avoid the presence of Portuguese or Spanish troops on their soil, but it also left them unprotected from other invaders. In 1621, the Dutch arrived and took over. Once securely in control of the Bandas, the Dutch went to work protecting their new investment. They concentrated all nutmeg production into a few easily guarded areas, uprooting and destroying any trees outside the plantation zones. Anyone caught growing a nutmeg seedling or carrying seeds without the proper authority was severely punished. In addition, all exported nutmeg was covered with lime to make sure there was no chance a fertile seed which could be grown elsewhere would leave the islands. There was only one obstacle to Dutch domination. One of the Banda Islands, a sliver of land called Run, only 3 km long by less than 1 km wide, was under the control of the British. After decades of fighting for control of this tiny island, the Dutch and British arrived at a compromise settlement, the Treaty of Breda, in 1667. Intent on securing their hold over every nutmeg-producing island, the Dutch offered a trade: if the British would give them the island of Run, they would in turn give Britain a distant and much less valuable island in North America. The British agreed. That other island was Manhattan, which is how New Amsterdam became New York. The Dutch now had a monopoly over the nutmeg trade which would last for another century.","Then, in 1770, a Frenchman named Pierre Poivre successfully smuggled nutmeg plants to safety in Mauritius, an island off the coast of Africa. Some of these were later exported to the Caribbean where they thrived, especially on the island of Grenada. Next, in 1778, a volcanic eruption in the Banda region caused a tsunami that wiped out half the nutmeg groves. Finally, in 1809, the British returned to Indonesia and seized the Banda Islands by force. They returned the islands to the Dutch in 1817, but not before transplanting hundreds of nutmeg seedlings to plantations in several locations across southern Asia. The Dutch nutmeg monopoly was over.","Today, nutmeg is grown in Indonesia, the Caribbean, India, Malaysia, Papua New Guinea and Sri Lanka, and world nutmeg production is estimated to average between 10,000 and 12,000 tonnes per year."]},"groups":[{"type":"gap","from":1,"to":4,"instructions":"Complete the notes below.\u003cbr>Choose \u003cb>ONE WORD ONLY\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 1–4 on your answer sheet.","title":"The nutmeg tree and fruit","text":"• the leaves of the tree are {1} in shape\u003cbr>• the {2} surrounds the fruit and breaks open when the fruit is ripe\u003cbr>• the {3} is used to produce the spice nutmeg\u003cbr>• the covering known as the aril is used to produce {4}\u003cbr>• the tree has yellow flowers and fruit","answers":{"1":"oval","2":"husk","3":"seed","4":"mace"}},{"type":"tfng","from":5,"to":7,"instructions":"Do the following statements agree with the information given in Reading Passage 1?\u003cbr>In boxes 5–7 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information on this","questions":[{"n":5,"text":"In the Middle Ages, most Europeans knew where nutmeg was grown.","answer":"FALSE"},{"n":6,"text":"The VOC was the world’s first major trading company.","answer":"NOT GIVEN"},{"n":7,"text":"Following the Treaty of Breda, the Dutch had control of all the islands where nutmeg grew.","answer":"TRUE"}]},{"type":"gap","from":8,"to":13,"instructions":"Complete the table below.\u003cbr>Choose \u003cb>ONE WORD ONLY\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 8–13 on your answer sheet.","text":"\u003cb>Middle Ages\u003c/b>\u003cbr>Nutmeg was brought to Europe by the {8}\u003cbr>\u003cbr>\u003cb>16th century\u003c/b>\u003cbr>European nations took control of the nutmeg trade\u003cbr>\u003cbr>\u003cb>17th century\u003c/b>\u003cbr>Demand for nutmeg grew, as it was believed to be effective against the disease known as the {9}\u003cbr>\u003cbr>The Dutch\u003cbr>– took control of the Banda Islands\u003cbr>– restricted nutmeg production to a few areas\u003cbr>– put {10} on nutmeg to avoid it being cultivated outside the islands\u003cbr>– finally obtained the island of {11} from the British\u003cbr>\u003cbr>\u003cb>Late 18th century\u003c/b>\u003cbr>1770 – nutmeg plants were secretly taken to {12}\u003cbr>\u003cbr>1778 – half the Banda Islands’ nutmeg plantations were destroyed by a {13}","answers":{"8":"Arabs","9":"plague","10":"lime","11":"Run","12":"Mauritius","13":"tsunami"}}]},{"label":"Part 2","banner":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.","passage":{"heading":"Driverless cars","paragraphs":[{"label":"A","text":"The automotive sector is well used to adapting to automation in manufacturing. The implementation of robotic car manufacture from the 1970s onwards led to significant cost savings and improvements in the reliability and flexibility of vehicle mass production. A new challenge to vehicle production is now on the horizon and, again, it comes from automation. However, this time it is not to do with the manufacturing process, but with the vehicles themselves."},"Research projects on vehicle automation are not new. Vehicles with limited self-driving capabilities have been around for more than 50 years, resulting in significant contributions towards driver assistance systems. But since Google announced in 2010 that it had been trialling self-driving cars on the streets of California, progress in this field has quickly gathered pace.",{"label":"B","text":"There are many reasons why technology is advancing so fast. One frequently cited motive is safety; indeed, research at the UK’s Transport Research Laboratory has demonstrated that more than 90 percent of road collisions involve human error as a contributory factor, and it is the primary cause in the vast majority. Automation may help to reduce the incidence of this."},"Another aim is to free the time people spend driving for other purposes. If the vehicle can do some or all of the driving, it may be possible to be productive, to socialise or simply to relax while automation systems have responsibility for safe control of the vehicle. If the vehicle can do the driving, those who are challenged by existing mobility models – such as older or disabled travellers – may be able to enjoy significantly greater travel autonomy.",{"label":"C","text":"Beyond these direct benefits, we can consider the wider implications for transport and society, and how manufacturing processes might need to respond as a result. At present, the average car spends more than 90 percent of its life parked. Automation means that initiatives for car-sharing become much more viable, particularly in urban areas with significant travel demand. If a significant proportion of the population choose to use shared automated vehicles, mobility demand can be met by far fewer vehicles."},{"label":"D","text":"The Massachusetts Institute of Technology investigated automated mobility in Singapore, finding that fewer than 30 percent of the vehicles currently used would be required if fully automated car sharing could be implemented. If this is the case, it might mean that we need to manufacture far fewer vehicles to meet demand."},"However, the number of trips being taken would probably increase, partly because empty vehicles would have to be moved from one customer to the next.","Modelling work by the University of Michigan Transportation Research Institute suggests automated vehicles might reduce vehicle ownership by 43 percent, but that vehicles’ average annual mileage would double as a result. As a consequence, each vehicle would be used more intensively, and might need replacing sooner. This faster rate of turnover may mean that vehicle production will not necessarily decrease.",{"label":"E","text":"Automation may prompt other changes in vehicle manufacture. If we move to a model where consumers are tending not to own a single vehicle but to purchase access to a range of vehicles through a mobility provider, drivers will have the freedom to select one that best suits their needs for a particular journey, rather than making a compromise across all their requirements."},"Since, for most of the time, most of the seats in most cars are unoccupied, this may boost production of a smaller, more efficient range of vehicles that suit the needs of individuals. Specialised vehicles may then be available for exceptional journeys, such as going on a family camping trip or helping a son or daughter move to university.",{"label":"F","text":"There are a number of hurdles to overcome in delivering automated vehicles to our roads. These include the technical difficulties in ensuring that the vehicle works reliably in the infinite range of traffic, weather and road situations it might encounter; the regulatory challenges in understanding how liability and enforcement might change when drivers are no longer essential for vehicle operation; and the societal changes that may be required for communities to trust and accept automated vehicles as being a valuable part of the mobility landscape."},{"label":"G","text":"It’s clear that there are many challenges that need to be addressed but, through robust and targeted research, these can most probably be conquered within the next 10 years. Mobility will change in such potentially significant ways and in association with so many other technological developments, such as telepresence and virtual reality, that it is hard to make concrete predictions about the future. However, one thing is certain: change is coming, and the need to be flexible in response to this will be vital for those involved in manufacturing the vehicles that will deliver future mobility."}]},"groups":[{"type":"select","from":14,"to":18,"instructions":"Reading Passage 2 has seven sections, \u003cb>A–G\u003c/b>.\u003cbr>Which section contains the following information?\u003cbr>Write the correct letter, \u003cb>A–G\u003c/b>, in boxes 14–18 on your answer sheet.","options":{"A":"","B":"","C":"","D":"","E":"","F":"","G":""},"items":[{"n":14,"label":"reference to the amount of time when a car is not in use","answer":"C"},{"n":15,"label":"mention of several advantages of driverless vehicles for individual road-users","answer":"B"},{"n":16,"label":"reference to the opportunity of choosing the most appropriate vehicle for each trip","answer":"E"},{"n":17,"label":"an estimate of how long it will take to overcome a number of problems","answer":"G"},{"n":18,"label":"a suggestion that the use of driverless cars may have no effect on the number of vehicles manufactured","answer":"D"}]},{"type":"gap","from":19,"to":22,"instructions":"Complete the summary below.\u003cbr>Choose \u003cb>NO MORE THAN TWO WORDS\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 19–22 on your answer sheet.","title":"The impact of driverless cars","text":"Figures from the Transport Research Laboratory indicate that most motor accidents are partly due to {19}, so the introduction of driverless vehicles will result in greater safety. In addition to the direct benefits of automation, it may bring other advantages. For example, schemes for {20} will be more workable, especially in towns and cities, resulting in fewer cars on the road.\u003cbr>\u003cbr>According to the University of Michigan Transportation Research Institute, there could be a 43 percent drop in {21} of cars. However, this would mean that the yearly {22} of each car would, on average, be twice as high as it currently is. This would lead to a higher turnover of vehicles, and therefore no reduction in automotive manufacturing.","answers":{"19":"human error","20":"car sharing|car-sharing","21":"ownership","22":"mileage"}},{"type":"mc-multi","from":23,"to":24,"instructions":"Choose \u003cb>TWO\u003c/b> letters, \u003cb>A–E\u003c/b>.\u003cbr>Write the correct letters in boxes 23 and 24 on your answer sheet.","text":"Which \u003cb>TWO\u003c/b> benefits of automated vehicles does the writer mention?","options":{"A":"Car travellers could enjoy considerable cost savings.","B":"It would be easier to find parking spaces in urban areas.","C":"Travellers could spend journeys doing something other than driving.","D":"People who find driving physically difficult could travel independently.","E":"A reduction in the number of cars would mean a reduction in pollution."},"answers":["C","D"]},{"type":"mc-multi","from":25,"to":26,"instructions":"Choose \u003cb>TWO\u003c/b> letters, \u003cb>A–E\u003c/b>.\u003cbr>Write the correct letters in boxes 25 and 26 on your answer sheet.","text":"Which \u003cb>TWO\u003c/b> challenges to automated vehicle development does the writer mention?","options":{"A":"making sure the general public has confidence in automated vehicles","B":"managing the pace of transition from conventional to automated vehicles","C":"deciding how to compensate professional drivers who become redundant","D":"setting up the infrastructure to make roads suitable for automated vehicles","E":"getting automated vehicles to adapt to various different driving conditions"},"answers":["A","E"]}]},{"label":"Part 3","banner":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.","passage":{"heading":"What is exploration?","paragraphs":["We are all explorers. Our desire to discover, and then share that new-found knowledge, is part of what makes us human – indeed, this has played an important part in our success as a species. Long before the first caveman slumped down beside the fire and grunted news that there were plenty of wildebeest over yonder, our ancestors had learnt the value of sending out scouts to investigate the unknown. This questing nature of ours undoubtedly helped our species spread around the globe, just as it nowadays no doubt helps the last nomadic Penan maintain their existence in the depleted forests of Borneo, and a visitor negotiate the subways of New York.","Over the years, we’ve come to think of explorers as a peculiar breed – different from the rest of us, different from those of us who are merely ‘well travelled’, even; and perhaps there \u003ci>is\u003c/i> a type of person more suited to seeking out the new, a type of caveman more inclined to risk venturing out. That, however, doesn’t take away from the fact that we all have this enquiring instinct, even today; and that in all sorts of professions – whether artist, marine biologist or astronomer – borders of the unknown are being tested each day.","Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and fears of his characters. He is delving into matters we all recognise because they are common to humanity. This is surely an act of exploration, and into a world as remote as the author chooses. Explorer and travel writer Peter Fleming talks of the moment when the explorer returns to the existence he has left behind with his loved ones. The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people’.","In this book about the exploration of the earth’s surface, I have confined myself to those whose travels were real and who also aimed at more than personal discovery. But that still left me with another problem: the word ‘explorer’ has become associated with a past era. We think back to a golden age, as if exploration peaked somehow in the 19th century – as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million – and that’s not including bacteria. We have studied only 5 per cent of the species we know. We have scarcely mapped the ocean floors, and know even less about ourselves; we fully understand the workings of only 10 per cent of our brains.","Here is how some of today’s ‘explorers’ define the word. Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before – and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new.’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.","Each definition is slightly different and tends to reflect the field of endeavour of each pioneer. It was the same whoever I asked: the prominent historian would say exploration was a thing of the past, the cutting-edge scientist would say it was of the present. And so on. They each set their own particular criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.","I’d best declare my own bias. As a writer, I’m interested in the exploration of ideas. I’ve done a great many expeditions and each one was unique. I’ve lived for months alone with isolated groups of people all around the world, even two ‘uncontacted tribes’. But none of these things is of the slightest interest to anyone unless, through my books, I’ve found a new slant, explored a new idea. Why? Because the world has moved on. The time has long passed for the great continental voyages – another walk to the poles, another crossing of the Empty Quarter. We know how the land surface of our planet lies; exploration of it is now down to the details – the habits of microbes, say, or the grazing behaviour of buffalo. Aside from the deep sea and deep underground, it’s the era of specialists. However, this is to disregard the role the human mind has in conveying remote places; and this is what interests me: how a fresh interpretation, even of a well-travelled route, can give its readers new insights."]},"groups":[{"type":"mc","from":27,"to":32,"instructions":"Choose the correct letter, \u003cb>A\u003c/b>, \u003cb>B\u003c/b>, \u003cb>C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in boxes 27–32 on your answer sheet.","questions":[{"n":27,"text":"The writer refers to visitors to New York to illustrate the point that","options":{"A":"exploration is an intrinsic element of being human.","B":"most people are enthusiastic about exploring.","C":"exploration can lead to surprising results.","D":"most people find exploration daunting."},"answer":"A"},{"n":28,"text":"According to the second paragraph, what is the writer’s view of explorers?","options":{"A":"Their discoveries have brought both benefits and disadvantages.","B":"Their main value is in teaching others.","C":"They act on an urge that is common to everyone.","D":"They tend to be more attracted to certain professions than to others."},"answer":"C"},{"n":29,"text":"The writer refers to a description of Egdon Heath to suggest that","options":{"A":"Hardy was writing about his own experience of exploration.","B":"Hardy was mistaken about the nature of exploration.","C":"Hardy’s aim was to investigate people’s emotional states.","D":"Hardy’s aim was to show the attraction of isolation."},"answer":"C"},{"n":30,"text":"In the fourth paragraph, the writer refers to ‘a golden age’ to suggest that","options":{"A":"the amount of useful information produced by exploration has decreased.","B":"fewer people are interested in exploring than in the 19th century.","C":"recent developments have made exploration less exciting.","D":"we are wrong to think that exploration is no longer necessary."},"answer":"D"},{"n":31,"text":"In the sixth paragraph, when discussing the definition of exploration, the writer argues that","options":{"A":"people tend to relate exploration to their own professional interests.","B":"certain people are likely to misunderstand the nature of exploration.","C":"the generally accepted definition has changed over time.","D":"historians and scientists have more valid definitions than the general public."},"answer":"A"},{"n":32,"text":"In the last paragraph, the writer explains that he is interested in","options":{"A":"how someone’s personality is reflected in their choice of places to visit.","B":"the human ability to cast new light on places that may be familiar.","C":"how travel writing has evolved to meet changing demands.","D":"the feelings that writers develop about the places that they explore."},"answer":"B"}]},{"type":"select","from":33,"to":37,"instructions":"Look at the following statements (Questions 33–37) and the list of explorers below.\u003cbr>Match each statement with the correct explorer, \u003cb>A–E\u003c/b>.\u003cbr>Write the correct letter, \u003cb>A–E\u003c/b>, in boxes 33–37 on your answer sheet.\u003cbr>\u003cb>NB\u003c/b> You may use any letter more than once.","list":{"A":"Peter Fleming","B":"Ran Fiennes","C":"Chris Bonington","D":"Robin Hanbury-Tenison","E":"Wilfred Thesiger"},"options":{"A":"","B":"","C":"","D":"","E":""},"items":[{"n":33,"label":"He referred to the relevance of the form of transport used.","answer":"E"},{"n":34,"label":"He described feelings on coming back home after a long journey.","answer":"A"},{"n":35,"label":"He worked for the benefit of specific groups of people.","answer":"D"},{"n":36,"label":"He did not consider learning about oneself an essential part of exploration.","answer":"E"},{"n":37,"label":"He defined exploration as being both unique and of value to others.","answer":"B"}]},{"type":"gap","from":38,"to":40,"instructions":"Complete the summary below.\u003cbr>Choose \u003cb>NO MORE THAN TWO WORDS\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 38–40 on your answer sheet.","title":"The writer’s own bias","text":"The writer has experience of a large number of {38}, and was the first stranger that certain previously {39} people had encountered. He believes there is no need for further exploration of Earth’s {40}, except to answer specific questions such as how buffalo eat.","answers":{"38":"expeditions|unique expeditions","39":"uncontacted|isolated","40":"surface|land surface"}}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>
