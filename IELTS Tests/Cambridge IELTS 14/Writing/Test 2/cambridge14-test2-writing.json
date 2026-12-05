@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 14 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The chart below shows the value of one country’s exports in various categories during 2015 and 2016. The table shows the percentage change in each category of exports in 2016 compared with 2015.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of export earnings in $ billions in 2015 and 2016 for petroleum products, engineered goods, gems and jewellery, agricultural products and textiles, with a table of the percentage change from 2015 to 2016: petroleum products up 3%, engineered goods up 8.5%, gems and jewellery down 5.18%, agricultural products up 0.81%, textiles up 15.24%."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>Some people say that the main environmental problem of our time is the loss of particular species of plants and animals. Others say that there are more important environmental problems.</i><br><br><i>Discuss both these views and give your own opinion.</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
