@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 19 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The plans below show a harbour in 2000 and how it looks today.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two plans of Porth Harbour, in 2000 and today: showers and toilets, car parks, marina, fishing boats, dock, passenger ferries, lifeboat, public beach, castle (disused) in 2000; cafés and shops, hotel and private beach today"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>The working week should be shorter and workers should have a longer weekend.</i><br><br><i>Do you agree or disagree?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
