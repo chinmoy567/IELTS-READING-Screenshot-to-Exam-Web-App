@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 20 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b>The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period.</b><br><br><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Three tables of New York City population in 1800, 1900 and 2000: all five districts total; Manhattan (population and % of total); other districts, Brooklyn, Bronx, Queens and Staten Island (population and % of total)"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b>Access to clean water is a basic human right. Therefore every home should have a water supply that is provided free of charge.</b><br><br><b>Do you agree or disagree?</b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
