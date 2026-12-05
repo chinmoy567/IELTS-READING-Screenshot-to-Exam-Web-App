@@ -6,9 +6,9 @@
 - [x] 3 Tools (validate, build, crop, book pages, verify; book-ocr --writing)
 - [x] 4 Sample test taken locally and archived
 - [x] 5 Agents, skills, signposts, doc updates
-- [ ] 6 Books 21, 20, 19, 18
-- [ ] 7 Combined Reading + Writing command
-- [ ] 8 Final regression checks and report
+- [x] 6 Books 21, 20, 19, 18 (16 tests, all verifier CLEAN)
+- [x] 7 Combined Reading + Writing command (.claude/commands/cambridge-ielts.md; not executed end to end, see report)
+- [x] 8 Final regression checks (Reading rebuild byte-identical, player.html untouched) and report
 
 
 (Step 0 of execution: copy this file to the repo root as `WRITING-MODULE-PLAN.md`. Plan mode only allows writing this file, so the root copy happens first once the plan is approved.)
