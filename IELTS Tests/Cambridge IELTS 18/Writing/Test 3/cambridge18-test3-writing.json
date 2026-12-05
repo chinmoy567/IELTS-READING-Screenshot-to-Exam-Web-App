@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS 18 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The diagram below shows the floor plan of a public library 20 years ago and how it looks now.</i><br><br><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two floor plans of Central Library: 20 years ago (CDs, videos and computer games, children’s books, adult fiction and non-fiction, reading room, enquiry desk, tables and chairs) and today (storytelling events, sofas, children’s fiction, reference books, computer room, lecture room, information desk, self-service machines, café)"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><i>In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing.</i><br><br><i>Do you think this is a positive or a negative development?</i><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
