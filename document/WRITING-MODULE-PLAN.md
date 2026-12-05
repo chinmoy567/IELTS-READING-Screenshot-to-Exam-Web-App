@@ -7,7 +7,7 @@
 - [x] 4 Sample test taken locally and archived
 - [x] 5 Agents, skills, signposts, doc updates
 - [x] 6 Books 21, 20, 19, 18 (16 tests, all verifier CLEAN)
-- [x] 7 Combined Reading + Writing command (.claude/commands/cambridge-ielts.md; not executed end to end, see report)
+- [x] 7 Combined Reading + Writing command (.claude/commands/cambridge-reading-writing.md; not executed end to end, see report)
 - [x] 8 Final regression checks (Reading rebuild byte-identical, player.html untouched) and report
 
 

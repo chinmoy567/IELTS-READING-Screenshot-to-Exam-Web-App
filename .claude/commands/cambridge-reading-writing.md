@@ -1,5 +1,5 @@
 ---
-description: Build ALL Reading and Writing tests of one Cambridge IELTS book (usage: /cambridge-ielts 19)
+description: Build ALL Reading and Writing tests of one Cambridge IELTS book (usage: /cambridge-reading-writing 19)
 argument-hint: <book number, e.g. 19>
 ---
 
@@ -19,7 +19,7 @@ missing PDF) may pause the work: then say exactly what is blocked and why. Repor
 last test is done, listing every test.
 
 ## Part A: Reading
-Run exactly the steps of `.claude/commands/cambridge-reading.md` for book NN (OCR once, extract,
+Run exactly the steps of `.claude/commands/cambridge-reading-only.md` for book NN (OCR once, extract,
 JSON, validate, build, verify-test, `ielts-book-verifier` agent, local run 40/40 with timer,
 commit and push per test, message `Add Cambridge IELTS NN Reading Test N`). Use its book-specific
 notes (for example Book 20 is a re-typed copy).
