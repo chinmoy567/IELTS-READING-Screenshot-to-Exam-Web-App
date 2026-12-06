@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 4 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The graph below shows the demand for electricity in England during typical days in winter and summer. The pie chart shows how electricity is used in an average English home.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Line graph of typical daily demand for electricity (units of electricity, 0 to 24 hours) for winter and summer, and a pie chart of what electricity is used for: heating rooms and water 52.5%, ovens, kettles, washing machines 17.5%, lighting, TV, radio 15%, vacuum cleaners, food mixers, electric tools 15%."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>Happiness is considered very important in life.<br><br>Why is it difficult to define?<br><br>What factors are important in achieving happiness?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
