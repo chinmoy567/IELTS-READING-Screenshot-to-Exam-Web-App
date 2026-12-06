@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 3 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The charts below show the number of Japanese tourists travelling abroad between 1985 and 1995 and Australia’s share of the Japanese tourist market.<br><br>Write a report for a university lecturer describing the information shown below.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of Japanese tourists travelling abroad in millions, 1985 to 1995, and a line graph of Australia’s share of Japan’s tourist market in percent, 1985 to 1994."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic.<br><br><b><i>Popular events like the football World Cup and other international sporting occasions are essential in easing international tensions and releasing patriotic emotions in a safe way.<br><br>To what extent do you agree or disagree with this opinion?</i></b><br><br>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.<br><br>You should write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
