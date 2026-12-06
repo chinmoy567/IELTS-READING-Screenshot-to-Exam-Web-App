@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS 8 Academic – Test 4 – Reading","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 on the following pages.","passage":{"heading":"LAND OF THE RISING SUM","paragraphs":[{"label":"A","text":"Japan has a significantly better record in terms of average mathematical attainment than England and Wales. Large sample international comparisons of pupils’ attainments since the 1960s have established that not only did Japanese pupils at age 13 have better scores of average attainment, but there was also a larger proportion of ‘low’ attainers in England, where, incidentally, the variation in attainment scores was much greater. The percentage of Gross National Product spent on education is reasonably similar in the two countries, so how is this higher and more consistent attainment in maths achieved?"},{"label":"B","text":"Lower secondary schools in Japan cover three school years, from the seventh grade (age 13) to the ninth grade (age 15). Virtually all pupils at this stage attend state schools: only 3 per cent are in the private sector. Schools are usually modern in design, set well back from the road and spacious inside. Classrooms are large and pupils sit at single desks in rows. Lessons last for a standardised 50 minutes and are always followed by a 10-minute break, which gives the pupils a chance to let off steam. Teachers begin with a formal address and mutual bowing, and then concentrate on whole-class teaching."},"Classes are large – usually about 40 – and are unstreamed. Pupils stay in the same class for all lessons throughout the school and develop considerable class identity and loyalty. Pupils attend the school in their own neighbourhood, which in theory removes ranking by school. In practice in Tokyo, because of the relative concentration of schools, there is some competition to get into the ‘better’ school in a particular area.",{"label":"C","text":"Traditional ways of teaching form the basis of the lesson and the remarkably quiet classes take their own notes of the points made and the examples demonstrated. Everyone has their own copy of the textbook supplied by the central education authority, Monbusho, as part of the concept of free compulsory education up to the age of 15. These textbooks are, on the whole, small, presumably inexpensive to produce, but well set out and logically developed. (One teacher was particularly keen to introduce colour and pictures into maths textbooks: he felt this would make them more accessible to pupils brought up in a cartoon culture.) Besides approving textbooks, Monbusho also decides the highly centralised national curriculum and how it is to be delivered."},{"label":"D","text":"Lessons all follow the same pattern. At the beginning, the pupils put solutions to the homework on the board, then the teachers comment, correct or elaborate as necessary. Pupils mark their own homework: this is an important principle in Japanese schooling as it enables pupils to see where and why they made a mistake, so that these can be avoided in future. No one minds mistakes or ignorance as long as you are prepared to learn from them."},"After the homework has been discussed, the teacher explains the topic of the lesson, slowly and with a lot of repetition and elaboration. Examples are demonstrated on the board; questions from the textbook are worked through first with the class, and then the class is set questions from the textbook to do individually. Only rarely are supplementary worksheets distributed in a maths class. The impression is that the logical nature of the textbooks and their comprehensive coverage of different types of examples, combined with the relative homogeneity of the class, renders work sheets unnecessary. At this point, the teacher would circulate and make sure that all the pupils were coping well.",{"label":"E","text":"It is remarkable that large, mixed-ability classes could be kept together for maths throughout all their compulsory schooling from 6 to 15. Teachers say that they give individual help at the end of a lesson or after school, setting extra work if necessary. In observed lessons, any strugglers would be assisted by the teacher or quietly seek help from their neighbour. Carefully fostered class identity makes pupils keen to help each other – anyway, it is in their interests since the class progresses together."},"This scarcely seems adequate help to enable slow learners to keep up. However, the Japanese attitude towards education runs along the lines of ‘if you work hard enough, you can do almost anything’. Parents are kept closely informed of their children’s progress and will play a part in helping their children to keep up with class, sending them to ‘Juku’ (private evening tuition) if extra help is needed and encouraging them to work harder. It seems to work, at least for 95 per cent of the school population.",{"label":"F","text":"So what are the major contributing factors in the success of maths teaching? Clearly, attitudes are important. Education is valued greatly in Japanese culture; maths is recognised as an important compulsory subject throughout schooling; and the emphasis is on hard work coupled with a focus on accuracy."},"Other relevant points relate to the supportive attitude of a class towards slower pupils, the lack of competition within a class, and the positive emphasis on learning for oneself and improving one’s own standard. And the view of repetitively boring lessons and learning the facts by heart, which is sometimes quoted in relation to Japanese classes, may be unfair and unjustified. No poor maths lessons were observed. They were mainly good and one or two were inspirational."]},"groups":[{"type":"dnd","from":1,"to":5,"instructions":"Reading Passage 1 has six sections, \u003cb>A–F\u003c/b>.\u003cbr>Choose the correct heading for sections \u003cb>B–F\u003c/b> from the list of headings below.\u003cbr>Write the correct number, \u003cb>i–ix\u003c/b>, in boxes 1–5 on your answer sheet.\u003cbr>\u003ci>Example: Section A – Answer: iv\u003c/i>","title":"List of Headings","list":{"i":"The influence of Monbusho","ii":"Helping less successful students","iii":"The success of compulsory education","iv":"Research findings concerning achievements in maths","v":"The typical format of a maths lesson","vi":"Comparative expenditure on maths education","vii":"Background to middle-years education in Japan","viii":"The key to Japanese successes in maths education","ix":"The role of homework correction"},"items":[{"n":1,"label":"Section B"},{"n":2,"label":"Section C"},{"n":3,"label":"Section D"},{"n":4,"label":"Section E"},{"n":5,"label":"Section F"}],"answers":{"1":"vii","2":"i","3":"v","4":"ii","5":"viii"}},{"type":"ynng","from":6,"to":9,"instructions":"Do the following statements agree with the claims of the writer in Reading Passage 1?\u003cbr>In boxes 6–9 on your answer sheet, write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the claims of the writer\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the claims of the writer\u003cbr>\u003cb>NOT GIVEN\u003c/b> if it is impossible to say what the writer thinks about this","questions":[{"n":6,"text":"There is a wider range of achievement amongst English pupils studying maths than amongst their Japanese counterparts.","answer":"YES"},{"n":7,"text":"The percentage of Gross National Product spent on education generally reflects the level of attainment in mathematics.","answer":"NO"},{"n":8,"text":"Private schools in Japan are more modern and spacious than state-run lower secondary schools.","answer":"NOT GIVEN"},{"n":9,"text":"Teachers mark homework in Japanese schools.","answer":"NO"}]},{"type":"mc","from":10,"to":13,"instructions":"Choose the correct letter, \u003cb>A\u003c/b>, \u003cb>B\u003c/b>, \u003cb>C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in boxes 10–13 on your answer sheet.","questions":[{"n":10,"text":"Maths textbooks in Japanese schools are","options":{"A":"cheap for pupils to buy.","B":"well organised and adapted to the needs of the pupils.","C":"written to be used in conjunction with TV programmes.","D":"not very popular with many Japanese teachers."},"answer":"B"},{"n":11,"text":"When a new maths topic is introduced,","options":{"A":"students answer questions on the board.","B":"students rely entirely on the textbook.","C":"it is carefully and patiently explained to the students.","D":"it is usual for students to use extra worksheets."},"answer":"C"},{"n":12,"text":"How do schools deal with students who experience difficulties?","options":{"A":"They are given appropriate supplementary tuition.","B":"They are encouraged to copy from other pupils.","C":"They are forced to explain their slow progress.","D":"They are placed in a mixed-ability class."},"answer":"A"},{"n":13,"text":"Why do Japanese students tend to achieve relatively high rates of success in maths?","options":{"A":"It is a compulsory subject in Japan.","B":"They are used to working without help from others.","C":"Much effort is made and correct answers are emphasised.","D":"There is a strong emphasis on repetitive learning."},"answer":"C"}]}]},{"label":"Part 2","banner":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.","passage":{"heading":"Biological control of pests","paragraphs":["The continuous and reckless use of synthetic chemicals for the control of pests which pose a threat to agricultural crops and human health is proving to be counter-productive. Apart from engendering widespread ecological disorders, pesticides have contributed to the emergence of a new breed of chemical-resistant, highly lethal superbugs.","According to a recent study by the Food and Agriculture Organisation (FAO), more than 300 species of agricultural pests have developed resistance to a wide range of potent chemicals. Not to be left behind are the disease-spreading pests, about 100 species of which have become immune to a variety of insecticides now in use.","One glaring disadvantage of pesticides’ application is that, while destroying harmful pests, they also wipe out many useful non-targeted organisms, which keep the growth of the pest population in check. This results in what agroecologists call the ‘treadmill syndrome’. Because of their tremendous breeding potential and genetic diversity, many pests are known to withstand synthetic chemicals and bear offspring with a built-in resistance to pesticides.","The havoc that the ‘treadmill syndrome’ can bring about is well illustrated by what happened to cotton farmers in Central America. In the early 1940s, basking in the glory of chemical-based intensive agriculture, the farmers avidly took to pesticides as a sure measure to boost crop yield. The insecticide was applied eight times a year in the mid-1940s, rising to 28 in a season in the mid-1950s, following the sudden proliferation of three new varieties of chemical-resistant pests.","By the mid-1960s, the situation took an alarming turn with the outbreak of four more new pests, necessitating pesticide spraying to such an extent that 50% of the financial outlay on cotton production was accounted for by pesticides. In the early 1970s, the spraying frequently reached 70 times a season as the farmers were pushed to the wall by the invasion of genetically stronger insect species.","Most of the pesticides in the market today remain inadequately tested for properties that cause cancer and mutations as well as for other adverse effects on health, says a study by United States environmental agencies. The United States National Resource Defense Council has found that DDT was the most popular of a long list of dangerous chemicals in use.","In the face of the escalating perils from indiscriminate applications of pesticides, a more effective and ecologically sound strategy of biological control, involving the selective use of natural enemies of the pest population, is fast gaining popularity – though, as yet, it is a new field with limited potential. The advantage of biological control in contrast to other methods is that it provides a relatively low-cost, perpetual control system with a minimum of detrimental side-effects. When handled by experts, bio-control is safe, non-polluting and self-dispersing.","The Commonwealth Institute of Biological Control (CIBC) in Bangalore, with its global network of research laboratories and field stations, is one of the most active, non-commercial research agencies engaged in pest control by setting natural predators against parasites. CIBC also serves as a clearing-house for the export and import of biological agents for pest control world-wide.","CIBC successfully used a seed-feeding weevil, native to Mexico, to control the obnoxious parthenium weed, known to exert devious influence on agriculture and human health in both India and Australia. Similarly the Hyderabad-based Regional Research Laboratory (RRL), supported by CIBC, is now trying out an Argentinian weevil for the eradication of water hyacinth, another dangerous weed, which has become a nuisance in many parts of the world. According to Mrs Kaiser Jamil of RRL, ‘The Argentinian weevil does not attack any other plant and a pair of adult bugs could destroy the weed in 4–5 days.’ CIBC is also perfecting the technique for breeding parasites that prey on ‘disapene scale’ insects – notorious defoliants of fruit trees in the US and India.","How effectively biological control can be pressed into service is proved by the following examples. In the late 1960s, when Sri Lanka’s flourishing coconut groves were plagued by leaf-mining hispides, a larval parasite imported from Singapore brought the pest under control. A natural predator indigenous to India, Neodumetia sangawani, was found useful in controlling the Rhodes grass-scale insect that was devouring forage grass in many parts of the US. By using Neochetina bruci, a beetle native to Brazil, scientists at Kerala Agricultural University freed a 12-kilometre-long canal from the clutches of the weed Salvinia molesta, popularly called ‘African Payal’ in Kerala. About 30,000 hectares of rice fields in Kerala are infested by this weed."]},"groups":[{"type":"mc","from":14,"to":17,"instructions":"Choose the correct letter, \u003cb>A\u003c/b>, \u003cb>B\u003c/b>, \u003cb>C\u003c/b>, or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in boxes 14–17 on your answer sheet.","questions":[{"n":14,"text":"The use of pesticides has contributed to","options":{"A":"a change in the way ecologies are classified by agroecologists.","B":"an imbalance in many ecologies around the world.","C":"the prevention of ecological disasters in some parts of the world.","D":"an increase in the range of ecologies which can be usefully farmed."},"answer":"B"},{"n":15,"text":"The Food and Agriculture Organisation has counted more than 300 agricultural pests which","options":{"A":"are no longer responding to most pesticides in use.","B":"can be easily controlled through the use of pesticides.","C":"continue to spread disease in a wide range of crops.","D":"may be used as part of bio-control’s replacement of pesticides."},"answer":"A"},{"n":16,"text":"Cotton farmers in Central America began to use pesticides","options":{"A":"because of an intensive government advertising campaign.","B":"in response to the appearance of new varieties of pest.","C":"as a result of changes in the seasons and the climate.","D":"to ensure more cotton was harvested from each crop."},"answer":"D"},{"n":17,"text":"By the mid-1960s, cotton farmers in Central America found that pesticides","options":{"A":"were wiping out 50% of the pests plaguing the crops.","B":"were destroying 50% of the crops they were meant to protect.","C":"were causing a 50% increase in the number of new pests reported.","D":"were costing 50% of the total amount they spent on their crops."},"answer":"D"}]},{"type":"ynng","from":18,"to":21,"instructions":"Do the following statements agree with the claims of the writer in Reading Passage 2?\u003cbr>In boxes 18–21 on your answer sheet, write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the claims of the writer\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the claims of the writer\u003cbr>\u003cb>NOT GIVEN\u003c/b> if it is impossible to say what the writer thinks about this","questions":[{"n":18,"text":"Disease-spreading pests respond more quickly to pesticides than agricultural pests do.","answer":"NOT GIVEN"},{"n":19,"text":"A number of pests are now born with an innate immunity to some pesticides.","answer":"YES"},{"n":20,"text":"Biological control entails using synthetic chemicals to try and change the genetic make-up of the pests’ offspring.","answer":"NO"},{"n":21,"text":"Bio-control is free from danger under certain circumstances.","answer":"YES"}]},{"type":"dnd","from":22,"to":26,"instructions":"Complete each sentence with the correct ending, \u003cb>A–I\u003c/b>, below.\u003cbr>Write the correct letter, \u003cb>A–I\u003c/b>, in boxes 22–26 on your answer sheet.","list":{"A":"forage grass.","B":"rice fields.","C":"coconut trees.","D":"fruit trees.","E":"water hyacinth.","F":"parthenium weed.","G":"Brazilian beetles.","H":"grass-scale insects.","I":"larval parasites."},"items":[{"n":22,"label":"Disapene scale insects feed on"},{"n":23,"label":"Neodumetia sangawani ate"},{"n":24,"label":"Leaf-mining hispides blighted"},{"n":25,"label":"An Argentinian weevil may be successful in wiping out"},{"n":26,"label":"Salvinia molesta plagues"}],"answers":{"22":"D","23":"H","24":"C","25":"E","26":"B"}}]},{"label":"Part 3","banner":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.","passage":{"heading":"Collecting Ant Specimens","paragraphs":["Collecting ants can be as simple as picking up stray ones and placing them in a glass jar, or as complicated as completing an exhaustive survey of all species present in an area and estimating their relative abundances. The exact method used will depend on the final purpose of the collections. For taxonomy, or classification, long series, from a single nest, which contain all castes (workers, including majors and minors, and, if present, queens and males) are desirable, to allow the determination of variation within species. For ecological studies, the most important factor is collecting identifiable samples of as many of the different species present as possible. Unfortunately, these methods are not always compatible. The taxonomist sometimes overlooks whole species in favour of those groups currently under study, while the ecologist often collects only a limited number of specimens of each species, thus reducing their value for taxonomic investigations.","To collect as wide a range of species as possible, several methods must be used. These include hand collecting, using baits to attract the ants, ground litter sampling, and the use of pitfall traps. Hand collecting consists of searching for ants everywhere they are likely to occur. This includes on the ground, under rocks, logs or other objects on the ground, in rotten wood on the ground or on trees, in vegetation, on tree trunks and under bark. When possible, collections should be made from nests or foraging columns and at least 20 to 25 individuals collected. This will ensure that all individuals are of the same species, and so increase their value for detailed studies. Since some species are largely nocturnal, collecting should not be confined to daytime. Specimens are collected using an aspirator (often called a pooter), forceps, a fine, moistened paint brush, or fingers, if the ants are known not to sting. Individual insects are placed in plastic or glass tubes (1.5–3.0 ml capacity for small ants, 5–8 ml for larger ants) containing 75% to 95% ethanol. Plastic tubes with secure tops are better than glass because they are lighter, and do not break as easily if mishandled.","Baits can be used to attract and concentrate foragers. This often increases the number of individuals collected and attracts species that are otherwise elusive. Sugars and meats or oils will attract different species and a range should be utilised. These baits can be placed either on the ground or on the trunks of trees or large shrubs. When placed on the ground, baits should be situated on small paper cards or other flat, light-coloured surfaces, or in test-tubes or vials. This makes it easier to spot ants and to capture them before they can escape into the surrounding leaf litter.","Many ants are small and forage primarily in the layer of leaves and other debris on the ground. Collecting these species by hand can be difficult. One of the most successful ways to collect them is to gather the leaf litter in which they are foraging and extract the ants from it. This is most commonly done by placing leaf litter on a screen over a large funnel, often under some heat. As the leaf litter dries from above, ants (and other animals) move downward and eventually fall out the bottom and are collected in alcohol placed below the funnel. This method works especially well in rain forests and marshy areas. A method of improving the catch when using a funnel is to sift the leaf litter through a coarse screen before placing it above the funnel. This will concentrate the litter and remove larger leaves and twigs. It will also allow more litter to be sampled when using a limited number of funnels.","The pitfall trap is another commonly used tool for collecting ants. A pitfall trap can be any small container placed in the ground with the top level with the surrounding surface and filled with a preservative. Ants are collected when they fall into the trap while foraging. The diameter of the traps can vary from about 18 mm to 10 cm and the number used can vary from a few to several hundred. The size of the traps used is influenced largely by personal preference (although larger sizes are generally better), while the number will be determined by the study being undertaken. The preservative used is usually ethylene glycol or propylene glycol, as alcohol will evaporate quickly and the traps will dry out. One advantage of pitfall traps is that they can be used to collect over a period of time with minimal maintenance and intervention. One disadvantage is that some species are not collected as they either avoid the traps or do not commonly encounter them while foraging."]},"groups":[{"type":"tfng","from":27,"to":30,"instructions":"Do the following statements agree with the information given in Reading Passage 3?\u003cbr>In boxes 27–30 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information on this","questions":[{"n":27,"text":"Taxonomic research involves comparing members of one group of ants.","answer":"TRUE"},{"n":28,"text":"New species of ant are frequently identified by taxonomists.","answer":"NOT GIVEN"},{"n":29,"text":"Range is the key criterion for ecological collections.","answer":"TRUE"},{"n":30,"text":"A single collection of ants can generally be used for both taxonomic and ecological purposes.","answer":"FALSE"}]},{"type":"dnd","from":31,"to":36,"instructions":"Classify the following statements as referring to\u003cbr>\u003ci>A hand collecting\u003cbr>B using bait\u003cbr>C sampling ground litter\u003cbr>D using a pitfall trap\u003c/i>\u003cbr>Write the correct letter, \u003cb>A\u003c/b>, \u003cb>B\u003c/b>, \u003cb>C\u003c/b> or \u003cb>D\u003c/b>, in boxes 31–36 on your answer sheet.","list":{"A":"hand collecting","B":"using bait","C":"sampling ground litter","D":"using a pitfall trap"},"items":[{"n":31,"label":"It is preferable to take specimens from groups of ants."},{"n":32,"label":"It is particularly effective for wet habitats."},{"n":33,"label":"It is a good method for species which are hard to find."},{"n":34,"label":"Little time and effort is required."},{"n":35,"label":"Separate containers are used for individual specimens."},{"n":36,"label":"Non-alcoholic preservative should be used."}],"answers":{"31":"A","32":"C","33":"B","34":"D","35":"A","36":"D"}},{"type":"gap","from":37,"to":40,"instructions":"Label the diagram below.\u003cbr>Choose \u003cb>NO MORE THAN TWO WORDS\u003c/b> from the passage for each answer.\u003cbr>Write your answers in boxes 37–40 on your answer sheet.","title":"One method of collecting ants","text":"some {37}\u003cbr>\u003cbr>{38}\u003cbr>\u003cbr>a {39}\u003cbr>\u003cbr>funnel\u003cbr>\u003cbr>{40}","answers":{"37":"heat","38":"leaf litter","39":"screen","40":"alcohol"}}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>
