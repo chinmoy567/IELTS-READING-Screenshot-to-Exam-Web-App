@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 3 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows the amount spent on six consumer goods in four European countries.<br><br>Write a report for a university lecturer describing the information shown below.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Horizontal bar chart of the amount spent, in thousand pounds sterling, on personal stereos, tennis racquets, perfumes, CDs, toys and photographic film in Germany, Italy, France and Britain."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic.<br><br><b><i>When a country develops its technology, the traditional skills and ways of life die out. It is pointless to try and keep them alive.<br><br>To what extent do you agree or disagree with this opinion?</i></b><br><br>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.<br><br>You should write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
