@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 7 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows information about changes in average house prices in five different cities between 1990 and 2002 compared with the average house prices in 1989.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart: percentage change from 1989 house prices in New York, Madrid, Tokyo, Frankfurt and London, averaged for 1990–1995 and for 1996–2002."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>As most people spend a major part of their adult life at work, job satisfaction is an important element of individual wellbeing.<br><br>What factors contribute to job satisfaction?<br><br>How realistic is the expectation of job satisfaction for all workers?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
