@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 4 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows the different levels of post-school qualifications in Australia and the proportion of men and women who held them in 1999.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Horizontal bar chart of post-school qualifications in Australia by gender, 1999, for skilled vocational diploma, undergraduate diploma, bachelor’s degree, postgraduate diploma and master’s degree."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>Creative artists should always be given the freedom to express their own ideas (in words, pictures, music or film) in whichever way they wish. There should be no government restrictions on what they do.<br><br>To what extent do you agree or disagree with this opinion?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
