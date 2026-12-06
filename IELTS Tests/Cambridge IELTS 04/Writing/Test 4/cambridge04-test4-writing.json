@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 4 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The charts below give information about travel to and from the UK, and about the most popular countries for UK residents to visit.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Line graph of visits to and from the UK in millions, 1979 to 1999 (visits abroad by UK residents and visits to the UK by overseas residents), and a bar chart of the most popular countries visited by UK residents in 1999: Turkey, Greece, USA, Spain, France."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Write about the following topic:<br><br><b><i>In many countries schools have severe problems with student behaviour.<br><br>What do you think are the causes of this?<br><br>What solutions can you suggest?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
