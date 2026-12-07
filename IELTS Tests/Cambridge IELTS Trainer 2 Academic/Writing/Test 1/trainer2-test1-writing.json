@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS Trainer 2 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend 20 minutes on this task.<br><br>The plans below show the layout of the ground floor of a museum in 1990 and in 2010.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two floor plans of a museum's ground floor, 1990 and 2010, showing the gift shop, natural history room, archaeology gallery, local history room, museum office, reception counter, entrance, stairs and statue, and in 2010 a café and gift shop, lift, children's interactive zone and poster display area"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend 40 minutes on this task.<br><br>Write on the following topic:<br><br>Many people nowadays spend a large part of their free time using a smartphone.<br><br>What do you think are the reasons for this?<br>Do you think this is a positive or negative development?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge and experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
