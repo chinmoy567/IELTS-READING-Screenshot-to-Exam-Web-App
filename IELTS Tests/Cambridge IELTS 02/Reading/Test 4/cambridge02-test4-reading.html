@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS 02 – Academic Reading Test 4","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on Questions 1 – 13 which are based on Reading Passage 1 below.","passage":{"heading":"Green Wave Washes Over Mainstream Shopping","paragraphs":["Research in Britain has shown that ‘green consumers’ continue to flourish as a significant group amongst shoppers. This suggests that politicians who claim environmentalism is yesterday’s issue may be seriously misjudging the public mood.","A report from Mintel, the market research organisation, says that despite recession and financial pressures, more people than ever want to buy environmentally friendly products and a ‘green wave’ has swept through consumerism, taking in people previously untouched by environmental concerns. The recently published report also predicts that the process will repeat itself with ‘ethical’ concerns, involving issues such as fair trade with the Third World and the social record of businesses. Companies will have to be more honest and open in response to this mood.","Mintel’s survey, based on nearly 1,000 consumers, found that the proportion who look for green products and are prepared to pay more for them has climbed from 53 per cent in 1990 to around 60 per cent in 1994. On average, they will pay 13 per cent more for such products, although this percentage is higher among women, managerial and professional groups and those aged 35 to 44.","Between 1990 and 1994 the proportion of consumers claiming to be unaware of or unconcerned about green issues fell from 18 to 10 per cent but the number of green spenders among older people and manual workers has risen substantially. Regions such as Scotland have also caught up with the south of England in their environmental concerns. According to Mintel, the image of green consumerism as associated in the past with the more eccentric members of society has virtually disappeared. The consumer research manager for Mintel, Angela Hughes, said it had become firmly established as a mainstream market. She explained that as far as the average person is concerned environmentalism has not ‘gone off the boil’. In fact, it has spread across a much wider range of consumer groups, ages and occupations.","Mintel’s 1994 survey found that 13 per cent of consumers are ‘very dark green’, nearly always buying environmentally friendly products, 28 per cent are ‘dark green’, trying ‘as far as possible’ to buy such products, and 21 per cent are ‘pale green’ – tending to buy green products if they see them. Another 26 per cent are ‘armchair greens’; they said they care about environmental issues but their concern does not affect their spending habits. Only 10 per cent say they do not care about green issues.","Four in ten people are ‘ethical spenders’, buying goods which do not, for example, involve dealings with oppressive regimes. This figure is the same as in 1990, although the number of ‘armchair ethicals’ has risen from 28 to 35 per cent and only 22 per cent say they are unconcerned now, against 30 per cent in 1990. Hughes claims that in the twenty-first century, consumers will be encouraged to think more about the entire history of the products and services they buy, including the policies of the companies that provide them and that this will require a greater degree of honesty with consumers.","Among green consumers, animal testing is the top issue – 48 per cent said they would be deterred from buying a product if it had been tested on animals—followed by concerns regarding irresponsible selling, the ozone layer, river and sea pollution, forest destruction, recycling and factory farming. However, concern for specific issues is lower than in 1990, suggesting that many consumers feel that Government and business have taken on the environmental agenda."]},"groups":[{"type":"ynng","from":1,"to":6,"instructions":"Do the following statements agree with the claims of the writer of Reading Passage 1? In boxes 1 – 6 on your answer sheet write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the claims of the writer\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the claims of the writer\u003cbr>\u003cb>NOT GIVEN\u003c/b> if it is impossible to say what the writer thinks about this","questions":[{"n":1,"text":"The research findings report commercial rather than political trends.","answer":"YES"},{"n":2,"text":"Being financially better off has made shoppers more sensitive to buying ‘green’.","answer":"NO"},{"n":3,"text":"The majority of shoppers are prepared to pay more for the benefit of the environment according to the research findings.","answer":"YES"},{"n":4,"text":"Consumers’ green shopping habits are influenced by Mintel’s findings.","answer":"NOT GIVEN"},{"n":5,"text":"Mintel have limited their investigation to professional and managerial groups.","answer":"NO"},{"n":6,"text":"Mintel undertakes market surveys on an annual basis.","answer":"NOT GIVEN"}]},{"type":"mc","from":7,"to":9,"instructions":"Choose the appropriate letters \u003cb>A – D\u003c/b> and write them in boxes 7 – 9 on your answer sheet.","questions":[{"n":7,"text":"Politicians may have ‘misjudged the public mood’ because ______","options":{"A":"they are pre-occupied with the recession and financial problems.","B":"there is more widespread interest in the environment agenda than they anticipated.","C":"consumer spending has increased significantly as a result of ‘green’ pressure.","D":"shoppers are displeased with government policies on a range of issues."},"answer":"B"},{"n":8,"text":"What is Mintel?","options":{"A":"an environmentalist group","B":"a business survey organisation","C":"an academic research team","D":"a political organisation"},"answer":"B"},{"n":9,"text":"A consumer expressing concern for environmental issues without actively supporting such principles is ______","options":{"A":"an ‘ethical spender’.","B":"a ‘very dark green’ spender.","C":"an ‘armchair green’.","D":"a ‘pale green’ spender."},"answer":"C"}]},{"type":"dnd","from":10,"to":13,"showKeys":false,"instructions":"Complete the summary using words from the box below.\u003cbr>Write your answers in boxes 10 – 13 on your answer sheet.\u003cbr>\u003cb>NB\u003c/b> There are more answers than spaces, so you will not use them all.","list":{"A":"environmental research","B":"honesty and openness","C":"ethical spenders","D":"politicians","E":"social awareness","F":"social record","G":"armchair ethicals","H":"environmentalists","I":"consumers","J":"political beliefs","K":"financial constraints"},"text":"The Mintel report suggests that in future companies will be forced to practise greater… {10} …in their dealings because of the increased awareness amongst … {11} …of ethical issues. This prediction is supported by the growth in the number of… {12} …identified in the most recent survey published. As a consequence, it is felt that companies will have to think more carefully about their… {13} …","answers":{"10":"B","11":"I","12":"G","13":"F"}}]},{"label":"Part 2","banner":"You should spend about 20 minutes on Questions 14 – 26 which are based on Reading Passage 2 below.","passage":{"heading":"Reading Passage 2","paragraphs":[{"label":"A","text":"There is a great concern in Europe and North America about declining standards of literacy in schools. In Britain, the fact that 30 per cent of 16 year olds have a reading age of 14 or less has helped to prompt massive educational changes. The development of literacy has far-reaching effects on general intellectual development and thus anything which impedes the development of literacy is a serious matter for us all. So the hunt is on for the cause of the decline in literacy. The search so far has focused on socio-economic factors, or the effectiveness of ‘traditional’ versus ‘modern’ teaching techniques."},{"label":"B","text":"The fruitless search for the cause of the increase in illiteracy is a tragic example of the saying ‘They can’t see the wood for the trees’. When teachers use picture books, they are simply continuing a long-established tradition that is accepted without question. And for the past two decades, illustrations in reading primers have become impoverished – sometimes to the point of extinction."},{"label":"C","text":"Amazingly, there is virtually no empirical evidence to support the use of illustrations in teaching reading. On the contrary, a great deal of empirical evidence shows that pictures interfere in a damaging way with all aspects of learning to read. Despite this, from North America to the Antipodes, the first books that many school children receive are totally without text."},{"label":"D","text":"A teacher’s main concern is to help young beginner readers to develop not only the ability to recognise words, but the skills necessary to understand what these words mean. Even if a child is able to read aloud fluently, he or she may not be able to understand much of it; this is called ‘barking at text’. The teacher’s task of improving comprehension is made harder by influences outside the classroom. But the adverse effects of such things as television, video games, or limited language experiences at home, can be offset by experiencing ‘rich’ language at school."},{"label":"E","text":"Instead, it is not unusual for a book of 30 or more pages to have only one sentence full of repetitive phrases. The artwork is often marvellous, but the pictures make the language redundant, and the children have no need to imagine anything when they read such books. Looking at a picture actively prevents children younger than nine from creating a mental image, and can make it difficult for older children. In order to learn how to comprehend, they need to practise making their own meaning in response to text. They need to have their innate powers of imagination trained."},{"label":"F","text":"As they grow older, many children turn aside from books without pictures, and it is a situation made more serious as our culture becomes more visual. It is hard to wean children off picture books when pictures have played a major part throughout their formative reading experiences, and when there is competition for their attention from so many other sources of entertainment. The least intelligent are most vulnerable, but tests show that even intelligent children are being affected. The response of educators has been to extend the use of pictures in books and to simplify the language, even at senior levels. The Universities of Oxford and Cambridge recently held joint conferences to discuss the noticeably rapid decline in literacy among their undergraduates."},{"label":"G","text":"Pictures are also used to help motivate children to read because they are beautiful and eye-catching. But motivation to read should be provided by listening to stories well read, where children imagine in response to the story. Then, as they start to read, they have this experience to help them understand the language. If we present pictures to save children the trouble of developing these creative skills, then I think we are making a great mistake."},{"label":"H","text":"Academic journals ranging from educational research, psychology, language learning, psycholinguistics, and so on cite experiments which demonstrate how detrimental pictures are for beginner readers. Here is a brief selection:"},{"label":"I","text":"The research results of the Canadian educationalist Dale Willows were clear and consistent: pictures affected speed and accuracy and the closer the pictures were to the words, the slower and more inaccurate the child’s reading became. She claims that when children come to a word they already know, then the pictures are unnecessary and distracting. If they do not know a word and look to the picture for a clue to its meaning, they may well be misled by aspects of the pictures which are not closely related to the meaning of the word they are trying to understand."},{"label":"J","text":"Jay Samuels, an American psychologist, found that poor readers given no pictures learnt significantly more words than those learning to read with books with pictures. He examined the work of other researchers who had reported problems with the use of pictures and who found that a word without a picture was superior to a word plus a picture. When children were given words and pictures, those who seemed to ignore the pictures and pointed at the words learnt more words than the children who pointed at the pictures, but they still learnt fewer words than the children who had no illustrated stimuli at all."}]},"groups":[{"type":"mc","from":14,"to":17,"instructions":"Choose the appropriate letters \u003cb>A – D\u003c/b> and write them in boxes 14 – 17 on your answer sheet.","questions":[{"n":14,"text":"Readers are said to ‘bark’ at a text when ______","options":{"A":"they read too loudly.","B":"there are too many repetitive words.","C":"they are discouraged from using their imagination.","D":"they have difficulty assessing its meaning."},"answer":"D"},{"n":15,"text":"The text suggests that ______","options":{"A":"pictures in books should be less detailed.","B":"picture can slow down reading progress.","C":"picture books are best used with younger readers.","D":"pictures make modern books too expensive."},"answer":"B"},{"n":16,"text":"University academics are concerned because ______","options":{"A":"young people are showing less interest in higher education.","B":"students cannot understand modern academic texts.","C":"academic books are too childish for their undergraduates.","D":"there has been a significant change in student literacy."},"answer":"D"},{"n":17,"text":"The youngest readers will quickly develop good reading skills if they ______","options":{"A":"learn to associate the words in a text with pictures.","B":"are exposed to modern teaching techniques.","C":"are encouraged to ignore pictures in the text.","D":"learn the art of telling stories."},"answer":"C"}]},{"type":"ynng","from":18,"to":21,"instructions":"Do the following statements agree with the information given in Reading Passage 2?\u003cbr>In boxes 18 – 21 on your answer sheet write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if these is no information about this in the passage","questions":[{"n":18,"text":"It is traditionally accepted that children’s books should contain few pictures.","answer":"NO"},{"n":19,"text":"Teachers aim to teach both word recognition and word meaning.","answer":"YES"},{"n":20,"text":"Older readers are having difficulty in adjusting to texts without pictures.","answer":"YES"},{"n":21,"text":"Literacy has improved as a result of recent academic conferences.","answer":"NOT GIVEN"}]},{"type":"select","from":22,"to":25,"instructions":"Reading Passage 2 has ten paragraphs, \u003cb>A – J\u003c/b>. Which paragraphs state the following information?\u003cbr>Write the appropriate letters \u003cb>A – J\u003c/b> in boxes 22 – 25 on your answer sheet.\u003cbr>\u003cb>NB\u003c/b> There are more paragraphs than summaries, so you will not use them all.","options":{"A":"","B":"","C":"","D":"","E":"","F":"","G":"","H":"","I":"","J":""},"items":[{"n":22,"label":"The decline of literacy is seen in groups of differing ages and abilities.","answer":"F"},{"n":23,"label":"Reading methods currently in use go against research findings.","answer":"C"},{"n":24,"label":"Readers able to ignore pictures are claimed to make greater progress.","answer":"J"},{"n":25,"label":"Illustrations in books can give misleading information about word meaning.","answer":"I"}]},{"type":"mc","from":26,"to":26,"instructions":"From the list below choose the most suitable title for the whole of Reading Passage 2.\u003cbr>Write the appropriate letter \u003cb>A – E\u003c/b> in box 26 on your answer sheet.","questions":[{"n":26,"text":"Title for the whole of Reading Passage 2","options":{"A":"The global decline in reading levels","B":"Concern about recent educational developments","C":"The harm that picture books can cause","D":"Research carried out on children’s literature","E":"An examination of modern reading styles"},"answer":"C"}]}]},{"label":"Part 3","banner":"You should spend about 20 minutes on Questions 27 – 40 which are based on Reading Passage 3 below.","passage":{"heading":"IN SEARCH OF THE HOLY GRAIL","paragraphs":["It has been called the Holy Grail of modern biology. Costing more than £2 billion, it is the most ambitious scientific project since the Apollo programme that landed a man on the moon. And it will take longer to accomplish than the lunar missions, for it will not be complete until early next century. Even before it is finished, according to those involved, this project should open up new understanding of, and new treatments for, many of the ailments that afflict humanity. As a result of the Human Genome Project, there will be new hope of liberation from the shadows of cancer, heart disease, autoimmune diseases such as rheumatoid arthritis, and some psychiatric illnesses.","The objective of the Human Genome Project is simple to state, but audacious in scope: to map and analyse every single gene within the double helix of humanity’s DNA¹. The project will reveal a new human anatomy – not the bones, muscles and sinews, but the complete genetic blueprint for a human being. Those working on the Human Genome Project claim that the new genetical anatomy will transform medicine and reduce human suffering in the twenty-first century. But others see the future through a darker glass, and fear that the project may open the door to a world peopled by Frankenstein’s monsters and disfigured by a new eugenics².","The genetic inheritance a baby receives from its parents at the moment of conception fixes much of its later development, determining characteristics as varied as whether it will have blue eyes or suffer from a life-threatening illness such as cystic fibrosis. The human genome is the compendium of all these inherited genetic instructions. Written out along the double helix of DNA are the chemical letters of the genetic text. It is an extremely long text, for the human genome contains more than 3 billions letters. On the printed page it would fill about 7,000 volumes. Yet, within little more than a decade, the position of every letter and its relation to its neighbours will have been tracked down, analysed and recorded.","Considering how many letters there are in the human genome, nature is an excellent proof-reader. But sometimes there are mistakes. An error in a single ‘word’ – a gene – can give rise to the crippling condition of cystic fibrosis, the commonest genetic disorder among Caucasians. Errors in the genetic recipe for haemoglobin, the protein that gives blood its characteristic red colour and which carries oxygen from the lungs to the rest of the body, give rise to the most common single-gene disorder in the world: thalassaemia. More than 4,000 such single-gene defects are known to afflict humanity. The majority of them are fatal; the majority of the victims are children.","None of the single-gene disorders is a disease in the conventional sense, for which it would be possible to administer a curative drug; the defect is pre-programmed into every cell of the sufferer’s body. But there is hope of progress. In 1986, American researchers identified the genetic defect underlying one type of muscular dystrophy. In 1989, a team of American and Canadian biologists announced that they had found the site of the gene which, when defective, gives rise to cystic fibrosis. Indeed, not only had they located the gene, they had analysed the sequence of letters within it and had identified the mistake responsible for the condition. At the least, these scientific advances may offer a way of screening parents who might be at risk of transmitting a single-gene defect to any children that they conceive. Foetuses can be tested while in the womb, and if found free of the genetic defect, the parents will be relieved of worry and stress, knowing that they will be delivered of a baby free from the disorder.","In the mid-1980s, the idea gained currency within the scientific world that the techniques which were successfully deciphering disorder-related genes could be applied to a larger project: if science can learn the genetic spelling of cystic fibrosis, why not attempt to find out how to spell ‘human’? Momentum quickly built up behind the Human Genome Project and its objective of ‘sequencing’ the entire genome – writing out all the letters in their correct order.","But the consequences of the Human Genome Project go far beyond a narrow focus on disease. Some of its supporters have made claims of great extravagance – that the Project will bring us to understand, at the most fundamental level, what it is to be human. Yet many people are concerned that such an emphasis on humanity’s genetic constitution may distort our sense of values, and lead us to forget that human life is more than just the expression of a genetic program written in the chemistry of DNA.","If properly applied, the new knowledge generated by the Human Genome Project may free humanity from the terrible scourge of diverse diseases. But if the new knowledge is not used wisely, it also holds the threat of creating new forms of discrimination and new methods of oppression. Many characteristics, such as height and intelligence, result not from the action of genes alone, but from subtle interactions between genes and the environment. What would be the implications if humanity were to understand, with precision, the genetic constitution which, given the same environment, will predispose one person towards a higher intelligence than another individual whose genes were differently shuffled?","Once before in this century, the relentless curiosity of scientific researchers brought to light forces of nature in the power of the atom, the mastery of which has shaped the destiny of nations and overshadowed all our lives. The Human Genome Project holds the promise that, ultimately, we may be able to alter our genetic inheritance if we so choose. But there is the central moral problem: how can we ensure that when we choose, we choose correctly? That such a potential is a promise and not a threat? We need only look at the past to understand the danger.","\u003ci>Glossary\u003c/i>\u003cbr>\u003ci>¹ DNA Deoxyribonucleic acid, molecules responsible for the transference of genetic characteristics.\u003c/i>\u003cbr>\u003ci>² eugenics The science of improving the qualities of the human race, especially the careful selection of parents.\u003c/i>"]},"groups":[{"type":"gap","from":27,"to":32,"instructions":"Complete the sentences below (Questions 27 – 32) with words taken from Reading Passage 3.\u003cbr>Use \u003cb>NO MORE THAN THREE WORDS OR A NUMBER\u003c/b> for each answer.\u003cbr>Write your answers in boxes 27 – 32 on your answer sheet.\u003cbr>\u003ci>Example: The passage compares the genetic instructions in DNA to – Answer: chemical letters\u003c/i>","text":"27. The passage compares the Project in scale to the {27}.\u003cbr>28. The possible completion date of the Project is {28}.\u003cbr>29. To write out the human genome on paper would require {29} books.\u003cbr>30. A genetic problem cannot be treated with drugs because strictly speaking it is not a {30}.\u003cbr>31. Research into genetic defects had its first success in the discovery of the cause of one form of {31}.\u003cbr>32. The second success of research into genetic defects was to find the cause of {32}.","answers":{"27":"Apollo programme|Apollo space programme|Apollo (space) programme","28":"next century|early next century|(early) next century","29":"7,000|7000","30":"disease","31":"muscular dystrophy","32":"cystic fibrosis"}},{"type":"select","from":33,"to":40,"instructions":"Classify the following statements as representing\u003cbr>\u003cb>A\u003c/b> the writer’s fears about the Human Genome Project\u003cbr>\u003cb>B\u003c/b> other people’s fears about the Project reported by the writer\u003cbr>\u003cb>C\u003c/b> the writer’s reporting of facts about the Project\u003cbr>\u003cb>D\u003c/b> the writer’s reporting of the long-term hopes for the Project\u003cbr>Write the appropriate letters \u003cb>A – D\u003c/b> in boxes 33 – 40 on your answer sheet.","options":{"A":"","B":"","C":"","D":""},"items":[{"n":33,"label":"The Project will provide a new understanding of major diseases.","answer":"D"},{"n":34,"label":"All the components which make up DNA are to be recorded and studied.","answer":"C"},{"n":35,"label":"Genetic monsters may be created.","answer":"B"},{"n":36,"label":"The correct order and inter-relation of all genetic data in all DNA will be mapped.","answer":"C"},{"n":37,"label":"Parents will no longer worry about giving birth to defective offspring.","answer":"D"},{"n":38,"label":"Being ‘human’ may be defined solely in terms of describable physical data.","answer":"B"},{"n":39,"label":"People may be discriminated against in new ways.","answer":"A"},{"n":40,"label":"From past experience humans may not use this new knowledge wisely.","answer":"A"}]}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>
