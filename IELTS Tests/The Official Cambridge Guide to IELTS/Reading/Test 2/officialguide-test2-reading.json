@@ -62,7 +62,7 @@
       "groups": [
         {
           "type": "dnd", "from": 14, "to": 19,
-          "instructions": "The text on the following pages has six paragraphs, <b>A–F</b>.<br>Choose the correct heading for each paragraph from the list of headings (<b>i–ix</b>) below,<br>Write the correct number, <b>i–ix</b>, in boxes 14–19 on your answer sheet.",
+          "instructions": "The text on the following pages has six paragraphs, <b>A–F</b>.<br>Choose the correct heading for each paragraph from the list of headings (<b>i–ix</b>) below.<br>Write the correct number, <b>i–ix</b>, in boxes 14–19 on your answer sheet.",
           "title": "List of Headings",
           "list": {
             "i": "Tackling the issue using a different approach",
