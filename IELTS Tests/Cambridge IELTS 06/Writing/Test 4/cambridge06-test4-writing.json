@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 6 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br><b>You should spend about 20 minutes on this task.</b><br><br><b><i>The charts below give information about USA marriage and divorce rates between 1970 and 2000, and the marital status of adult Americans in two of the years.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br><b>Write at least 150 words.</b>",
+      "image": "images/task1.png",
+      "imageAlt": "Two bar charts: the number of marriages and divorces in the USA in millions for 1970, 1980, 1990 and 2000, and the marital status (never married, married, widowed, divorced) of adult Americans as a percentage in 1970 and 2000."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br><b>You should spend about 40 minutes on this task<br>Write about the following topic:<br><br>Some people prefer to spend their lives doing the same things and avoiding change.Others, however think that change is always a good thing.<br>Discuss both these views and give your own opinion<br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br>Write at least 250 words</b>",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
