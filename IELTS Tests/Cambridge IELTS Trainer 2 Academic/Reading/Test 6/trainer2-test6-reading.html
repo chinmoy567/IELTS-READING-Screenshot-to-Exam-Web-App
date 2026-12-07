@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Computer-Based Reading Test</title>
+<style>
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--panel:#252526;--accent:#4fc1ff;--ok:#6a9955;--bad:#f48771;--hl:#613214;--note:#515c6a;--fs:16px;--bar:#333333;--flag:#0e639c}
+body.light{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#d0d0d6;--panel:#f1f1f4;--accent:#0b5fff;--ok:#12805c;--bad:#c4281c;--hl:#fff176;--note:#ffcc80;--bar:#fff;--flag:#e8174f}
+body.dark{--bg:#000;--fg:#fff;--muted:#bdbdbd;--line:#555;--panel:#1a1a1a;--accent:#7fb0ff;--hl:#7a6a00;--note:#8a5200;--bar:#000;--ok:#6ee7a8;--bad:#ff8a80}
+body.yellow{--bg:#ffeb3b;--fg:#000;--muted:#333;--line:#000;--panel:#fff59d;--accent:#000;--hl:#fff;--note:#ff9800;--bar:#ffeb3b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:var(--fs)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bar);gap:10px}
+.brand b{display:block;font-size:1rem}
+.brand span{font-size:.82rem;color:var(--muted)}
+.brand span.low{color:var(--bad);font-weight:bold}
+.clock{text-align:center;min-width:130px}
+#clock{font-size:1.9rem;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.03em}
+#used{font-size:.74rem;color:var(--muted);margin-top:2px}
+.clock.low #clock{color:var(--bad)}
+.clock.hidden #clock{visibility:hidden}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:.85rem}
+.ibtn:hover{background:var(--panel)}
+.submit{background:var(--flag);color:#fff;border:0;border-radius:6px;padding:9px 20px;font-weight:bold}
+.banner{background:var(--panel);margin:8px 16px;padding:10px 14px;border-radius:6px;font-size:.92rem}
+main{flex:1;display:flex;min-height:0;padding:0 16px}
+#left,#right{overflow-y:auto;padding:6px 14px}
+#left{width:50%;min-width:200px;line-height:1.6}
+#right{flex:1;min-width:200px}
+#divider{width:14px;cursor:col-resize;display:flex;justify-content:center;touch-action:none;flex:none}
+#divider i{width:3px;height:100%;background:var(--line);display:block}
+#divider:hover i{background:var(--accent)}
+h1{font-size:1.4rem;margin:.2em 0}
+.byline{font-style:italic;color:var(--muted);margin-bottom:1em}
+.passage p{margin:0 0 1em}
+.plabel{font-weight:bold;margin-right:8px}
+mark.hl{background:var(--hl);color:inherit;cursor:pointer}
+mark.nt{background:var(--note);color:inherit;cursor:pointer;border-bottom:2px solid #e65100}
+.qgroup{margin-bottom:28px}
+.qgroup h3{margin:.2em 0;font-size:1.05rem}
+.inst{color:var(--muted);margin:0 0 12px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid transparent}
+.q.right,.qi.right{border-color:var(--ok);background:rgba(18,128,92,.1)}
+.q.wrong,.qi.wrong{border-color:var(--bad);background:rgba(196,40,28,.1)}
+.qt{display:flex;gap:10px;margin-bottom:6px}
+.qn{font-weight:bold;min-width:26px}
+.qn.flagged::after{content:" ⚑";color:var(--flag)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin-left:36px;border-radius:5px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:4px}
+.yn{display:flex;gap:8px;margin-left:36px;flex-wrap:wrap}
+.yn label{border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer}
+.yn label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+body.yellow .yn label:has(input:checked){color:#ffeb3b}
+.yn input{display:none}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;line-height:2.2;margin-bottom:10px}
+.box h4{margin:0 0 6px;text-align:center}
+.qi{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 3px;vertical-align:middle}
+.gap{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;width:150px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px;max-width:170px}
+.slot{display:inline-block;min-width:130px;min-height:28px;border:2px dashed var(--line);border-radius:6px;padding:2px 8px;vertical-align:middle;cursor:pointer;line-height:1.4}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel)}
+.slot.over{border-color:var(--accent);background:var(--panel)}
+.slot b{margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:grab;background:var(--bg);user-select:none;font-size:.92rem}
+.chip.picked{outline:2px solid var(--accent);background:var(--panel)}
+.chip.used{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.fb{margin:6px 0 0 36px;font-size:.88rem;color:var(--bad)}
+.fb.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;background:var(--bar)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;flex:1;align-items:center}
+.pgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgrp>b{margin-right:6px}
+.pgrp.inactive{cursor:pointer;color:var(--muted)}
+.pgrp.inactive span{font-size:.85rem}
+.nbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem;position:relative}
+.nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
+.nbtn.cur{outline:2px solid var(--accent)}
+.nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
+body.dark .arrow{background:#fff;color:#000}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#pop,#popRm{position:fixed;z-index:30;display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:4px}
+#pop button,#popRm button{border:0;background:transparent;padding:6px 12px;border-radius:5px}
+#pop button:hover,#popRm button:hover{background:var(--panel)}
+#notepad{position:fixed;top:0;right:0;height:100%;width:340px;max-width:100%;background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s;padding:16px;overflow-y:auto}
+#notepad.open{transform:none}
+#notepad h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.ncard{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.ncard q{display:block;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.ncard button{border:0;background:transparent;color:var(--bad);padding:0;font-size:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;padding:22px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 16px}
+.btn.primary{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:bold}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.setrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.score{font-size:2.4rem;font-weight:bold;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+#loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#loader .modal{border:1px solid var(--line)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:34px;text-align:center;margin:14px 0}
+#drop.over{border-color:var(--accent);background:var(--panel)}
+@media(max-width:800px){main{flex-direction:column}#left{width:100%!important;height:45%}#divider{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" hidden><div class="modal">
+  <h2>IELTS Reading Test</h2>
+  <p>Open a test file (<code>.json</code>) to begin.</p>
+  <div id="drop">Drop a test file here, or <button class="btn" id="pick">Choose file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div id="loadErr" class="fb" style="margin:0"></div>
+  <div class="note">Test files live in the <b>tests</b> folder. Nothing is uploaded anywhere; the file is read in your browser.</div>
+</div></div>
+
+<header>
+  <div class="brand"><b id="tTitle">Reading Test</b><span id="sub"></span></div>
+  <div class="clock" id="clockWrap" aria-live="off"><div id="clock">--:--</div><div id="used">Time left</div></div>
+  <div class="tools">
+    <button class="ibtn" id="btnTime">Hide time</button>
+    <button class="ibtn" id="btnFlag">⚑ Review</button>
+    <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnFull">Fullscreen</button>
+    <button class="ibtn" id="btnMenu">Options</button>
+    <button class="submit" id="btnSubmit">Submit</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="left"></section>
+  <div id="divider" title="Drag to resize"><i></i></div>
+  <section id="right"></section>
+</main>
+<footer>
+  <div class="nav" id="nav"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="prev" aria-label="Previous question">←</button>
+  <button class="arrow" id="next" aria-label="Next question">→</button>
+</footer>
+
+<div id="pop"><button id="popHl">Highlight</button><button id="popNote">Note</button></div>
+<div id="popRm"><button id="rmBtn">Remove</button></div>
+
+<aside id="notepad"><h3><span>Notepad</span><button class="ibtn" id="closeNotes">Close</button></h3><input id="nsearch" placeholder="Search notes" style="width:100%;padding:8px;margin-bottom:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><div id="nlist"></div></aside>
+
+<div class="overlay" id="ovNote"><div class="modal"><h2>Add note</h2><div class="note" id="noteQuote" style="margin-top:0"></div><textarea id="noteText" placeholder="Type your note"></textarea><div class="mrow"><button class="btn" id="noteCancel">Cancel</button><button class="btn primary" id="noteSave">Save note</button></div></div></div>
+
+<div class="overlay" id="ovMenu"><div class="modal"><h2>Options</h2>
+  <div class="setrow"><b>Contrast</b><button class="btn" data-theme="">VS Code dark (default)</button><button class="btn" data-theme="light">Black on white</button><button class="btn" data-theme="dark">White on black</button><button class="btn" data-theme="yellow">Black on yellow</button></div>
+  <div class="setrow"><b>Text size</b><button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="0">Reset</button><button class="btn" data-fs="1">A+</button></div>
+  <div class="setrow"><b>Help</b></div>
+  <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
+  <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
+
+<div class="overlay" id="ovSubmit"><div class="modal"><h2>Submit your answers?</h2><p id="submitMsg"></p><div class="mrow"><button class="btn" id="subCancel">Go back</button><button class="btn primary" id="subOk">Submit</button></div></div></div>
+
+<div class="overlay" id="ovResult"><div class="modal"><h2>Your results</h2><div class="score" id="scoreBig"></div><div id="scoreSub"></div><div id="resTable"></div><div class="note" id="keyNote"></div>
+  <div class="mrow"><button class="btn" id="resReview">Review test</button><button class="btn primary" id="resRetake">Retake</button></div></div></div>
+
+<script id="test-data" type="application/json">{"title":"Cambridge IELTS Trainer 2 Academic – Test 6 – Reading","module":"academic","durationMinutes":60,"answerKey":"official","parts":[{"label":"Part 1","banner":"You should spend about 20 minutes on \u003cb>Questions 1–13\u003c/b>, which are based on Reading Passage 1 below.","passage":{"heading":"Earth’s lakes are under threat","paragraphs":["Lake Poopó used to be Bolivia’s second largest lake. Situated in the Altiplano Mountains at an altitude of around 3,700m, the lake in winter would cover an area of some 2,700 square kilometres as it was fed by swollen rivers. With very little rainfall during summer, this reduced to around 1,000, still a remarkable size. This was the pattern in previous centuries, but in December 2015, satellites confirmed the reports of local people that the lake had gone. While scientists had suspected that Poopó would eventually run dry, they didn’t expect that this would occur for at least another thousand years. The local mining industry had already contributed to the pollution of the lake, but scientists believe global warming, drought and irrigation projects are all responsible for its disappearance. Today the consequences of Lake Poopó’s disappearance are dramatic; many people who lived in the villages around it have left, since there are no more fish to be caught. Environmentalists also point to the fact that the lake had been the stopover point for thousands of birds as they migrated to other regions. Their numbers will certainly fall now the lake has gone.","Lake Poopó is not the only vast area of water to have disappeared. The Aral Sea in Central Asia was once the world’s fourth largest lake but then it began to shrink in the 1960s. As a shallow lake, it depended on rivers to keep its level up. But then water from these rivers was diverted for irrigation purposes. Rice is a crop that needs huge quantities of water to survive in desert areas. Fields planted with cotton also require a regular supply. Now the water level is so low that fishing has stopped altogether. And it is not just the immediate area that is affected. Because the floor of the lake is now exposed, the salt that lies there is often carried by the wind across a radius of 300 kilometres. This impacts on agriculture as it damages growing plants and is absorbed by the soil.","For some lakes, the biggest threat is from climate change. On average, the surface water of the world’s lakes has gone up in temperature by 0.34°C every ten years since 1985. Lake Tanganyika in East Africa is a lake where this trend has been observed, although it is by no means the most extreme example. This would be Lake Fracksjön in Sweden, where an increase of 1.35°C per decade has been observed – a figure which is estimated to rise. For Lake Tanganyika, however, the consequences have been severe. Warming has disrupted its ecosystem, and fish numbers have dropped sharply. In turn, this decline in fish stocks has impacted on families living in villages and towns around the lake, since they have no other source of protein. Furthermore, around 100,000 people depend on the fisheries established around Lake Tanganyika. These companies provide them with regular employment, without which communities will not survive.","In Iran, Lake Urmia’s waters have also been affected by unusually hot summers, but dams and irrigation projects have also played a part. In the past, people admired its beautiful green-blue colour. However, the water now has a red tint. The reason for this is that bacteria quickly multiply in the warm waters of a shallow lake. Now local communities are understandably concerned about the future. One of their concerns is that Lake Urmia is no longer seen as a place where people can bathe to improve their health. As a result, in the last decade, there has been a downturn in tourism in the area, an industry many people depended on.","In some cases, it can be a challenge for scientists to predict outcomes for a lake or to recognise the factors that threaten it. Take, for example, Lake Waiau in Hawaii, a lake that was used in healing rituals by native Hawaiians. It is a fairly small lake, approximately 100m across, with some variation as the water level rises and falls. However, in early 2010, the lake began to decrease in size. By September 2013, it could only be described as a pond. The cause of the lake’s decline has not yet been established, but drought is among the suspects. Then there is Scott Lake in central Florida. In June 2006 a massive sinkhole opened up beneath the lake – acting like a plug hole in a bath. It only took two weeks for the water to drain away. Local residents called meetings to decide what action to take, but in the end, nature took care of the problem. Clay, sand and other fine material plugged the hole and the lake started to fill with water again. Nevertheless, as geologists point out, sinkholes can occur with some frequency in Florida, so there is a chance that Scott Lake will drain away again."]},"groups":[{"type":"gap","from":1,"to":8,"instructions":"Complete the notes below.\u003cbr>Choose \u003cb>ONE WORD AND / OR A NUMBER\u003c/b> from the passage for each answer.","title":"Disappearing and Damaged Lakes","text":"\u003cb>• Lake Poopó\u003c/b>\u003cbr>It covered about {1} square kilometres in the dry season.\u003cbr>It can no longer support people, fish or visiting {2}.\u003cbr>\u003cb>• The Aral Sea\u003c/b>\u003cbr>It has shrunk because water is used for crops such as {3} and rice.\u003cbr>{4} from the bottom of the lake affects an area of 300 kilometres.\u003cbr>\u003cb>• Lake Tanganyika\u003c/b>\u003cbr>Families need to eat fish for its {5}.\u003cbr>Fisheries give {6} to over 100,000 people.\u003cbr>\u003cb>• Lake Urmia\u003c/b>\u003cbr>The colour has changed because {7} are increasing.\u003cbr>{8} has declined in the last ten years.","answers":{"1":"1,000|1000","2":"birds","3":"cotton","4":"salt","5":"protein","6":"employment","7":"bacteria","8":"tourism"}},{"type":"tfng","from":9,"to":13,"instructions":"Do the following statements agree with the information given in Reading Passage 1?\u003cbr>In boxes 9–13 on your answer sheet, write\u003cbr>\u003cb>TRUE\u003c/b> if the statement agrees with the information\u003cbr>\u003cb>FALSE\u003c/b> if the statement contradicts the information\u003cbr>\u003cb>NOT GIVEN\u003c/b> if there is no information on this","questions":[{"n":9,"text":"Scientists are surprised that Lake Poopó has disappeared so quickly.","answer":"TRUE"},{"n":10,"text":"Steps are being taken to reduce the impact of mining on Lake Poopó.","answer":"NOT GIVEN"},{"n":11,"text":"Lake Fracksjön is the fastest warming lake in the world.","answer":"TRUE"},{"n":12,"text":"Researchers are certain about the reason for Lake Waiau’s disappearance.","answer":"FALSE"},{"n":13,"text":"Lake Scott’s rising water level has occurred as a result of rainfall.","answer":"NOT GIVEN"}]}]},{"label":"Part 2","banner":"You should spend about 20 minutes on \u003cb>Questions 14–26\u003c/b>, which are based on Reading Passage 2 below.","passage":{"heading":"Biofuels: are they the fuels of the future?","byline":"Many plants can be turned into biofuels – but which ones should we use and what methods are best?","paragraphs":[{"label":"A","text":"On paper, biofuels seem the ideal replacement for oil, coal and gas, the fossil fuels we depend upon, and which drive global warming and disrupt weather patterns by releasing carbon dioxide into the atmosphere. But the past decade has seen the biofuel industry face tough questions over whether it can truly claim to be ‘green’. One of the biggest criticisms of biofuel crops – at least those that produce the fuel ethanol – has been their impact on food markets and on traditional land use. Direct impacts – for example, cutting down forests to make way for a biofuel crop – are usually obvious, says Professor Bill Laurance, director of the Centre for Tropical Environmental and Sustainability Science at James Cook University. But, in his experience, indirect impacts can be no less devastating for the environment and are far more of a challenge to anticipate."},{"label":"B","text":"Let’s take Brazil, for example. When farmers in the US opted out of soy in favour of corn as a biofuel crop, soy prices soared, suddenly making it an attractive crop for Brazilian farmers. In turn, this increased demand for freshly deforested cropland in Brazil. Similar situations are occurring all over the world. But while deforestation can certainly lead to economic benefits for farmers, it also puts biodiversity at risk. Then, once a biofuel crop has been planted on deforested land, farmers need to ensure that it grows as well as it can. That means applying large quantities of fertiliser, and while this helps the plants to shoot up, there is also the possibility it will lead to the contamination of local rivers."},{"label":"C","text":"Not all biofuels have been grown on land, but the once-popular idea of generating them from microscopic algae grown in ponds or tanks has largely been forgotten. Professor Rachel Burton, leader of the ARC Centre of Excellence for Plant Cell Walls at the University of Adelaide, thinks that there is a smarter way forward for biofuels and it starts with selecting the right crop for land not usually used for agriculture. Burton and others are looking to tough plants that grow on land too dry or salty for conventional crops. Australia, for example, could turn to crops such as agave, hemp or the native saltbush and wild-growing sorghum for the biofuels of the future, she says."},{"label":"D","text":"Researchers must also consider economic factors, however. While plant oils can be extracted and turned into biodiesel for vehicles and machinery, currently the process is very expensive – much more so than the process for fossil fuels. Dr Allan Green is innovation leader for bio-based products at CSIRO Agriculture and Food. His solution is to make plants oilier by genetically altering them so that they produce oil in their leaves, not just in their fruit or seeds. With more oil being produced on a particular section of land by the same number of plants, it would become cheaper to harvest and extract the oil. The technology, which has so far only been tested in tobacco, shows that oil production can be boosted to a third or more of a tobacco leaf’s weight. If used in a different crop – one that already produces oil in its seeds or fruit – the hope is that oil output could be doubled, though that idea is yet to be put to the test."},{"label":"E","text":"A technology which is becoming increasingly popular in the biofuel industry is hydrothermal liquefaction. This is a process which uses heat and pressure to break apart molecules in whole plants and remove oxygen, so that the raw material is turned into ‘bio-crude oil’. Then, just as we need to refine the crude oil made from fossil fuels, the plant-based oil is also refined. After this, it can then be turned into different kinds of fuel. One advantage of the hydrothermal liquefaction process is that many kinds of plant can be used. And if this process could run on energy from solar panels or wind farms, it would be much more environmentally sustainable."},{"label":"F","text":"New processing technologies are giving biofuel producers hope that, in future, they won’t be limited to plants designed to be biofuel-only crops. Perhaps they will be able to choose species that deliver added benefits or sources of income. Hemp crops, for instance, could be used for their oil, but also for their fibre. Some car manufacturers have already used it as a soundproofing material in their vehicles, and others may do the same. And according to Kirsten Heimann, associate professor at the College of Science and Engineering at James Cook University, it might be possible, say, for algae not just to act as a biofuel, but to decontaminate water. Burton believes this kind of multi-purpose use for biofuel crops is the way forward. ‘It’s much more sophisticated thinking,’ she says. ‘Biofuels maybe don’t need to be as cheap as we think they do, because you can make money out of the other things.’ Eventually, the biofuel industry could well develop into a very diverse one, with no one crop or process dominating the market, according to Green. ‘The amount of fuel we need to move away from petroleum is massive, so there’s plenty of space for all technologies,’ he says."}]},"groups":[{"type":"select","from":14,"to":19,"instructions":"Reading Passage 2 has six paragraphs, \u003cb>A–F\u003c/b>.\u003cbr>Which paragraph contains the following information?","options":{"A":"","B":"","C":"","D":"","E":"","F":""},"items":[{"n":14,"label":"a theory about oil production which must still be proved","answer":"D"},{"n":15,"label":"an overview of the stages in a particular biofuel manufacturing method","answer":"E"},{"n":16,"label":"examples of the uses that biofuel crops might have apart from providing energy","answer":"F"},{"n":17,"label":"an explanation of the way that fossil fuel use harms the environment","answer":"A"},{"n":18,"label":"reference to a particular biofuel production method being abandoned","answer":"C"},{"n":19,"label":"a comparison between the production costs for biofuels and for other kinds of fuel","answer":"D"}]},{"type":"select","from":20,"to":23,"instructions":"Look at the following statements (Questions 20–23) and the list of researchers below.\u003cbr>Match each statement with the correct researcher, \u003cb>A\u003c/b>, \u003cb>B\u003c/b> or \u003cb>C\u003c/b>.\u003cbr>\u003ci>NB\u003c/i> You may use any letter more than once.","title":"List of researchers","list":{"A":"Professor Bill Laurance","B":"Professor Rachel Burton","C":"Dr Allan Green"},"options":{"A":"","B":"","C":""},"items":[{"n":20,"label":"It would be more cost-effective if a biofuel was used for a range of products.","answer":"B"},{"n":21,"label":"It is not always easy to predict what effects the use of biofuels crops may have.","answer":"A"},{"n":22,"label":"A variety of biofuel crops and manufacturing processes will be required in future.","answer":"C"},{"n":23,"label":"It would be best to use biofuel crops that can survive in difficult environmental conditions.","answer":"B"}]},{"type":"gap","from":24,"to":26,"instructions":"Complete the sentences below.\u003cbr>Choose \u003cb>ONE WORD ONLY\u003c/b> from the passage for each answer.","text":"The decision by US farmers to grow {24} had an effect on land in Brazil.\u003cbr>{25} is threatened when trees are cut down so crops can be planted.\u003cbr>Rivers may be polluted by the {26} that farmers use on biofuel crops.","answers":{"24":"corn","25":"biodiversity","26":"fertiliser|fertilizer"}}]},{"label":"Part 3","banner":"You should spend about 20 minutes on \u003cb>Questions 27–40\u003c/b>, which are based on Reading Passage 3 below.","passage":{"heading":"Team Building","byline":"If you thought ancient monuments were built in honour of gods and kings, think again, says Laura Spinney","paragraphs":["At Poverty Point in the US state of Louisiana, a remarkable monument overlooks the Mississippi river. Built around 3,500 years ago entirely from earth, it consists of six semi-circular ridges and five mounds. ‘Mound A’, as archaeologists refer to it, is the largest at 22 metres high. The earth mounds at Poverty Point are not just impressive, they are also intriguing. Ancient monuments have always been regarded as products of large, hierarchical societies, built as tributes to gods and kings. But the creators of the Poverty Point monument were hunter-gatherers, who functioned in a more democratic way. They may have looked to elders for guidance, but these would not have exerted a commanding influence over their small groups. So who, or what, motivated building on such a grand scale?","Archaeologists have been excavating Poverty Point for more than a century. However, the truly remarkable nature of Mound A only emerged a few years ago. This was when a team led by Tristram Kidder of Washington University drilled into the mound. They saw for the first time that it consisted of neat layers of differently coloured earth. It rains a lot around Poverty Point, and we know that fluctuations in temperature and increased flooding eventually led to its abandonment. But Kidder could see no sign that the layers had combined, as you might expect if it had rained during construction. Kidder reached a startling conclusion: Mound A must have been built in one short period, perhaps in as little as 30 days, and probably no more than 90.","Mound A contains nearly 240,000 cubic metres of earth; the equivalent of 32,000 truckloads. There were no trucks then, of course, nor any other heavy machinery, animals like mules to carry the earth, or wheelbarrows. Assuming it did take 90 days, Kidder’s group calculated that around 3,000 basket-carrying individuals would have been needed to get the job done. Given that people probably travelled in family groups, as many as 9,000 people may have assembled at Poverty Point during construction. ‘If that’s true, it was an extraordinarily large gathering,’ says Kidder. Why would they have chosen to do this?","Another archaeologist, Carl Lipo, thinks he has the answer: the same reason that the people of Easter Island built their famous stone heads. When Lipo first when to Easter Island, the prevailing idea was that the enormous statues had been rolled into place using logs, and the resulting deforestation contributed to the human population’s collapse. But Lipo and fellow archaeologist Terry Hunt showed the statues could have been ‘walked’ upright into place by cooperating bands of people using ropes, with no need for trees. They argue further that by making statues, people’s energy was directed into peaceful interactions and information-sharing. They ceased crafting statues, Lipo claims, precisely because daily existence became less of a challenge, and it was no longer so important that they work together.","An ancient temple known as Göbekli Tepe in south-east Turkey is another site where a giant team-building project might have taken place. Since excavations started, archaeologists have uncovered nine enclosures formed of massive stone pillars. Given the vast size of these pillars, a considerable workforce would have been needed to move them. But what archaeologists have also discovered is that every so often, the workers filled in the enclosures with broken rock and built new ones. The apparent disposability of these monuments makes sense if the main aim was building a team rather than a lasting structure. Indeed, the many bones from animals such as gazelle found in the filled-in enclosures suggest people held feasts to celebrate the end of a collaborative effort.","A number of researchers share Lipo’s view that the need to cooperate is what drove monument makers. But as you might expect when a major shift in thinking is proposed, not everyone goes along with it. The sceptics include Tristram Kidder. For him, the interesting question is not ‘Did cooperative building promote group survival’ but ‘What did the builders think they were doing?’ All human behaviour comes down to a pursuit of food and self-preservation, he says. As for why people came to Poverty Point, he and his colleagues have suggested it was a pilgrimage site.","If Lipo is right, have we in any way inherited our ancestors’ tendency to work together for the sake of social harmony? Evolutionary biologist David Sloan Wilson thinks we have. Wilson cites the Burning Man festival, promoted as an experiment in community and art, which draws thousands of people to Nevada’s Black Rock Desert each summer. Among the ten principles laid down by co-founder Larry Harvey are ‘inclusion’ and ‘communal effort’. Another is ‘leaving no trace’, meaning that whatever festival-goers create they destroy before departing. In this way, the desert landscape is only temporarily disturbed. Wilson says there is evidence that such cooperative ventures matter more today than ever because we are dependent on a wider range of people than our ancestors were. Food, education, security: all are provided by people beyond our family group. Recently, as part of his Neighbourhood Project in Binghamton, Wilson and his colleagues helped locals create their own parks. ‘This brought people together and enabled them to cooperate in numerous other contexts,’ he explains. This included helping with repairs after a series of floods in 2011. Social psychologist Susan Fiske of Princeton University also sees value in community projects. Her research shows, for example, that they can help break down the ill-informed views that people hold towards others they have observed but do not usually interact with. So if modern projects really help build better communities, that will surely be a monumental achievement."]},"groups":[{"type":"ynng","from":27,"to":32,"instructions":"Do the following statements agree with the claims of the writer in Reading Passage 3?\u003cbr>In boxes 27–32 on your answer sheet, write\u003cbr>\u003cb>YES\u003c/b> if the statement agrees with the claims of the writer\u003cbr>\u003cb>NO\u003c/b> if the statement contradicts the claims of the writer\u003cbr>\u003cb>NOT GIVEN\u003c/b> if it is impossible to say what the writer thinks about this","questions":[{"n":27,"text":"The whole monument at Poverty Point was made out of earth.","answer":"YES"},{"n":28,"text":"The monument at Poverty Point was the first of its kind to be built in the US.","answer":"NOT GIVEN"},{"n":29,"text":"The older members of the tribes at Poverty Point had great power over their people.","answer":"NO"},{"n":30,"text":"It is surprising that archaeologists took so long to discover the existence of Mound A.","answer":"NOT GIVEN"},{"n":31,"text":"Tristram Kidder’s work at Mound A revealed something previously unknown to researchers.","answer":"YES"},{"n":32,"text":"A change in weather patterns forced people living around the Poverty Point monument to move away.","answer":"YES"}]},{"type":"mc","from":33,"to":36,"instructions":"Choose the correct letter, \u003cb>A\u003c/b>, \u003cb>B\u003c/b>, \u003cb>C\u003c/b> or \u003cb>D\u003c/b>.\u003cbr>Write the correct letter in boxes 33–36 on your answer sheet.","questions":[{"n":33,"text":"The writer refers to trucks, mules and wheelbarrows in order to","options":{"A":"highlight the technical ability of the Poverty Point inhabitants.","B":"emphasise the number of workers required to build the mound.","C":"question the logic of choosing Poverty Point as a place for construction.","D":"challenge the idea that the mound could have been made so quickly."},"answer":"B"},{"n":34,"text":"Archaeologist Carl Lipo’s research at Easter Island has led him to believe that","options":{"A":"people had to cut down trees in order to transport larger statues.","B":"remote communities faced greater environmental challenges than other societies.","C":"islanders stopped making statues when their lives became easier.","D":"methods of making the statues varied amongst different groups."},"answer":"C"},{"n":35,"text":"According to the writer, excavations at Göbekli Tepe suggest that","options":{"A":"there was disagreement between groups over the temple’s design.","B":"human occupation drove certain animal populations into decline.","C":"each of the enclosures that were built served a different purpose.","D":"the builders had no intention of creating permanent structures."},"answer":"D"},{"n":36,"text":"In the sixth paragraph, what are we told about Tristram Kidder?","options":{"A":"He feels the academic community should support Carl Lipo’s theory.","B":"He has changed his mind about the purpose of the Poverty Point monument.","C":"He doubts that Carl Lipo has identified the key reason for monument making.","D":"He believes that most people recognise the need to help each other to survive."},"answer":"C"}]},{"type":"dnd","from":37,"to":40,"instructions":"Complete the summary using the list of words, \u003cb>A–I\u003c/b>, below.\u003cbr>Write the correct letter, \u003cb>A–I\u003c/b>, in boxes 37–40 on your answer sheet.","title":"Examples of cooperation in modern times","list":{"A":"basic needs","B":"different generations","C":"new infrastructure","D":"human activities","E":"negative impressions","F":"emergency situations","G":"commercial advertising","H":"economic growth"},"text":"David Wilson believes that events such as the Burning Man festival encourage social harmony. For example, participants in the festival cooperate so {37} won’t permanently affect the desert environment. In Wilson’s opinion, cooperation is especially important today because we now rely on many people for our {38}. Wilson also points to how community projects such as park creation can lead to improved group efforts in {39}. Psychologist Susan Fiske has also shown how {40} can change when community projects encourage interaction between strangers.","answers":{"37":"D","38":"A","39":"F","40":"E"}}]}]}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var total=0,deadline=0,T=null,Q=[],answers={},flags={},multi={},submitted=false,secs=0,timerId=null,fsLevel=0,notes=[],hlId=0,curQ=1,curPart=0,picked=null,STORE="";
+
+/* ---------- loading ---------- */
+function boot(){
+  var raw=$("#test-data").textContent.trim();
+  if(raw){try{start(JSON.parse(raw));return}catch(e){console.error(e)}}
+  $("#loader").hidden=false;
+}
+$("#pick").onclick=function(){$("#file").click()};
+$("#file").onchange=function(e){readFile(e.target.files[0])};
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){
+  if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var t=JSON.parse(r.result);$("#loader").hidden=true;start(t)}catch(e){$("#loadErr").textContent="Could not read this file: "+e.message}};
+  r.readAsText(f);
+}
+
+/* ---------- storage ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&!s.submitted){answers=s.answers||{};multi=s.multi||{};flags=s.flags||{};if(typeof s.secs==="number"&&typeof s.total==="number"&&s.total>0){secs=s.secs;total=s.total;return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({answers:answers,multi:multi,flags:flags,secs:secs,total:total,submitted:submitted}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rich(s){return String(s==null?"":s)}   // test text may contain <i>, <b>
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/[.]$/,"")}
+function qi(n,inner){return '<span class="qi" id="q'+n+'" data-n="'+n+'">'+inner+'</span>'}
+function fillTemplate(text,g){return rich(text).replace(/\{(\d+)\}/g,function(_,n){return qi(+n,control(g,+n))})}
+
+function control(g,n){
+  if(g.type==="gap")return '<input class="gap" data-n="'+n+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+n+'">';
+  if(g.type==="dnd")return '<span class="slot" data-n="'+n+'"><b>'+n+'</b></span>';
+  if(g.type==="select"){
+    var o='<option value="">'+n+'</option>';
+    Object.keys(g.options||{}).forEach(function(k){var t=g.options[k];o+='<option value="'+esc(k)+'">'+esc(k)+(t&&t!==k?" – "+esc(t):"")+'</option>'});
+    return '<select data-n="'+n+'">'+o+'</select>';
+  }
+  return "";
+}
+
+/* ---------- build ---------- */
+function start(test){
+  T=test;Q=[];
+  STORE="ielts_cd_"+(T.title||"test").replace(/\W+/g,"_").slice(0,40);
+  total=0;secs=0;
+  $("#tTitle").textContent=T.title||"Reading Test";document.title=(T.title||"Reading")+" – IELTS Reading";
+  var left="",right="";
+  T.parts.forEach(function(p,pi){
+    var ps=p.passage||{};
+    left+='<div class="pane" data-part="'+pi+'" hidden><h1>'+rich(ps.heading||"")+'</h1>'+(ps.byline?'<div class="byline">'+rich(ps.byline)+'</div>':"")+'<div class="passage">'+(ps.paragraphs||[]).map(function(x){
+      if(typeof x==="string")return "<p>"+rich(x)+"</p>";
+      return "<p>"+(x.label?'<span class="plabel">'+esc(x.label)+'</span>':"")+rich(x.text)+"</p>";
+    }).join("")+'</div></div>';
+    right+='<div class="pane" data-part="'+pi+'" hidden>'+p.groups.map(function(g){return renderGroup(g,pi)}).join("")+'</div>';
+  });
+  $("#left").innerHTML=left;$("#right").innerHTML=right;
+  Q.sort(function(a,b){return a.n-b.n});
+  curQ=Q[0]?Q[0].n:1;
+  var resumed=load();restore();wire();showPart(partOf(curQ),true);
+  if(resumed){render();tickStart()}else askTime();
+}
+function askTime(){
+  var inp=$("#timeIn");inp.value=T.durationMinutes||"";$("#timeErr").textContent="";
+  $("#clock").textContent="--:--";$("#ovTime").classList.add("show");inp.focus();
+}
+function goTime(){
+  var m=Math.floor(Number($("#timeIn").value));
+  if(!(m>=1&&m<=300)){$("#timeErr").textContent="Please type a whole number of minutes from 1 to 300.";return}
+  total=m*60;secs=total;$("#ovTime").classList.remove("show");save();render();tickStart();
+}
+$("#timeGo").onclick=goTime;
+$("#timeIn").onkeydown=function(e){if(e.key==="Enter")goTime()};
+function partOf(n){var q=Q.filter(function(x){return x.n===n})[0];return q?q.part:0}
+
+function reg(n,part,g,key){Q.push({n:n,part:part,type:g.type,key:key,g:g})}
+
+function renderGroup(g,pi){
+  var from=g.from,to=g.to,h='<div class="qgroup"><h3>Questions '+from+(to&&to!==from?"–"+to:"")+'</h3><p class="inst">'+rich(g.instructions||"")+'</p>';
+  var t=g.type;
+  if(t==="mc"){
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div>'+
+        Object.keys(q.options).map(function(L){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(q.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+    });
+  }else if(t==="mc-multi"){
+    var keys=g.answers.slice();
+    for(var n=from;n<=to;n++)reg(n,pi,g,keys);
+    h+='<div class="q" id="q'+from+'" data-n="'+from+'"><div class="qt"><span class="qn">'+from+(to>from?"–"+to:"")+'</span><span>'+rich(g.text||"")+'</span></div>'+
+      Object.keys(g.options).map(function(L){return '<label class="opt"><input type="checkbox" data-multi="'+from+'" value="'+L+'"><span><b>'+L+'</b> &nbsp;'+rich(g.options[L])+'</span></label>'}).join("")+'<div class="fb" hidden></div></div>';
+  }else if(t==="tfng"||t==="ynng"){
+    var labs=t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
+      h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
+  }else{ /* gap | dnd | select */
+    if(t==="dnd"){
+      h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';
+    }
+    if(t==="select"&&g.list){
+      h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    }
+    if(g.text){
+      h+='<div class="box">'+(g.title?'<h4>'+rich(g.title)+'</h4>':"")+'<div>'+fillTemplate(g.text,g)+'</div></div>';
+    }
+    if(g.items){
+      h+='<div>';
+      g.items.forEach(function(it){
+        if(it.text&&it.text.indexOf("{"+it.n+"}")>-1)h+='<div class="row" style="line-height:2">'+fillTemplate(it.text,g)+'</div>';
+        else h+='<div class="row"><span style="flex:1;min-width:140px">'+rich(it.label||it.text||"")+'</span>'+qi(it.n,control(g,it.n))+'</div>';
+      });
+      h+='</div>';
+    }
+    var ans=g.answers||{};Object.keys(ans).forEach(function(n){reg(+n,pi,g,ans[n])});
+    (g.items||[]).forEach(function(it){if(it.answer!=null&&!ans[it.n])reg(it.n,pi,g,it.answer)});
+  }
+  return h+'</div>';
+}
+
+/* ---------- restore & events ---------- */
+function setUI(n,v){
+  var el;
+  if((el=document.querySelector('input.gap[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('select[data-n="'+n+'"]')))el.value=v||"";
+  else if((el=document.querySelector('.slot[data-n="'+n+'"]'))){renderSlot(el,v)}
+  else if((el=document.querySelector('input[name="q'+n+'"][value="'+v+'"]')))el.checked=true;
+}
+function renderSlot(el,v){
+  var n=el.dataset.n,g=Q.filter(function(q){return q.n==n})[0];
+  if(v&&g&&g.g.list[v]!=null){el.classList.add("filled");el.innerHTML='<b>'+n+'</b>'+(g.g.showKeys===false?"":'<b>'+esc(v)+'</b> ')+rich(g.g.list[v])}
+  else{el.classList.remove("filled");el.innerHTML='<b>'+n+'</b>'}
+}
+function restore(){
+  Object.keys(answers).forEach(function(n){setUI(n,answers[n])});
+  Object.keys(multi).forEach(function(f){(multi[f]||[]).forEach(function(L){var c=document.querySelector('input[data-multi="'+f+'"][value="'+L+'"]');if(c)c.checked=true})});
+  markUsed();
+}
+function setAnswer(n,v){
+  if(v===""||v==null)delete answers[n];else answers[n]=v;
+  save();updateNav();markUsed();
+}
+function markUsed(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var used=Object.keys(answers).some(function(n){return answers[n]===c.dataset.k&&document.querySelector('.slot[data-n="'+n+'"]')&&c.parentNode.contains&&inSameGroup(c,n)});
+    c.classList.toggle("used",used);
+  });
+}
+function inSameGroup(chip,n){var g=Q.filter(function(q){return q.n==n})[0];return g&&g.g.list&&g.g.list[chip.dataset.k]!=null&&chip.parentNode.dataset.group==String(g.g.from)}
+
+function wire(){
+  var R=$("#right");
+  R.addEventListener("input",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.classList.contains("gap")){curQ=+el.dataset.n;setAnswer(curQ,el.value)}
+  });
+  R.addEventListener("change",function(e){
+    if(submitted)return;var el=e.target;
+    if(el.dataset.multi){
+      var f=el.dataset.multi,box=[].slice.call(R.querySelectorAll('input[data-multi="'+f+'"]'));
+      var grp=Q.filter(function(q){return q.n==f})[0].g,max=grp.to-grp.from+1;
+      var sel=box.filter(function(b){return b.checked});
+      if(sel.length>max){el.checked=false;sel=box.filter(function(b){return b.checked})}
+      multi[f]=sel.map(function(b){return b.value});
+      for(var i=0;i<max;i++){var n=grp.from+i;if(multi[f][i])answers[n]=multi[f][i];else delete answers[n]}
+      curQ=+f;save();updateNav();return;
+    }
+    if(el.tagName==="SELECT"){curQ=+el.dataset.n;setAnswer(curQ,el.value);return}
+    if(el.type==="radio"){var n=parseInt(el.name.slice(1),10);curQ=n;setAnswer(n,el.value)}
+  });
+  R.addEventListener("focusin",function(e){var w=e.target.closest("[data-n]");if(w){curQ=+w.dataset.n;updateNav()}});
+  /* drag and drop + click-to-place */
+  R.addEventListener("dragstart",function(e){var c=e.target.closest(".chip");if(!c||submitted)return;e.dataTransfer.setData("text/plain",c.dataset.k);e.dataTransfer.setData("grp",c.parentNode.dataset.group||"")});
+  R.addEventListener("dragover",function(e){var s=e.target.closest(".slot");if(s&&!submitted){e.preventDefault();s.classList.add("over")}});
+  R.addEventListener("dragleave",function(e){var s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+  R.addEventListener("drop",function(e){var s=e.target.closest(".slot");if(!s||submitted)return;e.preventDefault();s.classList.remove("over");place(s,e.dataTransfer.getData("text/plain"))});
+  R.addEventListener("click",function(e){
+    if(submitted)return;
+    var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+    if(c){var was=c.classList.contains("picked");document.querySelectorAll(".chip.picked").forEach(function(x){x.classList.remove("picked")});if(!was){c.classList.add("picked");picked=c}else picked=null;return}
+    if(s){curQ=+s.dataset.n;
+      if(picked){place(s,picked.dataset.k);picked.classList.remove("picked");picked=null}
+      else if(answers[s.dataset.n]){setAnswer(s.dataset.n,"");renderSlot(s,"")}
+      updateNav();
+    }
+  });
+  $("#left").addEventListener("mouseup",onSelect);
+}
+function place(slot,k){var n=+slot.dataset.n;curQ=n;setAnswer(n,k);renderSlot(slot,k);updateNav()}
+
+/* ---------- navigation ---------- */
+function showPart(i,first){
+  curPart=i;
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=+p.dataset.part!==i});
+  var p=T.parts[i];
+  $("#banner").innerHTML='<b>'+rich(p.label||("Part "+(i+1)))+'</b> &nbsp; '+rich(p.banner||"");
+  $("#left").scrollTop=0;if(!first)$("#right").scrollTop=0;
+  buildNav();
+}
+function buildNav(){
+  var nav=$("#nav");nav.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});
+    var g=document.createElement("div");g.className="pgrp"+(pi===curPart?"":" inactive");
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    if(pi===curPart){
+      qs.forEach(function(q){var b=document.createElement("button");b.className="nbtn";b.dataset.n=q.n;b.textContent=q.n;b.onclick=function(){goTo(q.n)};g.appendChild(b)});
+    }else{
+      var s=document.createElement("span");s.dataset.cnt=pi;g.appendChild(s);
+      g.onclick=function(){showPart(pi);goTo(qs[0].n)};
+    }
+    nav.appendChild(g);
+  });
+  updateNav();
+}
+function goTo(n){
+  var pi=partOf(n);if(pi!==curPart)showPart(pi);
+  curQ=n;var el=document.getElementById("q"+n);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  updateNav();
+}
+function updateNav(){
+  var done=0;
+  document.querySelectorAll(".nbtn").forEach(function(b){
+    var n=+b.dataset.n;b.className="nbtn"+(answers[n]?" done":"")+(n===curQ?" cur":"")+(flags[n]?" fl":"");
+  });
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi}),d=qs.filter(function(q){return answers[q.n]}).length;
+    var s=document.querySelector('[data-cnt="'+pi+'"]');if(s)s.textContent=d+" of "+qs.length;
+  });
+  Q.forEach(function(q){if(answers[q.n])done++});
+  $("#count").textContent=done+" of "+Q.length+" answered";
+  document.querySelectorAll(".qn").forEach(function(x){var n=parseInt(x.textContent,10);x.classList.toggle("flagged",!!flags[n])});
+  $("#btnFlag").style.background=flags[curQ]?"var(--panel)":"";
+}
+$("#prev").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i>0)goTo(Q[i-1].n)};
+$("#next").onclick=function(){var i=Q.map(function(q){return q.n}).indexOf(curQ);if(i<Q.length-1)goTo(Q[i+1].n)};
+$("#btnFlag").onclick=function(){if(flags[curQ])delete flags[curQ];else flags[curQ]=true;save();updateNav()};
+
+/* ---------- timer ---------- */
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function fmtH(s){var h=Math.floor(s/3600);return h>0?h+":"+fmt(s%3600):fmt(s)}
+function render(){
+  $("#clock").textContent=fmtH(Math.max(0,secs));
+  $("#used").textContent="Used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  $("#clockWrap").classList.toggle("low",secs<=300);
+}
+function tick(){
+  secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));   /* clock-based: stays correct even if the tab is in the background */
+  render();
+  if(secs<=0){clearInterval(timerId);doSubmit();return}
+  if(secs%5===0)save();
+}
+function tickStart(){clearInterval(timerId);deadline=Date.now()+secs*1000;tick();timerId=setInterval(tick,250)}
+$("#btnTime").onclick=function(){var w=$("#clockWrap"),h=w.classList.toggle("hidden");this.textContent=h?"Show time":"Hide time"};
+
+/* ---------- divider ---------- */
+(function(){
+  var d=$("#divider"),l=$("#left"),drag=false;
+  d.addEventListener("pointerdown",function(e){drag=true;d.setPointerCapture(e.pointerId)});
+  d.addEventListener("pointerup",function(){drag=false});
+  d.addEventListener("pointermove",function(e){if(!drag)return;var m=$("main").getBoundingClientRect();var w=Math.max(200,Math.min(m.width-260,e.clientX-m.left-16));l.style.width=w+"px"});
+})();
+
+/* ---------- highlight & notes ---------- */
+var pop=$("#pop"),popRm=$("#popRm"),curRange=null,rmId=null;
+function selRange(){
+  var s=window.getSelection();if(!s.rangeCount||s.isCollapsed)return null;
+  var r=s.getRangeAt(0),p=document.querySelector(".pane:not([hidden]) .passage");
+  if(!p||!p.contains(r.startContainer)||!p.contains(r.endContainer))return null;return r;
+}
+function onSelect(e){
+  setTimeout(function(){
+    popRm.style.display="none";
+    var mk=e.target.closest&&e.target.closest("mark[data-id]"),r=selRange();
+    if(r){curRange=r.cloneRange();var b=r.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,b.left+b.width/2-80)+"px";pop.style.top=Math.max(8,b.top-48)+"px"}
+    else{pop.style.display="none";if(mk){rmId=mk.dataset.id;popRm.style.display="block";popRm.style.left=Math.max(8,e.clientX-40)+"px";popRm.style.top=Math.max(8,e.clientY-48)+"px"}}
+  },0);
+}
+document.addEventListener("mousedown",function(e){if(!pop.contains(e.target))pop.style.display="none";if(!popRm.contains(e.target))popRm.style.display="none"});
+pop.addEventListener("mousedown",function(e){e.preventDefault()});
+function wrap(range,cls,id){
+  var root=document.querySelector(".pane:not([hidden]) .passage"),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.trim())nodes.push(n)}
+  nodes.forEach(function(n){
+    var s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.nodeValue.length;if(e<=s)return;
+    var r=document.createRange();r.setStart(n,s);r.setEnd(n,e);var m=document.createElement("mark");m.className=cls;m.dataset.id=id;r.surroundContents(m);
+  });
+  window.getSelection().removeAllRanges();
+}
+$("#popHl").onclick=function(){if(curRange){wrap(curRange,"hl",++hlId);pop.style.display="none"}};
+$("#popNote").onclick=function(){if(!curRange)return;$("#noteQuote").textContent="“"+curRange.toString().slice(0,160)+"”";$("#noteText").value="";$("#ovNote").classList.add("show");pop.style.display="none";$("#noteText").focus()};
+$("#noteCancel").onclick=function(){$("#ovNote").classList.remove("show")};
+$("#noteSave").onclick=function(){
+  var txt=$("#noteText").value.trim();if(!txt||!curRange){$("#ovNote").classList.remove("show");return}
+  var id=++hlId,quote=curRange.toString();wrap(curRange,"nt",id);notes.push({id:id,quote:quote,text:txt});$("#ovNote").classList.remove("show");renderNotes();
+};
+function removeMark(id){
+  document.querySelectorAll('mark[data-id="'+id+'"]').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()});
+  notes=notes.filter(function(n){return String(n.id)!==String(id)});renderNotes();
+}
+$("#rmBtn").onclick=function(){removeMark(rmId);popRm.style.display="none"};
+function renderNotes(){
+  var q=$("#nsearch").value.toLowerCase();
+  var list=notes.filter(function(n){return !q||(n.text+n.quote).toLowerCase().indexOf(q)>-1});
+  $("#nlist").innerHTML=list.length?"":'<div class="note">No notes found</div>';
+  list.forEach(function(n){
+    var c=document.createElement("div");c.className="ncard";
+    var qt=document.createElement("q");qt.textContent=n.quote.slice(0,120);
+    var p=document.createElement("div");p.textContent=n.text;
+    var b=document.createElement("button");b.textContent="Delete";b.onclick=function(){removeMark(n.id)};
+    c.appendChild(qt);c.appendChild(p);c.appendChild(b);$("#nlist").appendChild(c);
+  });
+}
+$("#nsearch").oninput=renderNotes;
+$("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
+$("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- options ---------- */
+$("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
+$("#menuClose").onclick=function(){$("#ovMenu").classList.remove("show")};
+document.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){document.body.className=b.dataset.theme}});
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;fsLevel=d===0?0:Math.max(-2,Math.min(4,fsLevel+d));document.documentElement.style.setProperty("--fs",(16+fsLevel*2)+"px")}});
+$("#btnFull").onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+
+/* ---------- scoring ---------- */
+function isRight(q){
+  var a=answers[q.n];if(!a)return false;
+  if(q.type==="mc-multi")return q.key.indexOf(a)>-1;
+  if(q.type==="gap")return String(q.key).split("|").some(function(k){return norm(k)===norm(a)});
+  return String(q.key)===String(a);
+}
+function keyText(q){return q.type==="mc-multi"?q.key.join(" & "):String(q.key).split("|")[0]}
+var BAND_AC=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+var BAND_GT=[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3],[6,2.5]];
+function band(s){var t=(T.module==="general"?BAND_GT:BAND_AC);for(var i=0;i<t.length;i++)if(s>=t[i][0])return t[i][1];return "below 2.5"}
+
+/* ---------- submit ---------- */
+$("#btnSubmit").onclick=function(){
+  if(submitted){showResult();return}
+  var un=Q.filter(function(q){return !answers[q.n]}).map(function(q){return q.n});
+  $("#submitMsg").textContent=(un.length?"You have "+un.length+" unanswered question"+(un.length>1?"s":"")+" ("+un.join(", ")+"). ":"You have answered all "+Q.length+" questions. ")+"You cannot change answers after submitting.";
+  $("#ovSubmit").classList.add("show");
+};
+$("#subCancel").onclick=function(){$("#ovSubmit").classList.remove("show")};
+$("#subOk").onclick=function(){$("#ovSubmit").classList.remove("show");doSubmit()};
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $("#used").textContent="Finished – used "+fmtH(Math.max(0,total-secs))+" of "+Math.round(total/60)+" min";
+  try{localStorage.removeItem(STORE)}catch(e){}
+  document.querySelectorAll("#right input,#right select").forEach(function(i){i.disabled=true});
+  Q.forEach(function(q){
+    var ok=isRight(q),box=document.getElementById("q"+q.n);if(!box)return;
+    box.classList.add(ok?"right":"wrong");
+    var fb=box.querySelector(".fb");
+    if(fb){fb.hidden=false;fb.className="fb"+(ok?" ok":"");fb.textContent=ok?"Correct":"Your answer: "+(answers[q.n]||"none")+" — correct answer: "+keyText(q)}
+    else if(!ok){var s=document.createElement("span");s.style.cssText="color:var(--bad);font-size:.8rem;margin-left:4px";s.textContent="("+keyText(q)+")";box.appendChild(s)}
+  });
+  $("#btnSubmit").textContent="Results";showResult();
+}
+function showResult(){
+  var score=0,rows="",per=T.parts.map(function(){return [0,0]});
+  Q.forEach(function(q){var ok=isRight(q);per[q.part][1]++;if(ok){score++;per[q.part][0]++}
+    rows+="<tr><td>"+q.n+"</td><td>"+esc(answers[q.n]||"—")+"</td><td>"+esc(keyText(q))+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"✓":"✗")+"</td></tr>"});
+  $("#scoreBig").textContent=score+" / "+Q.length;
+  var sub=Math.round(score/Q.length*100)+"% correct.";
+  if(Q.length===40)sub+=" Approximate band ("+(T.module==="general"?"General Training":"Academic")+" scale): <b>"+band(score)+"</b>.";
+  else sub+=" A band score is only shown for a full 40-question test.";
+  if(T.parts.length>1)sub+="<br>"+T.parts.map(function(p,i){return esc(p.label||("Part "+(i+1)))+": "+per[i][0]+"/"+per[i][1]}).join(" · ");
+  $("#scoreSub").innerHTML=sub;
+  $("#resTable").innerHTML="<table><thead><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+  $("#keyNote").textContent=T.answerKey==="official"?"Answer key: official.":"Answer key is unofficial: worked out from the passage, not taken from a published key. Check against your book.";
+  $("#ovResult").classList.add("show");
+}
+$("#resReview").onclick=function(){$("#ovResult").classList.remove("show")};
+function reset(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()}
+$("#resRetake").onclick=reset;$("#menuRetake").onclick=reset;
+
+boot();
+})();
+</script>
+</body>
+</html>

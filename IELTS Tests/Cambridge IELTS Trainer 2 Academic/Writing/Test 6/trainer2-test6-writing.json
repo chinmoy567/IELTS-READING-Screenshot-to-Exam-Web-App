@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS Trainer 2 Academic Writing Test 6",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend 20 minutes on this task.<br><br>The diagram below shows how honey is made in small-scale commercial production.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Diagram: small-scale commercial honey production. Bee phase: gathering nectar, depositing honey, drying honey (fan wings), keeping cells clean (seal cells with wax). Human phase: gathering honey combs, pressing combs, honey poured into sump tank (heating 45-50 C), sieve tank (removing dirt), settling tank (2-4 days), jars, selling honey"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend 40 minutes on this task.<br><br>Write on the following topic:<br><br>In many parts of the world, children and teenagers are spending more and more of their time indoors.<br><br>What do you think are the causes of this problem?<br><br>What measures could best be taken to solve it?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge and experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
