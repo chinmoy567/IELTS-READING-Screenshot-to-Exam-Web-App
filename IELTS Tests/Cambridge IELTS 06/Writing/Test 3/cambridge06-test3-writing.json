@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 6 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i>The diagrams below show The life cycle of the silkworm and the stages in the production of silk cloth.<br><br>summarise the information by selecting and reporting the main features. and make comparisons where relevant.</i><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two diagrams: the life cycle of the silkworm (eggs, larva on mulberry leaf, cocoon, moth, with 10 days, 4-6 weeks, 3-8 days and 16 days between stages) and the stages in the production of silk cloth (select, boil, unwind, twist, weave, with dye)."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task. Write about the following topic:<br><br><i>Some people believe that visitors to other countries should follow local customs and behaviour. Others disagree and think that the host country should welcome cultural differences.<br><br>Discuss both these views and give your own opinion.</i><br><br><b>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</b><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
