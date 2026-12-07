@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 1 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task<br><br><b><i>The chart below shows the amount of money per week spent on fast foods in Britain. The graph shows the trends in consumption of fast foods.</i></b><br><br><b><i>Write a report for a university lecturer describing the information shown below.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of expenditure on fast foods (hamburgers, fish and chips, pizza) in pence per person per week by high, average and low income groups, and a line graph of consumption in grammes of hamburgers, fish and chips and pizza from 1970 to 1990."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic:<br><br><b><i>News editors decide what to broadcast on television and what to print in newspapers. What factors do you think influence these decisions? Do we become used to bad news? Would it be better if more good news was reported?</i></b><br><br>You should write at least 250 words.<br><br>Use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
