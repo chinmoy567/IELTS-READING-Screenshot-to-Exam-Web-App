@@ -1,0 +1,21 @@
+{
+  "title": "Cambridge IELTS 2 Academic Writing Test 4",
+  "module": "academic",
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><i><b>The table below shows the figures for imprisonment in five countries between 1930 and 1980.</b></i><br><br><i><b>Write a report for a university lecturer describing the information shown below.</b></i><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of imprisonment figures in thousands for Great Britain, Australia, New Zealand, United States and Canada in 1930, 1940, 1950, 1960, 1970 and 1980"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic.<br><br><i><b>The position of women in society has changed markedly in the last twenty years. Many of the problems young people now experience, such as juvenile delinquency, arise from the fact that many married women now work and are not at home to care for their children.</b></i><br><br><i><b>To what extent do you agree or disagree with this opinion?</b></i><br><br>You should write at least 250 words.<br><br>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null
+    }
+  ]
+}

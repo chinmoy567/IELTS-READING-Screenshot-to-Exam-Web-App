@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 2 Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows the amount of leisure time enjoyed by men and women of different employment status.</i></b><br><br><b><i>Write a report for a university lecturer describing the information shown below.</i></b><br><br>You should write at least 150 wrods.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart: leisure time in a typical week (hours of leisure time) by sex and employment status, 1998-99, for employed full-time, employed part-time, unemployed, retired and housewives."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic.<br><br><b><i>“Prevention is better than cure.”</i></b><br><br><b><i>Out of a country’s health budget, a large proportion should be diverted from treatment to spending on health education and preventative measures.</i></b><br><br><b><i>To what extent do you agree of disagree with this statement?</i></b><br><br>You should write at least 250 words.<br><br>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}

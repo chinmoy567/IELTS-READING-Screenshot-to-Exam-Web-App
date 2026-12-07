@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 2 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The first chart below shows the results of a survey which sampled a cross-section of 100,000 people asking if they travelled abroad and why they travelled for the period 1994–98. The second chart shows their destinations over the same period.<br><br>Write a report for a university lecturer describing the information shown below.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two tables. First: visits abroad by UK residents by purpose of visit (holiday, business, visits to friends and relatives, other reasons, total), 1994 to 1998. Second: destinations of visits abroad by UK residents by main region (Western Europe, North America, other areas, total), 1994 to 1998."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should write at least 250 words.<br><br><b><i>Without capital punishment (the death penalty) our lives are less secure and crimes of violence increase. Capital punishment is essential to control violence in society.<br><br>To what extent do you agree or disagree with this opinion?</i></b><br><br>You should write at least 250 words.<br><br>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
