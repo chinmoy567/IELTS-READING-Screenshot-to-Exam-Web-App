@@ -1,0 +1,23 @@
+{
+  "title": "The Official Cambridge Guide to IELTS Academic Writing Test 2",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The graph and table below show the average monthly temperatures and the average number of hours of sunshine per year in three major cities.</i></b><br><br><b><i>Summarise the information by selecting and reporting the main features and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Line graph of average monthly temperatures in London, New York and Sydney, and a table of total annual hours of sunshine (London 1,180; New York 2,535; Sydney 2,473)."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br><b><i>One of the consequences of improved medical care is that people are living longer and life expectancy is increasing.</i></b><br><br><b><i>Do you think the advantages of this development outweigh the disadvantages?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}

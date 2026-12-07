@@ -1,0 +1,23 @@
+{
+  "title": "The Official Cambridge Guide to IELTS Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The diagrams below show the changes that have taken place at West Park Secondary School since its construction in 1950.</i></b><br><br><b><i>Summarise the information by selecting and reporting the main features and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Three diagrams of West Park Secondary School in 1950, 1980 and 2010 showing the main road, houses, farmland, school, science block, car park, sports field and playground."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br><b><i>Car ownership has increased so rapidly over the past thirty years that many cities in the world are now ‘one big traffic jam’.</i></b><br><br><b><i>How true do you think this statement is?</i></b><br><br><b><i>What measures can governments take to discourage people from using their cars?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}

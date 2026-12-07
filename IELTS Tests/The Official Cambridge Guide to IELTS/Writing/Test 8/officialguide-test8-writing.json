@@ -1,0 +1,23 @@
+{
+  "title": "The Official Cambridge Guide to IELTS Academic Writing Test 8",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows the annual number of rentals and sales (in various formats) of films from a particular store between 2002 and 2011.</i></b><br><br><b><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of the annual number of rentals, VHS sales, DVD sales and Blu-ray sales of films from a particular store, 2002 to 2011."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br><b><i>Some people get into debt by buying things they don’t need and can’t afford.</i></b><br><br><b><i>What are the reasons for this behaviour?</i></b><br><br><b><i>What action can be taken to prevent people from having this problem?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}

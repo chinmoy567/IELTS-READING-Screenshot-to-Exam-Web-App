@@ -1,0 +1,23 @@
+{
+  "title": "The Official Cambridge Guide to IELTS Academic Writing Test 6",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The chart below shows the changes that took place in three different areas of crime in Newport city centre from 2003–2012.</i></b><br><br><b><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Line graph of the number of incidents of burglary, car theft and robbery in the inner city of Newport from 2003 to 2012."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br><b><i>In the past, when students did a university degree, they tended to study in their own country.</i></b><br><br><b><i>Nowadays, they have more opportunity to study abroad.</i></b><br><br><b><i>What are the advantages and disadvantages of this development?</i></b><br><br><b><i>You should use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>Write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}

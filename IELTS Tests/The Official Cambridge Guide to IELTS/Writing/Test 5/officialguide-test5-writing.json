@@ -1,0 +1,23 @@
+{
+  "title": "The Official Cambridge Guide to IELTS Academic Writing Test 5",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The pie charts below show the online shopping sales for retail sectors in New Zealand in 2003 and 2013.</i></b><br><br><b><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b><br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Two pie charts of online sales for retail sectors in New Zealand. 2003: travel 36%, film/music 21%, books 19%, clothes 24%. 2013: travel 29%, film/music 33%, books 22%, clothes 16%."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br><b><i>Nowadays technology is increasingly being used to monitor what people are saying and doing (for example, through cellphone tracking and security cameras). In many cases, the people being monitored are unaware that this is happening.</i></b><br><br><b><i>Do you think the advantages of this development outweigh the disadvantages?</i></b><br><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience.<br><br>You should write at least 250 words.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
