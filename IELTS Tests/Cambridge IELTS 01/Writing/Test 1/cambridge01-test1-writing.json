@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 1 Academic Writing Test 1",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>The charts below show the results of a survey of adult education. The first chart shows the reasons why adults decide to study. The pie chart shows how people think the costs of adult education should be shared.</i></b><br><br><b><i>Write a report for a university lecturer, describing the information shown below.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart of the reasons adults study (interest in subject 40%, to gain qualifications 38%, helpful for current job 22%, to improve prospects of promotion 20%, enjoy learning/studying 20%, to able to change jobs 12%, to meet people 9%) and a pie chart of how course costs should be shared (individual 40%, employer 35%, taxpayer 25%)."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic:<br><br><b><i>There are many different types of music in the world today. Why do we need music? Is the traditional music of a country more important than the International music that is heard everywhere nowadays?</i></b><br><br>You should write at least 250 words.<br><br>Use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
