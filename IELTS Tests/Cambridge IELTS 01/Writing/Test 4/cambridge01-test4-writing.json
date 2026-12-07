@@ -1,0 +1,23 @@
+{
+  "title": "Cambridge IELTS 1 Academic Writing Test 4",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend about 20 minutes on this task.<br><br><b><i>Chorleywood is a village near London whose population has increased steadily since the middle of the nineteenth century. The map below shows the development of the village.</i></b><br><br><b><i>Write a report for a university lecturer describing the development of the village.</i></b><br><br>You should write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Map of the village of Chorleywood showing development between 1868 and 1994: main roads, the motorway (built 1970), the railway (built 1909), Chorleywood Station, Chorleywood Park and Golf course, and areas built 1868-1883, 1883-1922, 1922-1970 and 1970-1994."
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend about 40 minutes on this task.<br><br>Present a written argument or case to an educated reader with no specialist knowledge of the following topic:<br><br><b><i>The idea of having a single career is becoming an old fashioned one. The new fashion will be to have several careers or ways of earning money and further education will be something that continues throughout life.</i></b><br><br>You should write at least 250 words.<br><br>Use your own ideas, knowledge and experience and support your arguments with examples and relevant evidence.",
+      "image": null,
+      "imageAlt": null
+    }
+  ]
+}
