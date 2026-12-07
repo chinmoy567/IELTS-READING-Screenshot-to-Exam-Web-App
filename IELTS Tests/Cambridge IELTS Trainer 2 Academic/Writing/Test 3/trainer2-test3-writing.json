@@ -1,0 +1,22 @@
+{
+  "title": "Cambridge IELTS Trainer 2 Academic Writing Test 3",
+  "module": "academic",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "label": "Task 1",
+      "minWords": 150,
+      "suggestedMinutes": 20,
+      "prompt": "<b>WRITING TASK 1</b><br>You should spend 20 minutes on this task.<br><br>The chart below shows the percentage of people accessing news via different media in one country in 2013, 2015 and 2017.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br><br>Write at least 150 words.",
+      "image": "images/task1.png",
+      "imageAlt": "Bar chart: percentage of the population accessing news via television, printed newspapers, radio and the internet (any device) in 2013, 2015 and 2017"
+    },
+    {
+      "label": "Task 2",
+      "minWords": 250,
+      "suggestedMinutes": 40,
+      "prompt": "<b>WRITING TASK 2</b><br>You should spend 40 minutes on this task.<br><br>Write on the following topic:<br><br>Many people feel it is a waste of money to try to save endangered animal species, for example the tiger or the blue whale.<br><br>To what extent do you agree or disagree with this statement?<br><br>Give reasons for your answer and include any relevant examples from your own knowledge and experience.<br><br>Write at least 250 words.",
+      "image": null
+    }
+  ]
+}
