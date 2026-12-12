@@ -289,6 +289,11 @@ function renderGroup(g,pi){
     g.questions.forEach(function(q){reg(q.n,pi,g,q.answer);
       h+='<div class="q" id="q'+q.n+'" data-n="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+rich(q.text)+'</span></div><div class="yn">'+labs.map(function(v){return '<label><input type="radio" name="q'+q.n+'" value="'+v+'">'+v+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
     });
+  }else if(t==="classify"){
+    h+='<div class="box" style="line-height:1.6">'+Object.keys(g.list).map(function(k){return '<div><b>'+esc(k)+'</b> &nbsp;'+rich(g.list[k])+'</div>'}).join("")+'</div>';
+    (g.items||[]).forEach(function(it){reg(it.n,pi,g,(g.answers||{})[it.n]);
+      h+='<div class="q" id="q'+it.n+'" data-n="'+it.n+'"><div class="qt"><span class="qn">'+it.n+'</span><span>'+rich(it.label||it.text||"")+'</span></div><div class="yn">'+Object.keys(g.list).map(function(k){return '<label><input type="radio" name="q'+it.n+'" value="'+esc(k)+'">'+esc(k)+'</label>'}).join("")+'</div><div class="fb" hidden></div></div>';
+    });
   }else{ /* gap | dnd | select */
     if(t==="dnd"){
       h+='<div class="chips" data-group="'+from+'">'+Object.keys(g.list).map(function(k){return '<span class="chip" draggable="true" data-k="'+esc(k)+'">'+(g.showKeys===false?"":'<b>'+esc(k)+'</b> ')+rich(g.list[k])+'</span>'}).join("")+'</div>';

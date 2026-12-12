@@ -30,12 +30,12 @@ need(t.durationMinutes === undefined || (typeof t.durationMinutes === "number" &
       nums.forEach(n => add(n, w));
       need(Array.isArray(g.answers) && g.answers.length === nums.length, `${w}: answers[] must have ${nums.length} letters`);
       (g.answers || []).forEach(a => need(g.options && g.options[a], `${w}: answer ${a} is not in options`));
-    } else if (g.type === "dnd" || g.type === "gap" || g.type === "select") {
+    } else if (g.type === "dnd" || g.type === "classify" || g.type === "gap" || g.type === "select") {
       const ans = Object.assign({}, g.answers || {});
       (g.items || []).forEach(i => { if (i.answer != null) ans[i.n] = i.answer; });
       nums.forEach(n => {
         add(n, w); need(ans[n] != null && ans[n] !== "", `Q${n}: no answer in ${w}`);
-        if (g.type === "dnd") need(g.list && g.list[ans[n]] != null, `Q${n}: answer ${ans[n]} is not in the list`);
+        if (g.type === "dnd" || g.type === "classify") need(g.list && g.list[ans[n]] != null, `Q${n}: answer ${ans[n]} is not in the list`);
         if (g.type === "select") need(g.options && g.options[ans[n]] !== undefined, `Q${n}: answer ${ans[n]} is not in options`);
       });
       if (g.text) nums.forEach(n => { if (!g.items) need(g.text.includes("{" + n + "}"), `${w}: text has no {${n}} gap`); });

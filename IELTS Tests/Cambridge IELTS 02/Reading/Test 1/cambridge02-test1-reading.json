@@ -25,7 +25,7 @@
    },
    "groups": [
     {
-     "type": "dnd",
+     "type": "classify",
      "from": 1,
      "to": 5,
      "instructions": "Classify the following statements as applying to<br>(A) Chek Lap Kok airport only<br>(B) Kansai airport only<br>(C) Both airports<br>Write the appropriate letters <b>A–C</b> in boxes 1–5 on your answer sheet.<br><i>Example:</i> built on a man-made island – <b>C</b>",
@@ -280,7 +280,7 @@
    },
    "groups": [
     {
-     "type": "dnd",
+     "type": "classify",
      "from": 28,
      "to": 35,
      "instructions": "Classify the following descriptions as referring to<br><i>Clark Hull</i> <b>CH</b><br><i>Howard and Tracey Kendler</i> <b>HTK</b><br><i>Michael Cole and colleagues</i> <b>MC</b><br><i>Simon Hewson</i> <b>SH</b><br>Write the appropriate letters in boxes 28–35 on your answer sheet.<br><b>NB</b> You may use any answer more than once.",

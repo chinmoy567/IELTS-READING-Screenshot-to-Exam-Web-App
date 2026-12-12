@@ -59,6 +59,15 @@ Answers: `TRUE|FALSE|NOT GIVEN` for `tfng`; `YES|NO|NOT GIVEN` for `ynng`.
 - Use `text` for a paragraph with `{n}` gaps, **or** `items` for rows: `"items":[{"n":1,"label":"Paragraph B"}, …]` with the same `answers` map.
 - Matching headings: list keys can be `"i","ii","iii"…` and `"showKeys": true` (default). Set `"showKeys": false` if the list has no letters.
 
+### `classify` – classify statements into categories via radio buttons
+```json
+{ "type":"classify","from":1,"to":5,"instructions":"Classify the following statements as applying to A, B, or C.",
+  "list":{"A":"Chek Lap Kok airport only","B":"Kansai airport only","C":"Both airports"},
+  "items":[ {"n":1,"label":"having an area of over 1000 hectares"} ],
+  "answers":{"1":"A","2":"A","3":"B","4":"C","5":"B"} }
+```
+Use for classification/matching questions where the same letter can be the correct answer for multiple questions (fewer option categories than questions). Each question gets independent radio buttons for every option. Do **not** use `dnd` for these — DnD chips can only be placed once.
+
 ### `select` – choose a letter from a dropdown (matching information to paragraphs)
 ```json
 { "type":"select","from":14,"to":18,"instructions":"Which paragraph contains the following information? Write the correct letter, <b>A–F</b>.",
