@@ -84,6 +84,13 @@ footer{border-top:1px solid var(--line);padding:8px 16px;display:flex;align-item
 .nbtn.done{border-bottom:3px solid var(--accent);font-weight:bold}
 .nbtn.cur{outline:2px solid var(--accent)}
 .nbtn.fl::after{content:"⚑";position:absolute;top:-8px;right:-3px;color:var(--flag);font-size:.75rem}
+.ansgrid{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}
+.ansgrp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ansgrp>b{margin-right:4px}
+.asbtn{min-width:32px;height:30px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:.85rem}
+.asbtn.active{outline:2px solid var(--accent);background:var(--panel);font-weight:bold}
+.ansDisplay{border:1px solid var(--line);border-radius:8px;padding:14px;min-height:44px;line-height:1.6}
+.ansDisplay .ansNum{display:block;margin-bottom:6px;color:var(--muted);font-size:.85rem}
 .arrow{width:46px;height:46px;border-radius:6px;border:0;background:#0e639c;color:#fff;font-size:1.3rem}
 body.dark .arrow{background:#fff;color:#000}
 .count{color:var(--muted);font-size:.85rem;white-space:nowrap}
@@ -134,6 +141,7 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
     <button class="ibtn" id="btnTime">Hide time</button>
     <button class="ibtn" id="btnFlag">⚑ Review</button>
     <button class="ibtn" id="btnNotes">Notepad</button>
+    <button class="ibtn" id="btnAnswerSheet">Answer Sheet</button>
     <button class="ibtn" id="btnFull">Fullscreen</button>
     <button class="ibtn" id="btnMenu">Options</button>
     <button class="submit" id="btnSubmit">Submit</button>
@@ -165,6 +173,14 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
   <div class="setrow"><b>Help</b></div>
   <div class="note" style="margin-top:0">Select text in the passage to Highlight it or add a Note; click a highlight to remove it. Use <b>⚑ Review</b> to flag the current question. Drag an answer chip into a gap, or click the chip and then the gap. You can change answers until you press Submit. The test submits automatically when time is up. There is no extra time to copy answers.</div>
   <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
+
+<div class="overlay" id="ovAnswerSheet"><div class="modal">
+  <h2>Answer Sheet</h2>
+  <p class="note" style="margin:0 0 10px">Click a question number to see your own answer for that question only. Click it again, or pick another number, to change what is shown.</p>
+  <div class="ansgrid" id="ansGrid"></div>
+  <div class="ansDisplay" id="ansDisplay" hidden></div>
+  <div class="mrow"><button class="btn primary" id="ansClose">Close</button></div>
+</div></div>
 
 <div class="overlay" id="ovTime"><div class="modal"><h2>How long should the exam go on?</h2><p>Type the exam time in minutes, then press Start. The countdown timer begins when you start.</p><input id="timeIn" type="number" min="1" max="300" step="1" style="width:100%;padding:10px;font-size:18px;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px"><div class="note" id="timeErr" style="color:#f48771;margin-top:6px"></div><div class="mrow"><button class="btn primary" id="timeGo">Start exam</button></div></div></div>
 
@@ -494,6 +510,46 @@ function renderNotes(){
 $("#nsearch").oninput=renderNotes;
 $("#btnNotes").onclick=function(){$("#notepad").classList.toggle("open");renderNotes()};
 $("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
+
+/* ---------- answer sheet ---------- */
+function answerFor(n){
+  var q=Q.filter(function(x){return x.n===n})[0];if(!q)return null;
+  if(q.type==="mc-multi"){
+    var picks=multi[q.g.from]||[];if(!picks.length)return null;
+    return picks.map(function(k){var t=q.g.options[k];return k+(t?" – "+rich(t):"")}).join("; ");
+  }
+  var v=answers[n];if(v==null||v==="")return null;
+  if(q.type==="mc"){var t=q.g.options[v];return v+(t?" – "+rich(t):"")}
+  if((q.type==="dnd"||q.type==="select")&&q.g.list&&q.g.list[v]!=null){var t=q.g.list[v];return v+(t&&t!==v?" – "+rich(t):"")}
+  return esc(v);
+}
+function buildAnswerSheet(){
+  var grid=$("#ansGrid");grid.innerHTML="";
+  T.parts.forEach(function(p,pi){
+    var qs=Q.filter(function(q){return q.part===pi});if(!qs.length)return;
+    var g=document.createElement("div");g.className="ansgrp";
+    var lab=document.createElement("b");lab.textContent=p.label||("Part "+(pi+1));g.appendChild(lab);
+    qs.forEach(function(q){
+      var b=document.createElement("button");b.className="asbtn";b.dataset.n=q.n;b.textContent=q.n;
+      b.onclick=function(){showAnswerFor(q.n)};
+      g.appendChild(b);
+    });
+    grid.appendChild(g);
+  });
+  $("#ansDisplay").hidden=true;
+}
+function showAnswerFor(n){
+  var btn=document.querySelector('.asbtn[data-n="'+n+'"]'),disp=$("#ansDisplay");
+  var already=btn&&btn.classList.contains("active");
+  document.querySelectorAll(".asbtn").forEach(function(b){b.classList.remove("active")});
+  if(already){disp.hidden=true;return}
+  if(btn)btn.classList.add("active");
+  var txt=answerFor(n);
+  disp.hidden=false;
+  disp.innerHTML='<b class="ansNum">Question '+n+'</b>'+(txt!=null?txt:'<span style="color:var(--muted)">Not answered yet</span>');
+}
+$("#btnAnswerSheet").onclick=function(){buildAnswerSheet();$("#ovAnswerSheet").classList.add("show")};
+$("#ansClose").onclick=function(){$("#ovAnswerSheet").classList.remove("show")};
 
 /* ---------- options ---------- */
 $("#btnMenu").onclick=function(){$("#ovMenu").classList.add("show")};
