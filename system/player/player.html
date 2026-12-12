@@ -141,7 +141,7 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
     <button class="ibtn" id="btnTime">Hide time</button>
     <button class="ibtn" id="btnFlag">⚑ Review</button>
     <button class="ibtn" id="btnNotes">Notepad</button>
-    <button class="ibtn" id="btnAnswerSheet">Answer Sheet</button>
+    <button class="ibtn" id="btnAnswerSheet">Answer</button>
     <button class="ibtn" id="btnFull">Fullscreen</button>
     <button class="ibtn" id="btnMenu">Options</button>
     <button class="submit" id="btnSubmit">Submit</button>
@@ -175,8 +175,8 @@ td.ok{color:var(--ok);font-weight:bold}td.bad{color:var(--bad);font-weight:bold}
   <div class="mrow"><button class="btn" id="menuRetake">Restart test</button><button class="btn primary" id="menuClose">Close</button></div></div></div>
 
 <div class="overlay" id="ovAnswerSheet"><div class="modal">
-  <h2>Answer Sheet</h2>
-  <p class="note" style="margin:0 0 10px">Click a question number to see your own answer for that question only. Click it again, or pick another number, to change what is shown.</p>
+  <h2>Answer</h2>
+  <p class="note" style="margin:0 0 10px">Click a question number to see the correct answer for that question only. Click it again, or pick another number, to change what is shown.</p>
   <div class="ansgrid" id="ansGrid"></div>
   <div class="ansDisplay" id="ansDisplay" hidden></div>
   <div class="mrow"><button class="btn primary" id="ansClose">Close</button></div>
@@ -513,15 +513,8 @@ $("#closeNotes").onclick=function(){$("#notepad").classList.remove("open")};
 
 /* ---------- answer sheet ---------- */
 function answerFor(n){
-  var q=Q.filter(function(x){return x.n===n})[0];if(!q)return null;
-  if(q.type==="mc-multi"){
-    var picks=multi[q.g.from]||[];if(!picks.length)return null;
-    return picks.map(function(k){var t=q.g.options[k];return k+(t?" – "+rich(t):"")}).join("; ");
-  }
-  var v=answers[n];if(v==null||v==="")return null;
-  if(q.type==="mc"){var t=q.g.options[v];return v+(t?" – "+rich(t):"")}
-  if((q.type==="dnd"||q.type==="select")&&q.g.list&&q.g.list[v]!=null){var t=q.g.list[v];return v+(t&&t!==v?" – "+rich(t):"")}
-  return esc(v);
+  var q=Q.filter(function(x){return x.n===n})[0];if(!q||q.key==null)return null;
+  return keyText(q);
 }
 function buildAnswerSheet(){
   var grid=$("#ansGrid");grid.innerHTML="";
@@ -546,7 +539,7 @@ function showAnswerFor(n){
   if(btn)btn.classList.add("active");
   var txt=answerFor(n);
   disp.hidden=false;
-  disp.innerHTML='<b class="ansNum">Question '+n+'</b>'+(txt!=null?txt:'<span style="color:var(--muted)">Not answered yet</span>');
+  disp.innerHTML='<b class="ansNum">Question '+n+'</b>'+(txt!=null?txt:'<span style="color:var(--muted)">No answer available</span>');
 }
 $("#btnAnswerSheet").onclick=function(){buildAnswerSheet();$("#ovAnswerSheet").classList.add("show")};
 $("#ansClose").onclick=function(){$("#ovAnswerSheet").classList.remove("show")};
